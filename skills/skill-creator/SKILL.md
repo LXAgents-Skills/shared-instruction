@@ -1,138 +1,100 @@
 ---
 name: skill-creator
-description: Creates and maintains the skills tree — writes capability records to .agents/skills/{type}/{file-name}.md, and refuses to install anything it is handed. Use this skill whenever the user supplies an MCP server, a skill, a plugin, a marketplace, or a clone of one, or asks to know how an external tool works.
+description: How to work with an external MCP server, skill, plugin, or marketplace without vendoring it, and how to create a skill when a skill repository is the thing being built. Use this skill whenever the user hands you an MCP server, a skill, a plugin, a marketplace, or a clone of one, asks how an external tool works, or asks you to create or change a skill.
 ---
 
 # Skill Creator
 
-Writes **records of how external capabilities work** into `.agents/skills/{type}/{file-name}.md`.
+Two jobs, kept apart because they point in opposite directions. **Using** an external
+capability — an MCP server, a skill, a plugin, a marketplace — means following it while
+you work and leaving no copy of it in any repository. **Creating** a skill means writing
+one in a repository whose product is skills. The first is the common case, so it comes
+first.
 
-It has one hard rule, and it comes first because it decides whether this creator has
-anything to do at all.
+## A. Using an external capability
 
-## The rule this creator exists to enforce
+### The rule
 
-**You never install what you are given. You write it down.**
+**Use it where it lives. Never vendor it, and never write it down in a repository.**
 
-| What you were handed | What you do |
+| What you were handed or asked about | What you do |
 |---|---|
-| An MCP server — repo, zip, or pasted source | Write a page describing it |
-| A skill — one `SKILL.md`, or a skills repository | Write a page describing it |
-| A plugin, or a plugin marketplace | Write a page describing it |
-| A clone already sitting in the workspace | Delete it, then write the page |
+| An MCP server that is connected to the session | Call its tools as the task needs them. Follow what they return. |
+| A skill or plugin that is installed | Use it when its description says it applies. Follow it. |
+| One that is not installed or connected | Tell the user what it is and how they could install it for themselves (their own client configuration, outside the repository). Do not install it into the repository. |
+| A repository, zip, or pasted source of one | Read it to answer the question in front of you. Do not copy it into the repository. If the user wants the source on disk, give them the clone command to run outside the repository you are working in. |
+| A clone of one already sitting inside a repository you are working in | Point it out to the user as a finding. Do not delete it unasked; do not build on it. |
 
-The path is always `.agents/skills/{type}/{file-name}.md`. The prohibition is absolute: nothing
-handed over is installed, cloned, or vendored.
+**Do not write its content into a repository** — not its instructions, prompts, tool
+lists, configuration, or a summary of them, in `AGENTS.md`, `.agents/**`, a wiki page, or
+anywhere else. The `agents-memory` skill states this rule; it applies here in full,
+including to a "record of how the tool works".
 
-### Why, in one paragraph
+**Do not add registration files or settings** (an `.mcp.json`, a plugin or marketplace
+entry in project settings) unless the user explicitly asks for that change in that
+repository.
 
-A checkout at a non-git root cannot be versioned, so it drifts silently with no way to see
-what changed or roll it back. It brings a dependency tree, a build system, and a license
-position this workspace never chose. And it changes what an agent does here from outside
-the instruction set — a file nobody reviewed decides behaviour. A written page delivers
-the same knowledge as something reviewable, editable, and small enough to update in one
-paragraph when upstream moves.
+### Why
 
-### The boundary is provenance, not usefulness
+The content of an MCP server, plugin, or skill is operating instruction for the agent
+using it, not repository content. Some of it is private and must not be published with a
+repository. All of it can change, move, or disappear upstream at any time. A copy leaks
+the private parts and drifts silently from the original, and the next agent then obeys
+the stale copy instead of the live one. Using the tool in place always gets the current
+version.
 
-Something you built in `orgs/{org}/{repo}/` or `Personal/{project}/` is **a project**, and it
-belongs there. That folder is a real repository and can carry dependencies. What is
-forbidden is a capability sourced from outside this workspace being brought into the
-root. Judge by where it came from, not by how useful it is.
+### When the tool is unavailable
 
-### What is already installed is not this rule's business
+If a capability the task needs is not in your tool list, **say so plainly** and continue
+with what you have. Never rebuild its instructions from memory: a reconstruction looks
+authoritative and is neither current nor reviewed.
 
-Claude Code may load plugin skills from your **user-level** configuration. Those live
-outside this workspace's root and this rule does not reach them. It governs what
-enters the workspace, not what you already have.
+### When the repository's own code integrates with an external service
 
-## Procedure
+That is different from a tool you use. If the repository's code calls a service, its
+agent docs may describe the integration at the contract level — names, endpoints,
+environment variable names, where the client code lives — as the `agents-memory` skill
+directs. That describes the repository, not the external tool.
 
-1. **Confirm you are recording, not installing.** If the user asked you to install,
-   register, or clone something *into this workspace*, say what the rule is in one
-   sentence and record it instead. If they genuinely want the repo on their machine, hand
-   them the clone command to run on the host, **outside** this workspace's root.
-2. **Pick the type.**
+## B. Creating a skill
 
-   | The capability is a… | Type |
-   |---|---|
-   | Document or file format | `document/` |
-   | Visual or design system | `visual-design/` |
-   | API, SDK, protocol, CLI, build tooling | `engineering/` |
-   | How to produce the artifact | `authoring/` |
-   | Practice, review criteria, known traps | `guidance/` |
-   | The specification as published | `reference/` |
+Create a skill only where skills are the product: a skill or plugin source repository
+(for example one with `.claude-plugin/plugin.json` and a `skills/` folder), or a location
+the user names. That is the one case where writing skill content into a repository is the
+task itself. A repository's own procedures under `.agents/skills/` are agent docs, owned
+by the `agents-memory` skill, and are never a copy of an external skill.
 
-   If nothing fits, create the type — lowercase kebab-case, a plain topic noun — and
-   register it in the folder tables **and** in the index that owns this scope, together.
-3. **Name the file after the subject**, in kebab-case, and put the same word in
-   `name`. One subject per file; if the page wants two headings, it is two files.
-4. **Write the page** (below).
-5. **Link it in.** From the page that referred to the capability, and from the index
-   that owns this scope.
-6. **Check nothing was installed.** `git status` will not help — the root is not a
-   repository. Look at the root listing instead. If a folder appeared that should not
-   have, that is the bug to fix.
+1. **One subject per skill.** A skill that wants two unrelated triggers is two skills.
+2. **Name it** in lowercase kebab-case, at most 64 characters, and make the folder name
+   match: `skills/{name}/SKILL.md`.
+3. **Write the frontmatter.** `name` and `description`. The description says what the
+   skill is **and when to use it** — the trigger condition, stated plainly enough that a
+   client picks the skill up without being told to. It is the only text a client reads
+   before deciding to load the skill, so it is routing information, not a summary. The
+   `anthropic-agent-skills` skill gives the allowed keys and the length limits.
+4. **Write the body** in this order:
+   * **Lead with the answer.** The first paragraph settles the question the reader came
+     with.
+   * **The rules that actually bind**, with values where a limit exists.
+   * **A table per shape** — fields, limits, layout, differences.
+   * **A worked example** when the format is fiddly.
+   * **The why**, once, where it changes what someone would do.
+5. **Put long reference material beside it** (`references/`, `scripts/`) rather than in
+   `SKILL.md`, and say in the body when to read each file.
+6. **Validate** with whatever the repository provides (a validation script, the client's
+   plugin validator) and fix every error.
 
-## Writing the page
+**What not to write in a skill:**
 
-**Frontmatter** — `name` and `description`, in the house style used across `.agents/`:
+* Facts about one repository. A skill is read in many repositories; a repository's own
+  facts belong in that repository's agent docs.
+* A copy of another skill, plugin, or MCP server. Name it and say when to use it instead.
+* A placeholder. A skill with no real content looks like coverage and delivers nothing.
 
-```yaml
----
-name: example-capability
-description: What the capability is, the limits that actually bind, and what goes wrong
-  when they are ignored. Read before using or reviewing anything that depends on it.
----
-```
-
-A workspace page is **not** a `SKILL.md` and is never run through Anthropic's
-`quick_validate.py`, so the key allowlist that validator enforces does not constrain one. Frontmatter in
-`.agents/` is `name` and `description` only — no `version`, no `author` — and the
-allowlist applies when writing a real skill for a real installation.
-
-**The body, in this order:**
-
-* **Lead with the answer.** Someone opening this file has a specific question. The first
-  paragraph should settle it.
-* **The rules that actually bind**, not the ones that sound right. If a limit exists,
-  give the value. If a constraint is only sometimes enforced, say so — a rule presented as
-  absolute that turns out to be a lint wastes an hour.
-* **A table per shape.** Fields, limits, layout, differences. Tables beat prose for
-  anything a reader will look up rather than read.
-* **A worked example**, in the target format, when the format is fiddly.
-* **The why**, once, where it changes what someone would otherwise do.
-* **The source**, with the version or commit. Upstream moves, and an undated fact about
-  someone else's system is worth little in a year.
-
-**What not to write:**
-
-* Rules about this workspace. Those are instructions (`rules/`) or knowledge
-  (`.agents/wiki/`). A skills page describes something that lives *outside* the
-  repository. If a page starts saying "always do X", it is in the wrong tree.
-* A copy of the thing. Recording a format means writing the rules and showing one example
-  — not reproducing the source.
-* A placeholder page. A page with no real content is worse than no page: it looks like
-  coverage and delivers nothing. If you do not know enough to write something real, say
-  so instead of writing something empty.
-
-## What this creator refuses
+## What this skill refuses
 
 * Cloning, installing, or vendoring an MCP server, a skill, a plugin, or a marketplace
-  into this workspace. Recording one is the whole job.
-* Writing an instruction. If the finding is "a rule should say X", propose it to the
-  owner; do not write it.
-* Writing into `wiki/` or `.agents/wiki/`, or writing memory. Those belong to other
-  creators.
-* Creating a skill *tree* that installs anything. This tree is documentation. Nothing in
-  it is executed, and no row in the instruction tools block routes to it.
-
-## Gating
-
-A skills page asserts nothing about how an agent must behave, so **writing one is not a
-rule change and is not gated** — no plan approval, no discovery proposal. That is
-different from the never-install rule, which is about what may exist in the workspace
-rather than what may be written down.
-
-If recording a capability reveals a **missing rule**, stop: propose it to the owner, do not
-write it.
+  into a repository.
+* Writing an external capability's content, or a record of it, into a repository.
+* Writing an instruction file on its own initiative. If the finding is "a rule should say
+  X", propose it to the user; do not write it.
