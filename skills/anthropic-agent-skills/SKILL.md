@@ -35,8 +35,9 @@ Allowed properties are: allowed-tools, compatibility, description, license, meta
 
 This is the rule people get wrong most often. A skill that looks reasonable — with
 `version:` and `author:` in the header — does not validate. Note that this validator
-enforces the **upstream** format, and a workspace page here is not a `SKILL.md` and is
-never run through this script. See [This workspace's layout](#this-workspaces-layout)
+enforces the **upstream** format; a repository's own procedures under `.agents/skills/`
+are not `SKILL.md` files and are never run through it. See
+[Where a skill lives, and where it does not](#where-a-skill-lives-and-where-it-does-not)
 below.
 
 `metadata` is the escape hatch. Anything you genuinely need to record that has no
@@ -191,44 +192,25 @@ own worked example, and it carries an eval harness (`scripts/run_eval.py`,
 `run_loop.py`, `aggregate_benchmark.py`) for measuring whether a description triggers
 reliably.
 
-## This workspace's layout
+## Where a skill lives, and where it does not
 
-Deliberately different, and not a mistake.
+A real skill is `{skill-name}/SKILL.md` — in a plugin's `skills/` folder, or a client's
+skills folder — and it is the only kind of file this format describes. It belongs in a
+repository only when skills are that repository's product.
 
-| | Upstream | `.agents/skills/` |
-|---|---|---|
-| Path | `{skill-name}/SKILL.md` | `{type}/{file-name}.md` |
-| Depth | directory + fixed filename | one level, no directory per subject |
-| Trigger | Claude auto-loads and self-selects | an agent reads it when a rule says to |
-| Frontmatter | the six allowed keys only | `name` + `description`, in the house style |
-| Capability gained | real — the skill runs | none — it is a written record |
-
-Two reasons for the divergence:
-
-**Flat, to match house style.** Every other tree here is `.agents/{tree}/{type}/{file}.md`.
-A directory per skill would be the only place in the workspace shaped differently, for no
-gain — these files are documentation, and documentation does not need a directory to
-justify itself.
-
-**Not auto-loaded, and that is fine.** Claude loads installed skills from `.claude/skills/`
-or a plugin marketplace, not from `.agents/`. A page here is reached because a rule points
-at it, the same as every other file in `.agents/`. In exchange, nothing in this tree can
-change what an agent does without going through a rule someone can read and edit.
-
-**The consequence to keep in mind:** a page in `.agents/skills/` is *not* valid against
-`quick_validate.py` and is never checked against it. The six-key allowlist applies when
-writing a real `SKILL.md` for a real installation. A workspace page here carries
-`name` and `description` and nothing else — the validator's rejection of `version:` and
-`author:` is not a conflict to work around, it is the same answer this tree already
-gives.
+A repository's `.agents/skills/` is something else: that repository's own procedures,
+owned by the `agents-memory` skill. They are not `SKILL.md` files, they are not
+auto-loaded, `quick_validate.py` does not apply to them, and they never hold a copy or a
+record of an external skill.
 
 ## Writing one
 
-* One subject per file, and the filename is the subject in kebab-case.
-* Frontmatter `name` and `description`, matching the file's subject.
-* The description says what the capability **is** and **when it applies** — that is the
+* One subject per skill, and the folder name is the skill name in kebab-case.
+* Frontmatter `name` and `description`, matching the skill's subject, within the limits
+  above.
+* The description says what the skill **is** and **when to use it** — that is the
   whole trigger mechanism.
-* Lead with the answer. A reader who opens this file has a specific question.
+* Lead with the answer. A reader who opens the skill has a specific question.
 * Cite the source for anything factual about an external format, and say which version
   it was read from. Upstream moves.
-* Link to it from the page that referred to the capability, so it is reachable.
+* Validate it before it ships, with `quick_validate.py` or the client's plugin validator.

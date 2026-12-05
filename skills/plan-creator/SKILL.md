@@ -16,8 +16,9 @@ This file used to be two — `planning/task-workflow.md` carried the shape and t
 procedure, and the two overlapped at `3.0.0` without either saying so. They are one file
 again, because a request's shape and the procedure for producing it are the same subject.
 
-**The creator writes the plan and nothing else.** The record, `wiki/`, `.agents/wiki/`
-and the work itself belong to other creators. The workflow says when those happen and
+**The creator writes the plan and nothing else.** The record, the agent docs, `wiki/`,
+and the work itself belong to others: the `agents-memory` skill owns `AGENTS.md` and
+`.agents/**`. The workflow says when those happen and
 in what order; it does not perform them. The record's shape is given in §B and §E.
 
 The workflow is not opt-in and needs no trigger phrase: it runs on every request. What
@@ -39,9 +40,9 @@ easier to follow once you know which one it is naming.
 | Artifact | Tracked? | Lives in | Outlives the work? |
 |---|---|---|---|
 | **The plan** | No — `.gitignore` excludes `.agents/plans/` | `{repo}/.agents/plans/` | No. Deleted or abandoned when the work lands. |
-| **The record** | Yes | `{repo}/.agents/memory/tasks/{slug}.md` | Yes. It is the only account of what was agreed. |
+| **The record** | Yes | A history entry, `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`, plus one item in `{repo}/.agents/state/open-work.md` while the work is in flight | Yes. It is the only account of what was agreed. |
 | **The branch** | Yes | The repository's own git history | Yes. The diff is the work. |
-| **The release** | Yes | `wiki/logs/{Major}/{Minor}/{Patch}/` and the two log indexes | Yes. It is the notice a consumer gets. |
+| **The release** | Yes | `wiki/logs/{Major}/{Minor}/{Patch}/` | Yes. It is the notice a consumer gets. |
 
 **Three of the four are tracked, and each of the three outlives the work.** That is the
 whole reason for the shape: the plan is scratch, and the other three are what a reader of
@@ -50,10 +51,11 @@ the record written before the diff exists, every task appending to it in its own
 and the release treated as a task rather than an afterthought — and those sections give the
 reasoning. This table says only what each artifact is and where it goes.
 
-Two of the four need a repository to exist in. **At a workspace root, which is not a git
-repository, only the plan is real**: there is no branch to create, no commit to make, and
-no release to cut, so §C, §F, and the release slot do not apply there. The plan is still
-worth writing — for the stronger reason that no commit could ever capture it.
+Three of the four need a repository to exist in, and the plan does too: it lives in the
+repository doing the work. **A workspace folder that only holds repositories holds none of
+them** — whether it gets an `.agents/` at all is the `agents-memory` skill's decision, and
+it is not where the work lands — so work started there is planned in each repository it
+changes, one plan and one record per repository.
 
 # The workflow
 
@@ -61,10 +63,9 @@ worth writing — for the stronger reason that no commit could ever capture it.
 
 Before starting work:
 
-1. Read `{repo}/.agents/index/memory-index.md` and load any task or state file that
-   matches the request, so you **continue** rather than restart. **In a project only** —
-   a workspace root has no memory tree, so there is nothing to read there and the step is
-   skipped.
+1. Read the repository's agent docs as the `agents-memory` skill directs, and check
+   `{repo}/.agents/state/open-work.md` for an in-flight record that matches the request,
+   so you **continue** rather than restart.
 
 1b. **Make sure `{repo}/.agents/plans/` exists.** Create it if it does not. The folder is
    authorized to be empty, and its absence is never a reason to hold the plan in context
@@ -95,9 +96,9 @@ goes between them.
 
 | # | Slot | What it is |
 |---|---|---|
-| `1` | **The task record** | Creates `{repo}/.agents/memory/tasks/{slug}.md` — the confirmed task list, written *before* any of it is built. **Its branch is strictly `plan/{slug}`.** **In a project**; a root has no memory, so the plan file is the record there. |
+| `1` | **The task record** | Creates the history entry `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` — the confirmed task list, written *before* any of it is built — lists it in the history index, and adds the in-flight item to `{repo}/.agents/state/open-work.md`. **Its branch is strictly `plan/{slug}`.** |
 | `2…n-1` | **The work** | One task per unit of work. |
-| `n` | **The release** | Version, changelog, index rows, and the closing entry on the record. **Its branch is strictly `release/{version}`.** |
+| `n` | **The release** | Version, changelog, and the closing entry on the record; removes the open-work item and updates `{repo}/.agents/state/project-status.md`. **Its branch is strictly `release/{version}`.** |
 
 Splitting applies to the middle only.
 
@@ -186,9 +187,8 @@ and no session identifier. Commit messages are `type(optional scope): descriptio
 imperative, no trailing period, no links, no session trailer. Beyond those, this section
 is only what is specific to running a task list:
 
-- **STRICT RULE: Task 1's branch is ALWAYS `plan/{slug}`.** No exceptions. A record is not documentation — `wiki/` and
-  `.agents/wiki/` are the documentation trees and memory is neither — so `plan` is its
-  type. Work tasks are named for their own primary noun as usual.
+- **STRICT RULE: Task 1's branch is ALWAYS `plan/{slug}`.** No exceptions. A record is not documentation — it is
+  the history entry that states the plan — so `plan` is its type. Work tasks are named for their own primary noun as usual.
 - **STRICT RULE: The final release task's branch is ALWAYS `release/{version}`** — the full `Major.Minor.Patch` it
   ships, with no `v`: `release/1.0.0`, `release/1.2.1`, `release/1.3.0`. It is the only
   branch name that carries dots, and `release` is an allowed branch type for this form
@@ -217,13 +217,12 @@ is only what is specific to running a task list:
 
 **Work independent of the stack is not a second plan.** It is a subagent, spawned by the
 task that needs it, carrying no plan of its own — and the test for which it is: *does the
-later task need the earlier one's result?* The working rule is in
-the root `AGENTS.md` §Multi-agent working; this section says only that a
-subagent is not an exception to the ordering above.
+later task need the earlier one's result?* A subagent is not an exception to the ordering
+above.
 
 ## E. Record as you go
 
-- **Every task appends its own entry to `{repo}/.agents/memory/tasks/{slug}.md`, in the same
+- **Every task appends its own entry to the record's history entry, in the same
   commit as its work** — never in a follow-up commit, and never batched at the end. One
   `### Task k — {branch}` heading per task, saying what landed, what was left, and
   anything the next task now depends on.
@@ -235,11 +234,13 @@ subagent is not an exception to the ordering above.
 
   Nothing is written to the per-task section in advance. Task 1 creates the file with the
   plan and its own entry, and stops there.
-- Record any decision a future session would otherwise re-litigate in
-  `{repo}/.agents/memory/decisions/`.
-- Update the owning index in the same commit as any file you add, move, or remove.
-- Collect anything that should become a rule as a finding, tagged `local`, and present
-  it to the user when the work is done. Do not write it into the set yourself.
+- Record any decision a future session would otherwise re-litigate as a decision record,
+  `{repo}/.agents/decisions/{NNNN}-{slug}.md`, in the shape the `agents-memory` skill
+  gives.
+- Update `AGENTS.md` and every `.agents/` file the task made inaccurate in the same commit
+  as the task's work, as the `agents-memory` skill directs.
+- Collect anything that should become a rule as a finding, and present it to the user
+  when the work is done. Do not write it into an instruction file yourself.
 
 ## F. Pull requests and merging
 
@@ -258,7 +259,7 @@ subagent is not an exception to the ordering above.
   part of the work and where each one went. This is a body edit, not a commit, which is
   precisely why it costs nothing — pushing to branch 1 at this point would invalidate
   every branch above it.
-- The `PR` column of `{repo}/.agents/memory/tasks/{slug}.md` is filled by the **release task**,
+- The `PR` column of the record is filled by the **release task**,
   not by task 1. The release task is last and already contains every branch below it, so
   writing the numbers there rebases nothing.
 - The title is plain and human-readable, never a commit prefix such as `feat:`. The body
@@ -267,8 +268,10 @@ subagent is not an exception to the ordering above.
 - **Ask the user before merging anything, and wait for an explicit yes**, on the same
   terms as the pull request gate above. Never merge on your own initiative, and never
   enable auto-merge without being asked.
-- Once approved, merge in order `1…n`. Wait for each merge to finish before starting the
-  next.
+- Once approved, merge in order `1…n`, each with a **squash merge**: rebase pull request `k`
+  onto the default branch, squash-merge it, then rebase branch `k+1` onto the new default
+  branch and re-target its pull request there before merging it. Wait for each merge to
+  finish before starting the next.
 - **Delete each branch as it merges.** A forge re-targets a stacked pull request only when
   the branch it targets is deleted on merge. Deleting is the signal, and it is the
   platform's own — so make it the default for every merge in a chain. Where a branch has
@@ -280,9 +283,9 @@ subagent is not an exception to the ordering above.
   page says merged, so nothing signals it. This is not a hypothetical: a three-task chain
   once reported three merges with none of the work on the default branch.
 - **After the last merge, verify the default branch rather than the pull requests.** "All
-  merged" is a claim about pull requests; what matters is the default branch. Check that
-  the final branch is an ancestor of it — `git merge-base --is-ancestor <final-branch>
-  origin/master` — or diff the two trees. Report that check as part of the final state
+  merged" is a claim about pull requests; what matters is the default branch. A squash merge
+  rewrites the commits, so diff the trees — `git diff --quiet <final-branch> origin/master`
+  must succeed. Report that check as part of the final state
   below.
 - If a merge conflict appears, resolve it when the correct resolution is unambiguous; when
   resolving it would mean choosing between two behaviors, stop and ask, naming the
@@ -290,9 +293,10 @@ subagent is not an exception to the ordering above.
 - Report the final state: which pull requests merged, in which repositories, in what
   order, the result of the tree check above, and anything left open. Present any
   discovery findings.
-- Close out `{repo}/.agents/memory/tasks/{slug}.md` in the release task's commit: fill the `PR`
-  column, add the release task's own entry, and mark the record done. A record left open
-  after the work merged is a record the next session has to re-verify.
+- Close out the record in the release task's commit: fill the `PR` column, add the release
+  task's own entry, remove its item from `{repo}/.agents/state/open-work.md`, and update
+  `{repo}/.agents/state/project-status.md`. A record left open after the work merged is a
+  record the next session has to re-verify.
 
 **Versions and the release task.** Any pull request follows the template above; merging
 requires user approval per §F. A version change requires the user's explicit approval — including a new
@@ -311,16 +315,11 @@ work while it runs.
 
 - A plan lives at `{repo}/.agents/plans/`, which the repository's `.gitignore`
   excludes. Nothing in it is staged, committed, or pushed, ever.
-- **The plan goes in the repository doing the work.** Root work plans at
-  `<root>/.agents/plans/`; a project at `orgs/{org}/{repo}` plans in
-  `orgs/{org}/{repo}/.agents/plans/`. Never write a project's plan at the root — it
-  splits one repository's reasoning across two places, and the root's next session
-  inherits a plan for work it has no context for.
-- **At a root that is not a git repository, there is nothing to exclude.** `plan-creator`
-  normally verifies the exclusion with `git check-ignore`; that command fails outright at
-  such a root — `fatal: not a git repository` — and the precondition is *unsatisfiable*
-  rather than unmet. The plans are still untracked, for the stronger reason that no commit
-  can ever be made. Write the plan, and note that there is no history to keep it out of.
+- **The plan goes in the repository doing the work.** A project at `orgs/{org}/{repo}`
+  plans in `orgs/{org}/{repo}/.agents/plans/`. Never write a project's plan in a workspace
+  folder above it — a plan there splits one repository's reasoning across two places, and
+  the folder's next session inherits a plan for work it has no context for. Work that spans repositories gets one plan
+  in each repository, covering that repository's tasks.
 - **Verify the exclusion with `git check-ignore`, never by matching the line.**
   Both `.agents/plans/` and `/.agents/plans/` cover the same path — the first
   matches at any depth, the second is anchored to the repository root — so
@@ -348,9 +347,9 @@ work while it runs.
 1. **The request is more than one step.** A single edit needs no plan — write
    the code and skip this creator. The workflow in §A–§F still runs; only the
    plan folder is skipped.
-2. **Read the instruction set first.** The repository's `AGENTS.md`, the indexes
-   its root index routes to, and whatever shared or workspace convention the
-   request triggers. A plan built on a half-read set is a plan to redo.
+2. **Read the repository's agent docs first.** Its `AGENTS.md`, the state files it
+   links, and whatever skill the request triggers. A plan built on half-read docs is a
+   plan to redo.
 3. **Check whether a plan already exists** for the task in flight. Continue it;
    do not start a second one.
 4. **Refine before planning.** State what changes, what does not change, and
@@ -402,7 +401,7 @@ that gate authorises.
 
 - Tick a box as the step completes, never in one pass at the end. A checklist
   filled in afterwards records nothing.
-- Every task still appends its own entry to `{repo}/.agents/memory/tasks/{slug}.md`
+- Every task still appends its own entry to the record's history entry
   in **its own commit**, per §E. The plan is not that record and does not replace it.
 - When the two disagree, the task record wins — it is the one that was reviewed.
 - **The plan's last act is to delete its own folder.** When every box is ticked and the
@@ -426,8 +425,8 @@ that gate authorises.
 
 - Committing anything under `.agents/plans/`, or deleting the `.gitignore`
   entry that keeps it out.
-- Writing the task record, memory, `wiki/`, or `.agents/wiki/` — those belong to
-  other creators.
+- Writing the task record, the agent docs, or `wiki/` — the workflow says when they
+  are written, and the `agents-memory` skill and the documentation creators own them.
 - Starting the work. The plan is not the work.
 - Adding a second center file, or a routing table outside `tasks.md`.
 - Skipping the record, or writing it at the end instead of as task 1.

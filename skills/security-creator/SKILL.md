@@ -14,9 +14,9 @@ or broadcast to repositories it does not describe.
 
 | The page is… | It goes to | Set |
 |---|---|---|
-| A security **policy** true of every repository — secret handling, dependency policy, what never goes in a commit | `{shared}/security/{file}.md` | Shared, **published** |
+| A security **policy** true of every repository — secret handling, dependency policy, what never goes in a commit | A skill, in a skill source repository | Shared, **published** |
 | **This repository's** threat model — its surfaces, its guards, its deployment posture | `{repo}/wiki/security/{file-name}.md` | Local, human |
-| A **procedure or constraint** that exists so an agent behaves correctly here | `{repo}/.agents/wiki/security/{file-name}.md` | Local, agent |
+| A **procedure or constraint** that exists so an agent behaves correctly here | The repository's agent docs, placed by the `agents-memory` skill | Local, agent |
 
 The routing question is: *is this true for more than
 this repository?* Applied to security it has a sharper edge than usual, because both
@@ -55,13 +55,13 @@ the relevant part of.
 
 ## C. The structure
 
-Every security file, in either set, uses this shape. Sections that do not apply are
+Every security file, wherever it goes, uses this shape. Sections that do not apply are
 **deleted, not left empty** — an empty heading reads as "nothing to worry about here",
 which is the one message a security file must never send by accident.
 
 ````
 ---
-name: {kebab-case, unique within the set}
+name: {kebab-case for a skill; a title for an agent doc, as the agents-memory skill gives}
 description: {what it protects and where — one line, 140 characters maximum}
 ---
 
@@ -145,16 +145,12 @@ pages go wrong, and all three read exactly like knowledge.
 
 1. Route by §A. Decide the set before the folder.
 2. Confirm it is a new concern by §B, not a row in a file that already exists.
-3. **Shared only:** confirm the folder is served. `content/security/` is in
-   `INSTRUCTION_FOLDERS`; a file in a shared folder that is not there is never collected.
-4. Write the file to §C, from the code, per §D.
-5. Register it in the index that owns that scope, **in the same commit**.
-6. If it introduces a new automatic behavior, add its trigger row to the Instruction
-   tools block in the root `AGENTS.md` — and note that a
-   row naming a local file is added to *your* repository's appended rows, never to the
-   shared table every consumer mirrors.
-7. **Shared only:** a change under `{shared}/` is a release, and a version change needs the user's approval.
-8. Commit.
+3. Write the file to §C, from the code, per §D.
+4. Link it so it is reachable: a `wiki/` page from `README.md` or its wiki section; an
+   agent doc as the `agents-memory` skill directs, in the same commit.
+5. **Shared only:** a skill's trigger is its `description`. A change to a published skill
+   is a release, and a version change needs the user's approval.
+6. Commit.
 
 ## What this creator refuses
 
@@ -170,10 +166,7 @@ pages go wrong, and all three read exactly like knowledge.
 
 ## Where this applies
 
-**There is no second instruction set.** This workspace is plain `.md` files under
-`.agents/` — no server serving them, no plugin, no connector, nothing to override.
-
 The branch, commit, and pull request conventions are written
 for a repository with a default branch. **The root here has no git at all**, so there is no
 branch to create and no commit to make — root work is written directly and recorded in
-memory. The conventions apply inside `orgs/{org}/{repo}/`.
+its agent docs. The conventions apply inside `orgs/{org}/{repo}/`.

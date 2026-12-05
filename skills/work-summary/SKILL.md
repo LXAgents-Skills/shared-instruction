@@ -32,7 +32,7 @@ Five things. Drop one only when it genuinely does not apply, never to save space
 4. **What needs a decision.** Everything a rule gates and you therefore stopped short
    of: a version bump, a deletion, opening or merging a pull request, declaring an
    override. State the options, and make a recommendation.
-5. **Findings.** Anything worth adding to either instruction set, each in its own block
+5. **Findings.** Any rule worth adding to a skill or to the repository's agent docs, each in its own block
    with the proposed file path, `name`, `description`, and full body — presented at the
    end, one block per finding, never applied first.
 
@@ -62,8 +62,8 @@ has to parse.
 * **Not the request restated.** The user wrote it; they do not need it read back.
 * **Not a place for a session link.** Describe the work; never point at the
   conversation.
-* **Not a substitute for the artifacts.** Memory, indexes, and changelogs are still
-  written. A summary is delivered to a person and then scrolls away; the repository is
+* **Not a substitute for the artifacts.** Agent docs, history entries, and changelogs are
+  still written. A summary is delivered to a person and then scrolls away; the repository is
   what remains.
 
 ## Where it goes
@@ -71,7 +71,7 @@ has to parse.
 To the user, in the reply that ends the task. It is not a file, and it does not get
 committed.
 
-The durable record of the same work belongs in `{repo}/.agents/memory/tasks/` — a
-project's, never a workspace root's — and, for a release, in `wiki/logs/`. The
-summary and the memory entry are written from the same facts; neither replaces the
-other.
+The durable record of the same work belongs in the repository's history entry under
+`{repo}/.agents/history/`, as the `agents-memory` skill directs, and, for a release, in
+`wiki/logs/`. The summary and the history entry are written from the same facts; neither
+replaces the other.

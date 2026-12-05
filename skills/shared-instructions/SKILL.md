@@ -3,43 +3,37 @@ name: shared-instructions
 description: The always-on task and git workflow mandate — what applies to every request without a trigger, and the three permission gates (plan, pull request, merge). Use this skill for every request that will write a file, commit, or change state, before the first change.
 ---
 
-# Workspace Instructions
+# Shared Instructions
 
-**These files are yours to edit.** A convention that lives here is not a vendored copy of
-something better kept elsewhere — it *is* the convention. Improve it locally; there is
-nowhere else for the improvement to go.
+The always-on mandate: what applies to every request that changes something, and the
+three permission gates. The conventions it names are skills in this same plugin; a
+repository uses them where they are installed and never copies them in.
 
-## A. One set
+## A. Where conventions live
 
-There is one instruction set, at `{repo}/.agents/`, and it is authoritative here.
+The organization's conventions are **skills**, installed once per client and read where
+they live. A repository does not hold a copy of them, a list of them, or a summary of
+them — not in `AGENTS.md`, not under `.agents/`, not in a wiki page. A copy drifts from
+the original, and the next agent obeys the stale copy.
 
-**This workspace runs on plain `.md` files.** No MCP server serves them, no plugin supplies
-them, no marketplace distributes them, and no second set exists to reconcile against. A
-capability is recorded as a page, and never
-installed, cloned, or resolved from somewhere else.
+A repository's own `AGENTS.md` and `.agents/**` describe that repository only, and the
+`agents-memory` skill owns them.
 
-The `shared` / `local` vocabulary is retired. *"Is this true beyond this workspace?"* is
-still worth asking of a rule, because a rule that only fits one situation is a sign the rule
-is over-fitted — but the answer no longer decides where the file goes. There is one place it
-goes.
+*"Is this true beyond this repository?"* is still worth asking of a rule. If yes, it is a
+convention and belongs in a skill; if no, it is a fact about the repository and belongs in
+its agent docs.
 
 ## B. Changing a convention
 
-Find the file that owns it — `AGENTS.md`'s Instruction tools block is the routing table and
-gives the path — and edit it. That is the whole procedure.
+A convention changes in the skill that owns it, in the skill's own source repository,
+through that repository's plan, pull request, and release — never by editing a copy in
+the repository you happen to be working in.
 
 The quality bars are the real constraint:
 
 * A rule you **notice is missing** is still proposed to the owner, not written. Editing a
   rule that exists is ordinary work; inventing a new one is gated.
-* Shape: every instruction file carries `name` and `description` frontmatter and covers
-  one subject.
-* A change this large wants a **memory record**, because the root has no version and no
-  history.
-
-**One caution that replaces the old one.** The root is not a git repository, so these files
-have no version history. There is no `git diff` to recover a bad edit from and no rollback.
-**Read before you overwrite, and prefer a targeted edit to a rewrite when you are unsure.**
+* Shape: every skill carries `name` and `description` frontmatter and covers one subject.
 
 ## C. The always-on mandate
 
@@ -52,8 +46,7 @@ request, not how.
 
 On every request you must:
 
-* Read the Instruction tools block in the root `AGENTS.md` and declare the four mandatory
-  tools.
+* Read the repository's agent docs as the `agents-memory` skill directs.
 * **Write a plan, and make sure `.agents/plans/` exists** before any work that is more
   than one step.
 * Refine the requirements and put the plan in front of the user **before** writing a file
@@ -70,29 +63,25 @@ On every request you must:
 * Stop and write a diagnostic report the moment this workflow is bypassed despite
   activation having run.
 
-**The gates are not trigger-gated; the procedures are.** `AGENTS.md` fires most conventions
-from a trigger — the plan procedure on a request of more than one step,
-the branch procedure when a branch is about to exist. What is *not* trigger-gated is the part
-that has to stand before the work starts: **the gates live inline in `AGENTS.md`**, read from
-disk at session start, while the tools supply the procedures that implement them.
+**The gates are not trigger-gated; the procedures are.** Most conventions fire on a
+trigger — the plan procedure on a request of more than one step, the branch procedure when
+a branch is about to exist — and each skill's description carries its trigger. What is
+*not* trigger-gated is the part that has to stand before the work starts: the gates in §D
+apply from the first message of every request.
 
-The activation contract — routing table, precedence order, gates, cost discipline — lives in
-that same `AGENTS.md` and nowhere else. It was briefly a separate rule file, which put
-one hop between the file every session already opens and the rules for how to use it.
+The distinction is the whole design. A permission gate first read at the moment you are
+about to write a file has already failed; a branch-naming procedure read at the moment you
+name a branch has not. So the cheap, always-true half applies from the start, and the
+expensive, sometimes-needed half is loaded when its trigger fires.
 
-The distinction is the whole design. A permission gate first read at the moment you are about
-to write a file has already failed; a branch-naming procedure fetched at the moment you name
-a branch has not. So the cheap, always-true half is inline and the expensive,
-sometimes-needed half is a call.
+The discovery protocol is the sharpest case. Its trigger would fire only once you had
+already recognised a finding for what it is — the point at which writing the rule yourself
+is one edit away. Its gate therefore stands from the start of every request, including the
+request that never mentions rules at all.
 
-The discovery protocol is the sharpest case. Its trigger would fire
-only once you had already recognised a finding for what it is — the point at which writing
-the rule yourself is one edit away. Its gate therefore stands in `AGENTS.md` from the start
-of every request, including the request that never mentions rules at all.
-
-**The four are declared by every repository.** A repository may narrow the rest of its
-declaration block to the conventions it uses; it may not drop one of these four, and it may
-not carry them as a tool row without the inline gates.
+**Four procedures are mandatory in every repository:** `plan-creator`,
+`branching-strategy`, `commit-conventions`, and `discovery-protocol`. Their triggers are
+not optional.
 
 ## D. The three permission gates
 
@@ -110,6 +99,5 @@ already given — for this task or as a standing instruction. Once given, do not
 the work is not permission to open anything, and a green pipeline is not permission to merge
 it.
 
-**This file's name is retired.** It is still called `shared-instructions.md` because earlier
-references point there, and there is nothing shared any more. The content is the always-on mandate, and
-that is what it is about.
+The name `shared-instructions` is kept because earlier references point to it. The content
+is the always-on mandate, and that is what it is about.

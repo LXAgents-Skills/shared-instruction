@@ -26,15 +26,11 @@ Ask it as one question: **would a reader who trusted this page now be wrong?**
 
 That resolves against whatever trees the repository actually has. In practice it reaches
 the human `wiki/` page covering the module, command, public surface, or usage you
-changed; `README.md`, when the change makes its summary wrong; the agent orientation
-page in `.agents/wiki/`, when layout, commands, entry points, or gotchas moved; and
-`{repo}/.agents/memory/state/`, in a project, when what is live, broken, or in
-flight changed.
+changed; and `README.md`, when the change makes its summary wrong.
 
-Indexes and memory are already governed elsewhere — a file added, moved, or removed
-updates its owning index in the same commit, and memory is
-written as you work. This rule
-covers the pages that describe **behaviour**, which nothing else does.
+`AGENTS.md` and `.agents/**` — the agent docs, their state, history, and links — are
+governed by the `agents-memory` skill, which requires them updated in every task that
+changes the repository. This rule covers the human pages that describe **behaviour**.
 
 ## Which commit
 
@@ -60,7 +56,7 @@ is known rather than missed.
 
 Ask, and answer honestly:
 
-1. Does any page in either wiki tree still describe the behaviour I just changed?
+1. Does any page in `wiki/`, or any agent doc, still describe the behaviour I just changed?
 2. Does `README.md` still summarise a project that no longer works that way?
 3. Does an instruction now assert something untrue?
 4. Would a reader who trusted these documents be misled by this commit?
@@ -70,9 +66,9 @@ to present. A "yes" to 4 means say so out loud rather than hoping it is noticed.
 
 ## This is a convention, not automation
 
-Nothing enforces this mechanically. It holds because the root
-`AGENTS.md` puts it in front of an agent
-before the work starts, and because pull request review catches what slips past. If it
+Nothing enforces this mechanically. It holds because this skill's trigger puts it in
+front of an agent before the commit, and because pull request review catches what slips
+past. If it
 ever needs teeth — a check that fails a commit touching source without touching
 documentation — that is a real change to propose, not something this file can assert
 into being.
