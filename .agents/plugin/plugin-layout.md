@@ -44,3 +44,7 @@ claude plugin validate .
 ```
 
 `claude plugin validate .` warns that the plugin has no icon; that warning is known and accepted ([[known-issues]]).
+
+## Always-On Hook
+
+`hooks/hooks.json` registers a SessionStart command that prints `hooks/session-start.md`, the same mechanism `lxagents-memory` uses. That text tells every session to apply the skills without being invoked. Keep it short and keep it in step with the skill names.

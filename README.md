@@ -60,3 +60,7 @@ Agents start at [`AGENTS.md`](AGENTS.md); their docs live in `.agents/`.
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+## Always On
+
+The plugin ships a SessionStart hook (`hooks/`), so its skills apply in every session without being invoked, like `lxagents-memory`.
