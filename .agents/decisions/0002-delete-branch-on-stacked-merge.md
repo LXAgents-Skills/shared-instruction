@@ -1,15 +1,23 @@
 ---
-name: delete-branch-on-stacked-merge
-description: Why stacked pull requests are merged with branch deletion on, so the forge re-targets and the chain actually reaches master.
+name: "0002 Delete Branches When Merging a Stacked Chain"
+description: "Why stacked pull requests are merged with branch deletion on, so the forge re-targets and the chain actually reaches master."
+tags:
+  - agents/decision
+date: 2026-09-30
+status: accepted
 ---
 
-# Delete branches when merging a stacked chain
+# 0002 Delete Branches When Merging a Stacked Chain
+
+Converted on 2026-12-04 from `.agents/memory/decisions/delete-branch-on-stacked-merge.md`. The record below is kept as written; links to files that no longer exist were reduced to their text.
+
+## Record
 
 **Decision, 2026-09-30, owner-approved:** merge a stacked pull request with
 `--delete-branch=true` (the plain `gh pr merge --merge` default), so the forge re-targets
 the next pull request in the chain automatically.
 
-## What went wrong without it
+### What went wrong without it
 
 The `3.2.0` work shipped as three stacked pull requests — #84, #85, #86 — each targeting
 the branch before it. All three were merged with `--delete-branch=false`, which is the
@@ -29,7 +37,7 @@ The merge succeeds either way, so nothing signals the gap.
 <release-branch> origin/master`, or diff the trees. Every pull request reporting MERGED is
 consistent with `master` having none of the work.
 
-## Why deletion is the fix
+### Why deletion is the fix
 
 Deleting the base branch is the forge's own signal to re-target. It is the mechanism the
 platform documents, so it needs no convention of ours to be remembered and no final
@@ -38,7 +46,7 @@ promotion pull request to be remembered either.
 **The cost:** the merged branches are gone from the remote. The commits are on `master`, so
 nothing is lost — a branch is a pointer, not a record. `git log master` is the history.
 
-## How to apply
+### How to apply
 
 * Merge a stacked chain with branch deletion **on**, top to bottom, in order.
 * After the last merge, run the ancestor check above before reporting the work as landed.
@@ -50,7 +58,7 @@ branches are under review as a set — then the forge will not re-target, and th
 a final promotion pull request into `master`. That is a real option; it is just not the
 default, because it is one more step that has to be remembered.
 
-## Promoted to the shared set
+### Promoted to the shared set
 
 This was a local decision first, then raised as a finding and **accepted into the shared
 set at `3.4.0`**: `content/creators/plan-creator.md` §F now makes branch deletion the

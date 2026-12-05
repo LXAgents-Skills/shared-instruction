@@ -1,11 +1,24 @@
 ---
-name: memory-decisions-http-bearer-token
-description: Why the HTTP transport requires a bearer token and refuses to start without one, when the set had no authentication by design.
+name: "0003 The HTTP Transport Requires a Bearer Token"
+description: "Why the HTTP transport requires a bearer token and refuses to start without one, when the set had no authentication by design."
+tags:
+  - agents/decision
+date: 2026-10-09
+status: superseded
+related:
+  - "[[0005-skill-repository-conversion]]"
 ---
 
-# The HTTP Transport Requires a Bearer Token
+# 0003 The HTTP Transport Requires a Bearer Token
 
-## 2026-10-09
+> [!warning] Status
+> Superseded by [[0005-skill-repository-conversion]]: there is no HTTP transport after 2026-12-04.
+
+Converted on 2026-12-04 from `.agents/memory/decisions/http-bearer-token.md`. The record below is kept as written; links to files that no longer exist were reduced to their text.
+
+## Record
+
+### 2026-10-09
 
 **Decision.** The HTTP transport requires `Authorization: Bearer <token>` matching
 `MCP_AUTH_TOKEN` on every route except `GET /healthz`, and the process refuses to start without a

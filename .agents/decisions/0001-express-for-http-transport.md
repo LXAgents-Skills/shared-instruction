@@ -1,12 +1,25 @@
 ---
-name: memory-decisions-express-for-http-transport
-description: Why express became the third runtime dependency, for the HTTP transport.
+name: "0001 Express for the HTTP Transport"
+description: "Why express became the third runtime dependency, for the HTTP transport."
+tags:
+  - agents/decision
+date: 2026-09-29
+status: superseded
+related:
+  - "[[0005-skill-repository-conversion]]"
 ---
 
-# express as a third runtime dependency
+# 0001 Express for the HTTP Transport
+
+> [!warning] Status
+> Superseded by [[0004-rust-rmcp-and-axum]] in 6.0.6, and the server itself was removed by [[0005-skill-repository-conversion]].
+
+Converted on 2026-12-04 from `.agents/memory/decisions/express-for-http-transport.md`. The record below is kept as written; links to files that no longer exist were reduced to their text.
+
+## Record
 
 > **Superseded in 6.0.6.** The server is Rust now and has no express; see
-> [`rust-rmcp-and-axum.md`](rust-rmcp-and-axum.md). Kept as the record of the Node design.
+> `rust-rmcp-and-axum.md`. Kept as the record of the Node design.
 
 `.agents/rules/repository.md` states the runtime dependencies are the MCP SDK and zod, and
 that adding a third "needs a reason in `.agents/memory/decisions/`". This is that reason.
@@ -17,7 +30,7 @@ that adding a third "needs a reason in `.agents/memory/decisions/`". This is tha
 > where they are wrong. A superseded decision that is still on disk is the record of why this
 > repository looked the way it did — deleting it would leave a reader with a `git log` entry
 > and no explanation. See
-> [`../tasks/sse-to-mcp-transport.md`](../tasks/sse-to-mcp-transport.md).
+> `../tasks/sse-to-mcp-transport.md`.
 
 **Decision.** `express@^5.2.1` is a production dependency, used by the HTTP transport.
 

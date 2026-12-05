@@ -1,20 +1,33 @@
 ---
-name: memory-decisions-rust-rmcp-and-axum
-description: Why the server is Rust on rmcp and axum, what each runtime dependency is for, and how the Node shapes (two entry points, cluster, express middleware) were mapped.
+name: "0004 Rust on rmcp and axum"
+description: "Why the server is Rust on rmcp and axum, what each runtime dependency is for, and how the Node shapes (two entry points, cluster, express middleware) were mapped."
+tags:
+  - agents/decision
+date: 2026-11-14
+status: superseded
+related:
+  - "[[0005-skill-repository-conversion]]"
 ---
 
-# Rust on rmcp and axum
+# 0004 Rust on rmcp and axum
+
+> [!warning] Status
+> Superseded by [[0005-skill-repository-conversion]]: the Rust server was removed on 2026-12-04.
+
+Converted on 2026-12-04 from `.agents/memory/decisions/rust-rmcp-and-axum.md`. The record below is kept as written; links to files that no longer exist were reduced to their text.
+
+## Record
 
 **Decision.** From 6.0.6 the server is a Rust crate. The MCP protocol is `rmcp` (the official
 MCP Rust SDK, <https://github.com/modelcontextprotocol/rust-sdk>), and the HTTP transport is an
 `axum` router. This supersedes
-[`express-for-http-transport.md`](express-for-http-transport.md), which stays on disk as the
+`express-for-http-transport.md`, which stays on disk as the
 record of why the Node server looked the way it did.
 
 **Why.** The owner asked for every repository in the organization to move to Rust on these two
 crates, on 2026-11-14. The tool surface, the routes and the guards were to stay the same.
 
-## The runtime dependencies, and what each is for
+### The runtime dependencies, and what each is for
 
 | Crate | For |
 |---|---|
@@ -25,7 +38,7 @@ crates, on 2026-11-14. The tool surface, the routes and the guards were to stay 
 | `serde_json` | JSON bodies: checking a request parses, and writing the error envelope and the health check. |
 | `sha2`, `subtle` | The bearer-token check: both values hashed to fixed length, then compared in constant time. |
 
-## How the Node shapes were mapped
+### How the Node shapes were mapped
 
 * **Two entry points became two binaries**, one per former file, so the documented commands
   stay one-to-one: `lxagents-shared-instruction` for `dist/index.js`, and
