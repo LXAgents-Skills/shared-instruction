@@ -1,0 +1,33 @@
+---
+name: Project Status
+description: Current state of the repository, including implemented capabilities, build and test health, and maturity, as last verified.
+tags:
+  - agents/state
+updated: 2026-12-05
+---
+
+# Project Status
+
+> [!abstract] Snapshot
+> The shared instruction set ships as 45 Agent Skills in the Claude Code plugin `lxagents-shared-instruction`. The Rust MCP server is gone.
+
+## Implemented Capabilities
+
+- 45 skills under `skills/`: complete, see [[skill-publishing]]
+- Plugin and marketplace manifests: complete, see [[plugin-layout]]
+- Validation script: complete, see [[validate-plugin]]
+
+## Build and Test Health
+
+| Check | Command | Last Result | Verified |
+|-------|---------|-------------|----------|
+| Repository validator | `./scripts/validate.sh` | pass | 2026-12-05 |
+| Plugin validator | `claude plugin validate .` | pass, one warning (see [[known-issues]]) | 2026-12-05 |
+
+## Versions and Environment
+
+- Plugin version `6.0.6`, pinned in `.claude-plugin/plugin.json`. Nothing is built.
+
+## Last Change
+
+- [[2026-12-04-skill-repo-conversion|2026-12-04 Skill Repository Conversion]]

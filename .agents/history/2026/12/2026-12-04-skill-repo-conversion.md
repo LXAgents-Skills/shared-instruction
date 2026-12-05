@@ -53,3 +53,11 @@ Depends on `LXAgents-Skills/memory` merging first, because it ships the `agents-
 - Removed or redirected the conflicting parts of `instruction-creator`, `information-creator`, `discovery-protocol`, `change-propagation`, `work-summary`, `repository`, `shared-instructions`, `changelog-creator`, `no-session-links`, `security-creator`, `versioning`, `branch-and-commit` (task 1 is now `plan/{slug}`), `anthropic-agent-skills`, and `mcp-builder`. `gate-enforcement` had no conflict and is unchanged.
 - `commit-conventions`: agent-doc updates ride in the same commit, and a whole task is never batched into one commit.
 - `scripts/validate.sh`: `OK: 45 skill(s) valid`. `claude plugin validate .`: passed, with the icon warning and the README install-line advice.
+
+### Task 4 — docs/agents-memory
+
+- Converted `.agents/memory/tasks/` into dated history entries under `.agents/history/2026/{MM}/`, and `.agents/memory/decisions/` into `.agents/decisions/0001`–`0004`; the three server decisions are superseded by `0005-skill-repository-conversion`.
+- Converted `.agents/rules/` and `.agents/wiki/` into `.agents/plugin/` and `.agents/security/` domain docs and procedures under `.agents/skills/`; rules that only applied to the Rust server were dropped. Repository state became `project-status.md`; the unapplied plan-creator findings became a known issue.
+- Deleted `.agents/index/`, `.agents/memory/`, `.agents/rules/`, and `.agents/wiki/`.
+- Rewrote `AGENTS.md` as the memory entry file, `README.md` with the marketplace and clone install routes, and `wiki/` (overview, architecture, install, skills, security model). Deleted the server-only wiki pages: Docker, environment, setup, connector, and MCP-surface docs.
+- `scripts/validate.sh`: `OK: 45 skill(s) valid`.
