@@ -1,7 +1,7 @@
 {
   "name": "lxagents-shared-instruction",
   "displayName": "LXAgents Shared Instruction",
-  "version": "6.0.7",
+  "version": "6.0.8",
   "description": "The LXAgents shared agent instruction set as Agent Skills: planning, branching, commits, pull requests, versioning, documentation, code review, GitHub and GitLab, and document formats.",
   "author": {
     "name": "LXAgents"
