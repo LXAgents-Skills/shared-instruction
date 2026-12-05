@@ -1,3 +1,8 @@
+---
+name: memory-tasks-connector-registration-and-pr-merge
+description: Task record kept from before the skill-repository conversion.
+---
+
 # Task — connector registration, `.gitignore`, and two open pull requests
 
 Register the deployed connector, land an uncommitted `.gitignore` change on an existing

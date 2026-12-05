@@ -1,0 +1,12 @@
+{
+  "name": "lxagents-shared-instruction",
+  "displayName": "LXAgents Shared Instruction",
+  "version": "6.0.6",
+  "description": "The LXAgents shared agent instruction set as Agent Skills: planning, branching, commits, pull requests, versioning, documentation, code review, GitHub and GitLab, and document formats.",
+  "author": {
+    "name": "LXAgents"
+  },
+  "repository": "https://github.com/LXAgents-Skills/shared-instruction",
+  "license": "MIT",
+  "keywords": ["agents", "instructions", "skills", "git", "conventions", "lxagents"]
+}

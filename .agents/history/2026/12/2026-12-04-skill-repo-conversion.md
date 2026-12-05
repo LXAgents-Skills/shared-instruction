@@ -34,3 +34,12 @@ Depends on `LXAgents-Skills/memory` merging first, because it ships the `agents-
 - Added this record, `.agents/history/history-index.md`, and `.agents/state/open-work.md` in the memory layout.
 - Left every other `.agents/` file unchanged; task 4 converts them.
 - Next: task 2 removes the server and moves `content/` to `skills/`.
+
+### Task 2 — refactor/skill-repo
+
+- Moved each of the 48 files under `content/` to `skills/{name}/SKILL.md` with `git mv`. The skill name is the old tool id without its `lxagents_skills_shared_instruction_` prefix, in kebab-case (`skills/github/api.md` became `github-api`). Each `description` now carries the trigger condition that `content/automation.md` gave the tool.
+- Deleted `content/automation.md`, the Rust server (`src/`, `tests/`, `Cargo.toml`, `Cargo.lock`), `Dockerfile`, and `.dockerignore`. Dropped the build-output rules from `.gitignore`; `/.agents/plans/` stays ignored.
+- Added `.claude-plugin/plugin.json` (version stays `6.0.6` until the release task), `.claude-plugin/marketplace.json`, and `scripts/validate.sh`.
+- Added frontmatter to two legacy task files under `.agents/memory/tasks/` so `scripts/validate.sh` passes; task 4 converts them.
+- `scripts/validate.sh`: `OK: 48 skill(s) valid`. `claude plugin validate .`: passed, with an icon warning and the README install-line advice.
+- Left for task 4: `AGENTS.md`, `.agents/`, `README.md`, and `wiki/` still describe the server.

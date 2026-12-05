@@ -1,0 +1,13 @@
+{
+  "name": "lxagents-shared-instruction",
+  "owner": {
+    "name": "LXAgents"
+  },
+  "plugins": [
+    {
+      "name": "lxagents-shared-instruction",
+      "source": "./",
+      "description": "The LXAgents shared agent instruction set as Agent Skills: planning, branching, commits, pull requests, versioning, documentation, code review, GitHub and GitLab, and document formats."
+    }
+  ]
+}
