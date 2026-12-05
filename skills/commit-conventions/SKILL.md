@@ -40,6 +40,10 @@ tool or model is fine; a line carrying a session identifier is not.
 
 * Commit each logical change, or each group of genuinely related changes.
 * **Never batch a whole session into one commit.**
+* **Never batch a whole task into one commit either.** A pull request normally holds several
+  commits, one per logical change (for example: remove the old code, move the content, add the
+  manifests, update the docs). A pull request with a single commit is right only when its task
+  really is one logical change, such as a release-notes-only release.
 * Review the diff before every commit.
 
 ## What rides along
