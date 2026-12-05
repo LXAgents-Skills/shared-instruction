@@ -1,3 +1,8 @@
+---
+name: memory-tasks-mcp-list-selection-gate
+description: Task record kept from before the skill-repository conversion.
+---
+
 # Task — mcp_list selection gate and org URLs
 
 Make `mcp_list` route through an explicit user selection, and say where the servers are
