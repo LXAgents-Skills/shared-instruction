@@ -1,6 +1,3 @@
-# Build output, made by `cargo build`
-/target/
-
 # Logs
 *.log
 
@@ -13,10 +10,6 @@
 .DS_Store
 .idea/
 .vscode/
-
-# Runtime
-coverage/
-*.pid
 
 # Agents
 /.agents/plans/
