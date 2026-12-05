@@ -19,11 +19,11 @@ Replaces the Rust MCP server that served `content/` one tool per file with the C
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Record the plan and the minimal memory skeleton | `plan/skill-repo` | |
-| 2 | Remove the Rust server and Docker; move `content/` to `skills/`; add `.claude-plugin/` and `scripts/validate.sh` | `refactor/skill-repo` | |
-| 3 | Change the published skills so none conflicts with the agents-memory skill | `fix/memory-conflicts` | |
-| 4 | Convert `AGENTS.md` and `.agents/` to the memory layout; rewrite `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | |
-| 5 | Release 6.0.7 | `release/6.0.7` | |
+| 1 | Record the plan and the minimal memory skeleton | `plan/skill-repo` | #31 |
+| 2 | Remove the Rust server and Docker; move `content/` to `skills/`; add `.claude-plugin/` and `scripts/validate.sh` | `refactor/skill-repo` | #32 |
+| 3 | Change the published skills so none conflicts with the agents-memory skill | `fix/memory-conflicts` | #33 |
+| 4 | Convert `AGENTS.md` and `.agents/` to the memory layout; rewrite `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | #34 |
+| 5 | Release 6.0.7 | `release/6.0.7` | #35 |
 
 Depends on `LXAgents-Skills/memory` merging first, because it ships the `agents-memory` skill this work defers to.
 
@@ -61,3 +61,9 @@ Depends on `LXAgents-Skills/memory` merging first, because it ships the `agents-
 - Deleted `.agents/index/`, `.agents/memory/`, `.agents/rules/`, and `.agents/wiki/`.
 - Rewrote `AGENTS.md` as the memory entry file, `README.md` with the marketplace and clone install routes, and `wiki/` (overview, architecture, install, skills, security model). Deleted the server-only wiki pages: Docker, environment, setup, connector, and MCP-surface docs.
 - `scripts/validate.sh`: `OK: 45 skill(s) valid`.
+
+### Task 5 — release/6.0.7
+
+- Set `version` to `6.0.7` in `.claude-plugin/plugin.json` and added `wiki/logs/6/0/7/CHANGELOG.md`.
+- Filled the PR column, closed the open-work item, and updated `project-status.md`.
+- No git tag.
