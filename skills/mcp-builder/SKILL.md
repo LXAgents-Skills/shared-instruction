@@ -11,8 +11,8 @@ two things it does *not* do: there is no discovery beyond what you declare, and 
 state model. Everything below is either how to use the contract well, or a specific way a
 real server breaks.
 
-**This page is about building a server.** What this workspace does when one is *handed to
-it* — recorded as a page, never installed — is a different subject, and it is not covered here.
+**This page is about building a server.** What to do when one is *handed to you* — use it
+in place, never install or vendor it — is the `mcp-server` skill's subject.
 
 ---
 

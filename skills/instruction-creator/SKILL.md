@@ -10,26 +10,28 @@ else.
 
 ## Procedure
 
-1. **Name the repository.** The rule goes in `{repo}/.agents/`, where `{repo}` is the
-   repository doing the work. There is **one set** — this workspace is plain `.md` files,
-   with no server serving them and no second set to reconcile against.
-2. **Confirm it does not already exist.** Check `agents-index.md`. If something already
-   covers the subject, extend that file — **but only when the extension shares that file's
-   `name`** (step 4). A new rule about a new topic is a **new file**, whatever the old file
-   happens to mention nearby.
-3. **Choose or create the folder.** Use the repository's folder tables.
-   If nothing fits, create a new folder — lowercase kebab-case, a plain topic noun — and
-   register it in those tables in the same commit.
-4. **Write the file.** Frontmatter is **`name` and `description` only** — see below.
-   **One topic**, one `#` H1, and only what belongs to that topic. Rules in the imperative
-   and testable: a reader must be able to tell whether they complied. Replace "should
-   generally" with the actual condition.
-5. **Register it** in the index that owns that scope, in the same commit.
-6. **If it introduces a new automatic behavior**, add its trigger row to the
-   Instruction tools block in the root `AGENTS.md`.
-7. **Commit.**
+1. **Decide where the rule belongs.** Ask: *is this true beyond one repository?*
+   * **Yes** — it is a convention. It belongs in a skill, changed in that skill's own
+     source repository through its normal plan and release. Never in a copy inside the
+     repository you are working in.
+   * **No** — it is a fact about one repository. It belongs in that repository's agent
+     docs, placed as the `agents-memory` skill directs (a domain doc for a rule, a
+     repository procedure for a step-by-step task).
+2. **Confirm it does not already exist.** Search the installed skills and the
+   repository's agent docs. If something already covers the subject, extend that file —
+   **but only when the extension shares that file's subject** (step 3). A new rule about a
+   new topic is a **new file**, whatever the old file happens to mention nearby.
+3. **Write the file.** **One topic**, one `#` H1, and only what belongs to that topic.
+   Rules in the imperative and testable: a reader must be able to tell whether they
+   complied. Replace "should generally" with the actual condition. Frontmatter is below.
+4. **Wire its trigger.** A skill's trigger is its `description` — say when to use it, in
+   words a client can match. A repository rule is linked from that repository's
+   `AGENTS.md` and related agent docs, as the `agents-memory` skill directs.
+5. **Commit** the rule together with the `AGENTS.md` and `.agents/` updates it needs.
 
-## Frontmatter is `name` and `description`. Nothing else.
+## Frontmatter: `name` and `description`, and never a version or an author
+
+For a skill, the frontmatter is `name` and `description` and nothing else:
 
 ```yaml
 ---
@@ -37,6 +39,9 @@ name: one-kebab-case-name
 description: What it covers, and when it applies — one or two lines.
 ---
 ```
+
+For a repository's agent doc, the `agents-memory` skill gives the frontmatter. In
+neither case does a file carry `version` or `author`.
 
 **No `version`. No `author`.** Those keys were carried from the served-set model, where a
 file's version told a consumer which release it had adopted. That model is gone, so they
@@ -60,12 +65,12 @@ control at the root to recover the authorship.
 **There is no consumer to serve.** A version is a claim made to someone downstream. There
 is no downstream.
 
-**What still matters is provenance, and it is recorded elsewhere** — in a
-project's memory for what it may remember, and in a history page for how this tree reached its current shape. A file's history is a memory concern, not a
-frontmatter key.
+**What still matters is provenance, and it is recorded elsewhere** — in version
+control, and in the repository's history entries. A file's history is not a frontmatter
+key.
 
 **Do not reintroduce either key** to record that a file changed. If a change is worth
-announcing, that is a memory record or the tree's history, not a number in a header.
+announcing, that is a history entry or a release note, not a number in a header.
 
 ## One file holds one subject
 
@@ -87,11 +92,12 @@ near-duplicate but has a different subject is not one. **Duplication is the less
 here**, and this workspace has the receipts: a block copied into six creator files on
 purpose, registered as an allowed exception, and then drifted into a claim about a server
 that no longer existed — six identical copies, all wrong in the same direction, because
-nobody edits six places when one rule changes. **A fact is stated in the tool that owns it, and
-another tool that needs it states it in a sentence of its own, never by pointing at the first.**
+nobody edits six places when one rule changes. **A fact is stated in the file that owns it.
+Another file that needs it states the one fact in a sentence of its own, or names the skill
+that owns it — never copies its procedure.**
 
-**"It makes this file unusable on its own."** Each tool must be usable on its own, and none
-points at another. That is not licence to carry a neighbour's procedure. A creator that
+**"It makes this file unusable on its own."** Each skill must be usable on its own. That is
+not licence to carry a neighbour's procedure. A creator that
 also carried the commit format, the session-link rule, the placement mandate, and the
 discovery gate was 85 lines of somebody else's rules wrapped around 45 lines of its own —
 and the part an agent actually needed was the smaller share. **State the one fact you
@@ -101,19 +107,17 @@ need, in a sentence, and stop.**
 
 * Writing documentation into an instruction folder, writing state, or writing a plan —
   those belong to other creators, and a plan is written before this creator runs.
-* Putting rules in `AGENTS.md` or in any index. Those are entry points and routers.
+* Putting rules in `AGENTS.md`. It is a summary and an index.
 * Appending a rule to a file whose `name` it does not share. **That is a new file.**
 * Adding a `version` or an `author` to frontmatter. **`name` and `description` only.**
 * **Copying another file's body** so this one reads on its own. State the one fact you
   need, not the procedure around it.
-* **Writing anything that assumes an MCP server, a plugin, or a second instruction set.**
-  This workspace is plain `.md`. If content is served from somewhere else, that is a
-  finding to propose, not a new
-  rule.
+* **Copying a skill's, plugin's, or MCP server's content into a repository as a rule.**
+  Name the skill instead; the `agents-memory` skill forbids the copy.
 
 ## Where this applies
 
 The branch, commit, and pull request conventions are written
 for a repository with a default branch. **The root here has no git at all**, so there is no
 branch to create and no commit to make — the root work is written directly and recorded in
-memory. The conventions apply inside `orgs/{org}/{repo}/`.
+its agent docs. The conventions apply inside `orgs/{org}/{repo}/`.

@@ -11,26 +11,15 @@ Rules that are true of **this** workspace only.
 
 This workspace is **standalone, permanently**.
 
-The instruction set lives at `.agents/` and is authoritative. It began as a copy of a
-shared set served over MCP; that server is gone, and the copy is now the original. There
-is nothing to resolve, no `agents://` scheme, and no upgrade path to one. This is not a
-deployment mode to be migrated away from.
+Its own `AGENTS.md` and `.agents/` are its agent docs, in the layout the `agents-memory`
+skill gives. The organization's conventions come from installed skills and plugins, which
+are used where they live and never copied into the workspace. There is no shared set to
+resolve, no `agents://` scheme, and no local copy of a convention to keep in step.
 
 Consequences to keep in mind:
 
-* **The files under `.agents/` are yours to edit.** The old rule — do not improve them
-  locally, a change belongs upstream — is withdrawn. It was right while an upstream
-  existed and would have rejected the change; it would now freeze the set against every
-  future correction with nowhere to send it. The quality bars still apply: a *missing* rule is proposed to the owner,
-  and a rule file carries `name` and `description` frontmatter and covers one subject.
-* **There is no migration procedure.** The old steps — delete `git/`, `prompts/`,
-  `creators/`, `planning/` and the shared `rules/` files, then install a connector
-  bootstrap block — described a destination that no longer exists. Executing them would
-  delete the instruction set. They are gone deliberately.
-* **The five files that described the old distribution model were merged into
-  one wiki history page and deleted on 2026-10-04** — 1201 lines carrying the connector's tool surface, the
-  three-state toolless diagnosis, and the duplicate-audit technique. That page is history:
-  nothing routes to it for permission.
+* **The agent docs are yours to edit**, and the `agents-memory` skill says how. A
+  *missing* rule is still proposed to the owner, never self-applied.
 * **The root is not a git repository, so these files have no version history.** Read
   before overwriting, and prefer a targeted edit to a rewrite when unsure.
 
@@ -39,7 +28,10 @@ Consequences to keep in mind:
 **The root is the repository. It is the workspace itself: the thing that owns the
 instruction set, holds the projects, and is the unit everything else is measured against.**
 It has no `.git` folder, and never will — so it is **not a git repository**, and that is a
-deliberate property of the architecture rather than something missing.
+deliberate property of the architecture rather than something missing. For the
+`agents-memory` skill it is one repository without version control, and each project
+under `orgs/` or `Personal/` that has its own `.git` is a separate, nested repository with
+its own agent docs.
 
 **The two words mean different things here, and conflating them is what breaks a check.**
 
@@ -56,20 +48,20 @@ error that produced health checks that reported a clean tree as broken.
 **What follows for git, and what does not.** Never run `git init`, `git commit -a`, or
 `git clean` here: git would resolve to a **parent** directory rather than failing cleanly,
 so the command lands somewhere nobody intended. Every git command runs from inside a project
-folder. The `git/` conventions in `.agents/git/` apply there, not here.
+folder. The git conventions (the `branching-strategy` and `commit-conventions` skills) apply
+there, not here.
 
 Three practical effects at this level:
 
-* No branch, no commit, and no push. So the plan's `git check-ignore` check on
-  `.agents/plans/` is **unsatisfiable rather than unmet** — it fails with
-  `fatal: not a git repository` — and the git steps of a plan are skipped, not failed.
+* No branch, no commit, and no push. Work that needs them happens in a project folder,
+  and its plan and record live in that project.
 * `wiki/logs/` does not exist: no version, no release history.
 * **`AGENTS.md` may be edited directly. Nothing protects it** — so read before overwriting,
   and prefer a targeted edit to a rewrite. There is no diff and no rollback here.
 
 The root is not on GitHub or GitLab and never will be. **That is about the remote, not about
-the ownership** — the 86 organization folders under `.agents/wiki/{org}/` *are* published
-elsewhere, and each README carries both forge URLs.
+the ownership** — the projects under `orgs/{org}/` *are* published elsewhere, each on its own
+forge.
 
 ## The Proxy Rule
 
@@ -103,7 +95,7 @@ What replaced it:
   CLAUDE.md      imports AGENTS.md, for Claude Code
   README.md      human overview
   server.py      the shared proxy
-  .agents/       instructions, indexes, agent wiki, skills, plans
+  .agents/       agent docs (agents-memory layout); plans/ untracked
   wiki/          human documentation
   orgs/{org}/{repo}/  hosted project, one git repo each
   Personal/{project}/  un-hosted, local-only
@@ -167,68 +159,49 @@ rule is not "avoid absolute paths in commands."
   precedent for a `.venv/`, `node_modules/`, or build output, which are still forbidden.
   Stated with its reasoning in the root
   `AGENTS.md` §Conventions.
-* **No `INDEX.md` anywhere.** Indexes live in `.agents/index/{scope}-index.md`.
-* **No third documentation tree.** `wiki/` and `.agents/wiki/` are the only two.
-  `.agents/skills/` records things that live outside this workspace and is not a
-  documentation tree about it.
+* **No second human documentation tree.** `wiki/` is the one; the agent docs under
+  `.agents/` follow the `agents-memory` skill.
 * **No new root file.** The four root files are the whole set; anything else is a page in
   `wiki/`.
-* **No loose file at the root of `.agents/`, `wiki/`, `.agents/wiki/`, or
-  `.agents/plans/`.** Every page lives inside a folder. Inside a *project*,
-  `.agents/memory/` joins that list — this root has no memory tree at all.
+* **No loose page at the root of `wiki/`.** Every page lives inside a folder.
 * **No third-party repository, and no installed capability of any kind.** See below.
 
 ## This workspace runs on plain files
 
-**Everything here is a `.md` file on disk.** The instruction set, the plans, the task
-records, the capability pages — all of it is text a person could read and edit with any
-editor. **No MCP server serves any of it. No plugin supplies any of it. No marketplace
-distributes it.** Nothing here is fetched at runtime, and nothing here can be out of date
-because something upstream moved.
-
-That is the premise, not a limitation to work around. It means the whole instruction set is
-readable in one sitting, diffable by eye, and editable with the tools already on the machine.
-The rule below is the consequence: if something *cannot* be a page here, it does not belong
-here at all.
+**Everything the workspace owns is a file on disk** — its agent docs, plans, and human
+documentation are text a person could read and edit with any editor. Conventions that come
+from an installed skill, plugin, or MCP server are read from that source while you work,
+and nothing of them is written into the workspace, so nothing here goes stale when
+upstream moves.
 
 ## The never-install rule
 
 **If you are handed the contents of an MCP server, a skill, a plugin, or a marketplace —
-or a clone of one — you do not add it to this workspace. You write it down.**
+or a clone of one — you do not add it to this workspace, and you do not write it down
+here either.** Use it where it lives; the `agents-memory` skill forbids recording its
+content in a repository.
 
 | What you were given | What you do instead |
 |---|---|
-| An MCP server (repo, zip, or pasted source) | Describe it in `.agents/skills/{type}/{file-name}.md` |
-| A skill — one `SKILL.md`, or a skills repository | Describe it in `.agents/skills/{type}/{file-name}.md` |
-| A plugin or plugin marketplace | Describe it in `.agents/skills/{type}/{file-name}.md` |
-| A clone already sitting in the workspace | Delete it, then record it as above |
-
-The record is one page per capability, under `.agents/skills/{type}/`, named for what it
-describes.
+| An installed skill or plugin, or a connected MCP server | Use it as it directs. |
+| One that is not installed | Tell the owner how to install it at the user level, in their own client. |
+| A repository, zip, or pasted source | Read it for the question in front of you; if the owner wants it on disk, give them the clone command to run outside this workspace's root. |
+| A clone already sitting in the workspace | Report it to the owner as a finding. |
 
 **Why.** A checkout at a non-git root cannot be versioned, so it drifts silently and
 cannot be rolled back. It drags in a build system, a dependency tree, and a license
-position this workspace never took on. And installing a capability changes what an agent
-does here, permanently, from outside the instruction set that is supposed to be
-auditable — a file nobody reviewed decides behaviour. Writing it down gives the same
-knowledge with none of those costs: the record is a page, it is reviewable, it is
-editable, and if the upstream changes you can update one paragraph instead of a
-tree.
+position this workspace never took on. And a copy of someone else's instructions changes
+what an agent does here from outside anything reviewed, then goes stale when the original
+moves.
 
 **The boundary is not "is it useful".** It is *where it comes from*. Something you built
 in `orgs/{org}/{repo}/` or `Personal/{project}/` is a project, and it belongs there — that
 folder is a real repository and can hold dependencies. What is forbidden is a
 capability sourced from outside this workspace being brought into the root.
 
-**Already gone, and not coming back.** `anthropics/skills/` and
-`LXAgents-Skills/shared-instruction/` were both cloned here, and both were deleted on
-2026-10-04. If you need either, clone it elsewhere on your machine — outside this
-workspace's root — and work there.
-
-**What still exists.** Skills you already have installed at the *user* level, in Claude
-Code's own plugin configuration, are none of this rule's business. They are not in this
-workspace and this rule does not reach them. It governs what enters the workspace, not
-what you already have.
+**What still exists.** Skills and plugins installed at the *user* level, in the client's
+own configuration, are none of this rule's business. They are not in this workspace. The
+rule governs what enters the workspace, not what you already have.
 
 ## What copies to another machine
 
@@ -237,25 +210,18 @@ Copy `.agents/` and the four root files. **Do not copy `wiki/`.**
 `wiki/` is the human documentation for one workspace on one machine: it names that
 machine's paths, and two people running the same system want different documents of it.
 `.agents/` is the opposite case — it is the thing that must read identically everywhere,
-or two PCs hold two instruction sets that disagree about how work gets done.
+or two PCs hold two sets of agent docs that disagree about the same workspace.
 
 | Travels | Stays |
 |---|---|
-| `.agents/` — rules, indexes, creators, skills, agent wiki | `wiki/` — human documentation, written per machine |
+| `.agents/` — the agent docs | `wiki/` — human documentation, written per machine |
 | `AGENTS.md`, `CLAUDE.md`, `README.md` | `.agents/plans/` — in flight, and about one machine's work |
 | `server.py` | any project under `Personal/` or `orgs/{org}/{repo}/` |
 
-**A rule that reaches into `wiki/` is fine; a rule that lives there is not.** `.agents/`
-links out to `wiki/` for facts it does not own — 16 such links, across 8 files — and those
-resolve only where a `wiki/` exists. The dependency runs one way, and that one-wayness is
-what makes the copy sound: the instruction set never depends on a document that was not
-carried.
-
-**Therefore the project-wiki index stays.** It
-routes into a tree that is not copied, so on a machine that has not written one yet those
-rows resolve to nothing — which the file now says outright. Deleting the index instead
-would orphan five links and leave the human tree unreachable on any machine, which is the
-opposite of what this rule is for.
+**An agent doc that names a `wiki/` page is fine; a rule that lives in `wiki/` is not.**
+Such a reference resolves only where a `wiki/` exists. The dependency runs one way, and
+that one-wayness is what makes the copy sound: the agent docs never depend on a document
+that was not carried.
 
 ## Working agreements
 

@@ -43,3 +43,13 @@ Depends on `LXAgents-Skills/memory` merging first, because it ships the `agents-
 - Added frontmatter to two legacy task files under `.agents/memory/tasks/` so `scripts/validate.sh` passes; task 4 converts them.
 - `scripts/validate.sh`: `OK: 48 skill(s) valid`. `claude plugin validate .`: passed, with an icon warning and the README install-line advice.
 - Left for task 4: `AGENTS.md`, `.agents/`, `README.md`, and `wiki/` still describe the server.
+
+### Task 3 — fix/memory-conflicts
+
+- Deleted `index-creator`, `memory-creator`, and `memory-policy`: the `agents-memory` skill owns indexes and agent memory. 45 skills remain.
+- Rewrote `directories`: `AGENTS.md` and `.agents/**` belong to the `agents-memory` skill; the skill now places only `wiki/`, `wiki/logs/{Major}/{Minor}/{Patch}/`, `.agents/plans/`, and repository code.
+- `plan-creator`: the task record is a history entry under `.agents/history/{YYYY}/{MM}/` plus an `open-work.md` item that the release task closes; decisions go to `.agents/decisions/{NNNN}-{slug}.md`; no memory index. `plan/{slug}` first, `release/{version}` last, merges are now squash merges in order, rebasing each branch onto the default branch, verified by a tree diff (`git diff --quiet`), aligned with owen's AGENTS_INSTRUCTION.md.
+- Rewrote `skill-creator` and `mcp-server` around using an external MCP server, skill, or plugin in place, never vendoring or recording it in a repository; `skill-creator` also covers creating a skill where skills are the product.
+- Removed or redirected the conflicting parts of `instruction-creator`, `information-creator`, `discovery-protocol`, `change-propagation`, `work-summary`, `repository`, `shared-instructions`, `changelog-creator`, `no-session-links`, `security-creator`, `versioning`, `branch-and-commit` (task 1 is now `plan/{slug}`), `anthropic-agent-skills`, and `mcp-builder`. `gate-enforcement` had no conflict and is unchanged.
+- `commit-conventions`: agent-doc updates ride in the same commit, and a whole task is never batched into one commit.
+- `scripts/validate.sh`: `OK: 45 skill(s) valid`. `claude plugin validate .`: passed, with the icon warning and the README install-line advice.

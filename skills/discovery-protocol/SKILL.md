@@ -22,7 +22,8 @@ content for an existing instruction file — do NOT create or edit it yourself.
 Collect the findings, and when the task is done present them to the user:
 
 * one finding per message block, each in its own code block;
-* state the target set — `local`, which is this workspace's only set;
+* state the target — a skill (a convention true beyond this repository, changed
+  in that skill's own source repository) or this repository's agent docs;
 * include the proposed file path, `name`, `description`, and the full proposed
   body;
 * explain in one line why it is worth adding.
@@ -30,22 +31,21 @@ Collect the findings, and when the task is done present them to the user:
 Then let the user select which findings to apply. Create only the selected ones.
 Never batch-apply, never apply silently.
 
-**Scope of this gate:** it covers instruction files. Documentation
-pages under `wiki/` and `.agents/wiki/` may be written when the facts are real and
-verified. A project's memory under `.agents/memory/` is written freely and
-automatically.
+**Scope of this gate:** it covers instruction files — skills, and the rules
+in a repository's agent docs. Human documentation under `wiki/` may be written
+when the facts are real and verified. Keeping `AGENTS.md` and `.agents/**`
+accurate after a change is part of every task, as the `agents-memory` skill
+directs, and is not gated.
 ```
 
-## B. Choosing the target set
+## B. Choosing the target
 
-Ask one question: *is this true for more than this repository?* It is still worth
-asking — it tells you whether a rule is over-fitted to one situation — but it no longer
-decides where the rule goes. There is one set, and it is `{repo}/.agents/`.
+Ask one question: *is this true for more than this repository?*
 
-* **Either answer → `local`.** It belongs in `{repo}/.agents/`.
-* **If the answer was yes**, say so in the finding. A rule that is true across
-  repositories is a sign this workspace has outgrown its single scope — worth telling
-  the user, not worth filing somewhere else.
+* **Yes → a skill.** Name the skill that should own it, or propose a new one. It is
+  changed in that skill's own source repository, never copied into the repository you
+  are working in.
+* **No → this repository's agent docs**, at the path the `agents-memory` skill gives.
 
 ## C. What counts as a finding
 
@@ -64,10 +64,9 @@ on request.
 
 | Target | Gated? |
 |---|---|
-| Instruction files in either set | Yes — propose, wait for selection. |
-| Index files | No — index rows follow their file, in the same commit. |
-| `wiki/`, `.agents/wiki/` | No — write when the facts are real and verified. |
-| `{repo}/.agents/memory/` | No — write freely and automatically. Never at a workspace root. |
+| Skills, and new or changed rules in a repository's agent docs | Yes — propose, wait for selection. |
+| Keeping `AGENTS.md` and `.agents/**` accurate — state, history, decisions, links | No — the `agents-memory` skill requires it in every task that changes the repository. |
+| `wiki/` | No — write when the facts are real and verified. |
 
 ## E. How to present findings
 
@@ -85,14 +84,14 @@ this section rather than reproducing it.
 This section used to register seven verbatim copies as "a deliberate, listed exception"
 to the facts-live-once rule, on the reasoning that an agent opening only a creator should
 still see the gate. **Those copies were deleted**, and the exception with them. The gate
-lives in this file and in the root `AGENTS.md`, which every session reads
-before it reads anything else — so the failure the copies were protecting against, an agent
-never seeing the gate at all, cannot happen.
+lives in this skill, whose trigger fires on every finding, and it is not pasted into a
+repository's `AGENTS.md` either — a copy there drifts like any other.
 
 The evidence for removing them: six byte-identical copies of an 85-line block all still asserted a connector that had
 already been retired, because nobody edits six places when one rule changes. **A copy of a
 rule outlives the rule it copies**, and the copies were wrong in the same direction at the
 same time.
 
-**The correct way to make a gate unavoidable is routing, not duplication.** Put the rule
-where every session already looks, and link to it from everywhere else.
+**The correct way to make a gate unavoidable is routing, not duplication.** Give the rule
+one home with a trigger that fires when it is needed, and name that home from everywhere
+else.

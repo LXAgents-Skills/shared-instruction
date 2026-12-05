@@ -44,28 +44,20 @@ An entry that changes what an agent must do **names what a reader has to do abou
 nothing, re-read a file, or drop something they had been relying on. A reader picks the
 change up on their next read, so the entry is the only notice they get.
 
-There is one instruction set here, so there is no separate "shared release" to announce and
-no downstream consumer to notify. The same applies to any file another repository reads
-directly — if one exists, this is the requirement for its entry too.
+For a repository whose product other repositories read — a skill or plugin, a library —
+the entry is the notice every consumer gets, so the line saying what they must do is
+required.
 
-## Session digest at each release
+## The release's history entry
 
-At each release, fold that release's `{repo}/.agents/memory/sessions/` files into a single
-digest in the version directory, then delete the originals and their rows in
-`memory-index.md`.
-Strip any session link the originals carried rather than copying it into the digest.
-
-## Keep `logs-index.md` current
-
-Every version, newest first, one row per version directory with a one-line summary and the
-files it contains.
+The agent-facing record of the same release is a history entry in the repository's agent
+docs, written as the `agents-memory` skill directs. The changelog is for people; the
+history entry is for agents. Write both from the same facts, and never copy one into the
+other. Strip any session link rather than carrying it into either.
 
 ## Where this applies
-
-**There is no second instruction set.** This workspace is plain `.md` files under
-`.agents/` — no server serving them, no plugin, no connector, nothing to override.
 
 The branch, commit, and pull request conventions are written
 for a repository with a default branch. **The root here has no git at all**, so there is no
 branch to create and no commit to make — root work is written directly and recorded in
-memory. The conventions apply inside `orgs/{org}/{repo}/`.
+its agent docs. The conventions apply inside `orgs/{org}/{repo}/`.

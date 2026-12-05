@@ -48,9 +48,9 @@ tool or model is fine; a line carrying a session identifier is not.
 
 ## What rides along
 
-Index and memory updates ship in the **same commit** as the change they describe, never
-in a follow-up commit. A commit that adds a file and leaves its index row for later has
-left the repository inconsistent.
+`AGENTS.md` and `.agents/` updates ship in the **same commit** as the change they
+describe, never in a follow-up commit. A commit that adds a file and leaves its agent docs
+for later has left the repository inconsistent.
 
 ## Worked example
 

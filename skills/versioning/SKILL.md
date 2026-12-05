@@ -5,12 +5,12 @@ description: Never bump a version on your own initiative — what counts as a ve
 
 # Versioning Rules
 
-**Instruction files in `.agents/` are not versioned.** No `version`, no `author`, no stamp
-of any kind. They carry `name` and `description` and nothing else.
+**Instruction files and agent docs are not versioned.** No `version`, no `author`, no
+stamp of any kind in a skill's or an agent doc's frontmatter. A skill carries `name` and
+`description`; an agent doc carries what the `agents-memory` skill gives it.
 
-That is the whole rule for this tree. Everything below governs **a real project that
-carries a version** — a `package.json`, a released library, a deployed service — and those
-live in `orgs/{org}/{repo}/`, never at this root.
+That is the whole rule for those files. Everything below governs **a real project that
+carries a version** — a `package.json`, a released library, a plugin, a deployed service.
 
 ## Never change a project version on your own initiative
 
@@ -23,7 +23,7 @@ A file that carries a version a **consumer depends on** — one where an old val
 works, or where a wrong value breaks an install:
 
 * `package.json`, `pyproject.toml`, `Cargo.toml`, `pom.xml`, `gradle.properties`,
-  `composer.json`
+  `composer.json`, a plugin's `.claude-plugin/plugin.json`
 * a `VERSION` file, a `__version__` constant, a `version` field in a chart or manifest
 * container image tags, git tags, release drafts
 * **a new `wiki/logs/{Major}/{Minor}/{Patch}/` directory** in a project repository —
@@ -34,12 +34,12 @@ works, or where a wrong value breaks an install:
 it, so bumping it would have been theatre. Thirty such stamps sat at `1.0.0` through every
 substantive rewrite of the files holding them.
 
-## Why the instruction tree carries none
+## Why a single instruction file carries none
 
-A version earns its cost by telling a consumer what changed. This tree has no consumer to
-tell.
+A version earns its cost by telling a consumer what changed. No consumer resolves against
+one file; when skills ship, the plugin that ships them carries the version.
 
-* **Nothing depends on it.** There is one set, it is local, and it is edited in place.
+* **Nothing depends on it.** A consumer reads the file it has, as a whole.
 * **Nothing can recover it.** The root is not a git repository, so a version number is the
   only history a file would appear to have — and it would be a false one.
 * **It cannot be kept true.** `versioning.md` gates every bump behind approval. Keeping
@@ -51,7 +51,7 @@ all 30 files on 2026-10-04, along with `author` for the same reason — one work
 editors, no version control to recover who wrote what.
 
 **Do not reintroduce either key** to record that a file changed. What is worth recording
-belongs in a project's memory, or for this tree in a history page —
+belongs in the repository's history entries —
 where it says what happened rather than implying a number moved.
 
 ## How to propose a bump
