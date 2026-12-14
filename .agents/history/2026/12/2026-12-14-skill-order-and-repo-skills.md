@@ -38,3 +38,8 @@ Record written; open-work item added.
 - `commit-conventions`: description fires once the plan is approved, before the first change.
 - `shared-instructions` §C and `branch-and-commit`: name the fixed order; `branch-and-commit` no longer restates the formats.
 - `hooks/session-start.md` and `wiki/information/overview.md` updated to match.
+
+### Task 3 — feat/repository-skills
+
+- New skill `repository-skills`: a repository's own procedures live at `.agents/skills/{skill-name}/SKILL.md` (flat, one procedure per folder, SRP), in published-skill shape, only for procedures that cannot run in another repository, read only when the user, `AGENTS.md`, or another agent doc names them, and never registered with a client. Includes the conversion steps from `.agents/skills/{group}/{file}.md`.
+- Copies updated per [[skill-text-copies]]: `wiki/reference/skills.md`; skill count 46 in [[plugin-layout]] and [[project-status]].
