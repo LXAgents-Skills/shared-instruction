@@ -6,7 +6,7 @@ tags:
   - area/plugin
 related:
   - "[[skill-publishing]]"
-  - "[[change-a-skill]]"
+  - "[Change a Skill](../skills/change-a-skill/SKILL.md)"
 source-paths:
   - .claude-plugin/
   - skills/

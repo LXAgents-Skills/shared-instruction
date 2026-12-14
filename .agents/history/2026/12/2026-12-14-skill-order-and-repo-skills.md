@@ -43,3 +43,9 @@ Record written; open-work item added.
 
 - New skill `repository-skills`: a repository's own procedures live at `.agents/skills/{skill-name}/SKILL.md` (flat, one procedure per folder, SRP), in published-skill shape, only for procedures that cannot run in another repository, read only when the user, `AGENTS.md`, or another agent doc names them, and never registered with a client. Includes the conversion steps from `.agents/skills/{group}/{file}.md`.
 - Copies updated per [[skill-text-copies]]: `wiki/reference/skills.md`; skill count 46 in [[plugin-layout]] and [[project-status]].
+
+### Task 4 — refactor/agents-skills
+
+- Moved `.agents/skills/{group}/{name}.md` to `.agents/skills/{name}/SKILL.md` for `change-a-skill`, `cut-a-release`, `maintain-agent-docs`, and `validate-plugin`; each is one procedure that only works in this repository. Frontmatter is `name`, `description`, `metadata` (tags, updated).
+- Wikilinks to them became relative links in `AGENTS.md` and `.agents/**`.
+- `scripts/validate.sh` exempts `SKILL.md` from the unique-file-name check.

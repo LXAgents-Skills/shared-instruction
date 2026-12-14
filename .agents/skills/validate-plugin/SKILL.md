@@ -1,10 +1,9 @@
 ---
-name: Validate the Plugin
+name: validate-plugin
 description: Check the manifests, every skill, and the agent docs before committing. Use it before every commit that touches skills/, .claude-plugin/, AGENTS.md, or .agents/.
-tags:
-  - agents/skill
-  - area/plugin
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/plugin
+  updated: "2026-12-05"
 ---
 
 # Validate the Plugin

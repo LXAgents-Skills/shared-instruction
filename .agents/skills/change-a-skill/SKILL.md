@@ -1,13 +1,9 @@
 ---
-name: Change a Skill
+name: change-a-skill
 description: Add, rename, change, or remove a skill under skills/. Use it for every edit to a published skill.
-tags:
-  - agents/skill
-  - area/plugin
-related:
-  - "[[skill-publishing]]"
-  - "[[skill-text-copies]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/plugin
+  updated: "2026-12-05"
 ---
 
 # Change a Skill
@@ -18,4 +14,4 @@ updated: 2026-12-05
 2. Keep the frontmatter to `name` and `description`. The description says what the skill is and when to use it, on one line, at most 1024 characters, with no angle brackets: it is the skill's only trigger.
 3. A skill stands alone: when it needs another skill's fact, state the fact in a sentence; name another skill only as `the {skill-name} skill`.
 4. Update every copy of the skill's name or description listed in [[skill-text-copies]] in the same commit.
-5. Run [[validate-plugin]]. A merged change is a release, see [[skill-publishing]].
+5. Run [Validate the Plugin](../validate-plugin/SKILL.md). A merged change is a release, see [[skill-publishing]].

@@ -7,7 +7,7 @@ tags:
 related:
   - "[[plugin-layout]]"
   - "[[skill-text-copies]]"
-  - "[[cut-a-release]]"
+  - "[Cut a Release](../skills/cut-a-release/SKILL.md)"
 source-paths:
   - skills/
   - .claude-plugin/plugin.json
@@ -36,7 +36,7 @@ updated: 2026-12-04
 
 ## Rules and Invariants
 
-- A change under `skills/` is a release: bump `version` in `.claude-plugin/plugin.json` with the owner's approval, and add `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` with a **Consumers must** line (nothing, re-read a skill, or stop relying on something). The procedure is [[cut-a-release]].
+- A change under `skills/` is a release: bump `version` in `.claude-plugin/plugin.json` with the owner's approval, and add `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` with a **Consumers must** line (nothing, re-read a skill, or stop relying on something). The procedure is [Cut a Release](../skills/cut-a-release/SKILL.md).
 - Adding a skill is a minor change. Renaming or removing a skill is a major change, because a consumer that names it stops resolving it. The owner may choose a smaller number; the changelog then says so in its header, as `6.0.6` and `6.0.7` do.
 - A skill's `description` is routing information: say what the skill is for and when to use it.
 - When a skill is added, renamed, or removed, update the copies listed in [[skill-text-copies]] in the same commit.
