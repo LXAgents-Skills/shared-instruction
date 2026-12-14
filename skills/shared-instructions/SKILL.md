@@ -83,8 +83,9 @@ request that never mentions rules at all.
 `branching-strategy`, `commit-conventions`, and `discovery-protocol`. Their triggers are
 not optional.
 
-The first three run on **every task the user gives**, in a fixed order, and are read from
-where they are installed each time, never recalled from memory or from a summary:
+All four run on **every task the user gives**, read from where they are installed each
+time, never recalled from memory or from a summary. `discovery-protocol` is active from the
+first message to the last; the other three run in a fixed order:
 
 1. `plan-creator` when the task arrives;
 2. `branching-strategy` while the task list is written, to name every branch in it;

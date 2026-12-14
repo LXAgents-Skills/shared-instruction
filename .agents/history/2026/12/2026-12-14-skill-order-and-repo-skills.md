@@ -49,3 +49,10 @@ Record written; open-work item added.
 - Moved `.agents/skills/{group}/{name}.md` to `.agents/skills/{name}/SKILL.md` for `change-a-skill`, `cut-a-release`, `maintain-agent-docs`, and `validate-plugin`; each is one procedure that only works in this repository. Frontmatter is `name`, `description`, `metadata` (tags, updated).
 - Wikilinks to them became relative links in `AGENTS.md` and `.agents/**`.
 - `scripts/validate.sh` exempts `SKILL.md` from the unique-file-name check.
+
+### Task 5 — feat/discovery-protocol
+
+Added at the owner's request during the work, with the owner's approval of the proposed text.
+
+- `discovery-protocol`: fires on every task from the first message; findings can target a repository skill (`repository-skills`) as well as a shared skill or agent docs; the user is asked before anything a finding proposes is written.
+- `shared-instructions` §C and `hooks/session-start.md`: `discovery-protocol` joins the always-run skills.
