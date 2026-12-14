@@ -21,11 +21,11 @@ The owner also asked that each repository's `.agents/skills/` become real skill 
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Task record | `plan/skill-order-and-repo-skills` | |
-| 2 | Fix the skill trigger order | `fix/skill-trigger-order` | |
-| 3 | Add the repository-skills skill | `feat/repository-skills` | |
-| 4 | Convert this repository's `.agents/skills/` | `refactor/agents-skills` | |
-| 5 | Release | `release/6.0.9` | |
+| 1 | Task record | `plan/skill-order-and-repo-skills` | #37 |
+| 2 | Fix the skill trigger order | `fix/skill-trigger-order` | #38 |
+| 3 | Add the repository-skills skill | `feat/repository-skills` | #39 |
+| 4 | Convert this repository's `.agents/skills/` | `refactor/agents-skills` | #40 |
+| 5 | Release | `release/6.0.9` | #41 |
 
 ### Task 1 — plan/skill-order-and-repo-skills
 
@@ -49,3 +49,8 @@ Record written; open-work item added.
 - Moved `.agents/skills/{group}/{name}.md` to `.agents/skills/{name}/SKILL.md` for `change-a-skill`, `cut-a-release`, `maintain-agent-docs`, and `validate-plugin`; each is one procedure that only works in this repository. Frontmatter is `name`, `description`, `metadata` (tags, updated).
 - Wikilinks to them became relative links in `AGENTS.md` and `.agents/**`.
 - `scripts/validate.sh` exempts `SKILL.md` from the unique-file-name check.
+
+### Task 5 — release/6.0.9
+
+- `version` 6.0.9 in `.claude-plugin/plugin.json`; `wiki/logs/6/0/9/CHANGELOG.md`.
+- Open-work item removed; [[project-status]] updated.
