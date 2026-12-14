@@ -31,7 +31,7 @@ it is always active; the user does not need to repeat it.**
 8. Update `AGENTS.md` and every `.agents/` file the task made inaccurate.
 9. **Append this task's own entry to the task record, in the same commit as its work** —
    one `### Task k — {branch}` heading each, never batched at the end.
-10. Commit each logical change as `type(scope): description`.
+10. Commit each logical change in the `commit-conventions` format.
 11. **Strip any session trailer or footer your tooling appended** — before the commit, and
     before the post.
 12. Push every branch with `git push -u origin {branch}`.
@@ -48,19 +48,12 @@ it is always active; the user does not need to repeat it.**
 17. Present any rule you noticed but must not self-apply at the end, one block per
     finding.
 
-## Branch names
+## Branch names and commit messages
 
-`{type}/{primary-noun}`, from: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-`build`, `ci`, `chore`, `revert`, and `plan` for task 1. The release task is the exception: `release/{version}`,
-the full `Major.Minor.Patch` with no `v` — the git tag carries the `v`.
-
-**Never commit to the default branch. Never use tool-preset branch prefixes**
-(`claude/`, `codex/`, `cursor/`, …), and never add a generated or random suffix.
-
-## Commit messages
-
-`type(optional scope): description` — imperative subject, no trailing period, optional
-bullet body explaining what and why.
+This loop does not restate them. Read the `branching-strategy` skill at step 4, while the
+task list is written, and name every branch by it. Read the `commit-conventions` skill
+after the list is confirmed and before step 5, and check every commit at step 10 against
+it. **Never commit to the default branch.**
 
 ## Standing constraints
 

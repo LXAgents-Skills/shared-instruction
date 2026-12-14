@@ -1,6 +1,6 @@
 ---
 name: plan-creator
-description: What a multi-step request becomes — plan, record, branch, release — plus intake, the plan gate, the record and release slots, stacked branches, and the untracked working plan under a repository's .agents/plans/. Use this skill for every request of more than one step, before any file is written or any branch is created, even when the user never asks for a plan.
+description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record and release slots, stacked branches, the fixed order with the branching-strategy and commit-conventions skills, and the untracked working plan under a repository's .agents/plans/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
 ---
 
 # Plan Creator
@@ -20,6 +20,22 @@ again, because a request's shape and the procedure for producing it are the same
 and the work itself belong to others: the `agents-memory` skill owns `AGENTS.md` and
 `.agents/**`. The workflow says when those happen and
 in what order; it does not perform them. The record's shape is given in §B and §E.
+
+## The three skills, in a fixed order
+
+Every task the user gives runs three skills, always, in this order. None of them is
+optional, and none of them is replaced by a summary of it — this file names their rules,
+it does not restate them.
+
+| When | Skill | Why then |
+|---|---|---|
+| The user gives a task | `plan-creator` (this skill) | The plan is the first thing the task produces. |
+| While writing the task list, before it is presented | `branching-strategy` | Every task row carries its branch name, so the names are decided inside the plan, not when the branch is created. |
+| After the plan is approved, before the first change | `commit-conventions` | The work produces commits from its first task; the format is read before the first one, not recalled at the moment of committing. |
+
+Read each skill from where it is installed, at that point, every time. Having read it in an
+earlier task, or knowing its rules from memory, is not reading it: the installed skill is
+the current one.
 
 The workflow is not opt-in and needs no trigger phrase: it runs on every request. What
 follows is the procedure.
@@ -103,9 +119,9 @@ goes between them.
 Splitting applies to the middle only.
 
 **Every task list starts here, every time.** A single self-contained edit still gets a
-plan — a one-task list of three tasks. **STRICT RULE: Task 1 MUST be on branch `plan/{slug}` and the final task MUST be on branch `release/{version}`.** What does not get one is a request that is genuinely
-one step: read a file, answer a question, fix a typo. The threshold is *more than one
-step*, not *how much work*, and it is judged before starting rather than partway through.
+plan — a one-task list of three tasks. **STRICT RULE: Task 1 MUST be on branch `plan/{slug}` and the final task MUST be on branch `release/{version}`.** What does not get one is a request that changes nothing: read a file, answer a question, explain code. Any task that
+writes a file, creates a branch, or changes state is planned, a one-line fix included; the
+test is *does it change anything*, not *how much work*, and it is judged before starting.
 
 - Split the work when the parts touch different areas, can be reviewed independently, or
   must land in a particular order.
@@ -180,12 +196,10 @@ behind and forces a rebase of the whole stack. §F fills the column without that
 
 ## C. One branch per task, stacked in order
 
-Branch names are `{type}/{primary-noun}` — lowercase, kebab-case — where `type` is one of
-`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`,
-`revert`, `plan`, with no tool-preset prefix (`claude/`, `codex/`, `cursor/`), no generated suffix,
-and no session identifier. Commit messages are `type(optional scope): description` —
-imperative, no trailing period, no links, no session trailer. Beyond those, this section
-is only what is specific to running a task list:
+**Read the `branching-strategy` skill now, while writing the task list**, and name every
+task's branch by it before the list is presented. Branch names are its subject, not this
+file's. Commit messages are the `commit-conventions` skill's subject; it is read after the
+plan is approved (§D). This section is only what is specific to running a task list:
 
 - **STRICT RULE: Task 1's branch is ALWAYS `plan/{slug}`.** No exceptions. A record is not documentation — it is
   the history entry that states the plan — so `plan` is its type. Work tasks are named for their own primary noun as usual.
@@ -209,6 +223,9 @@ is only what is specific to running a task list:
 
 ## D. Execute strictly in order 1…n
 
+- **Before the first change, read the `commit-conventions` skill.** The plan is approved
+  and the work is about to produce commits; read it now, then check each commit message
+  against it as the commit is written.
 - Work in numeric order. Finish, verify, and commit task `k` before starting task `k+1`.
 - **Never work two tasks in parallel** — that is exactly what produces the merge conflicts
   this ordering exists to prevent.
@@ -344,9 +361,8 @@ work while it runs.
 
 ## Before writing
 
-1. **The request is more than one step.** A single edit needs no plan — write
-   the code and skip this creator. The workflow in §A–§F still runs; only the
-   plan folder is skipped.
+1. **The request changes something.** A read-only request needs no plan. A task that
+   writes a file, creates a branch, or changes state gets a plan, however small.
 2. **Read the repository's agent docs first.** Its `AGENTS.md`, the state files it
    links, and whatever skill the request triggers. A plan built on half-read docs is a
    plan to redo.

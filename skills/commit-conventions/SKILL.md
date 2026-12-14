@@ -1,6 +1,6 @@
 ---
 name: commit-conventions
-description: Conventional Commits for commit messages — format, scope, body, the no-session-trailer rule, and what rides in the same commit. Use this skill every time before you write a commit message, in any repository, even for a one-line change.
+description: Conventional Commits for commit messages — format, scope, body, the no-session-trailer rule, and what rides in the same commit. Use this skill every time a plan is approved, before the first change of the work, and check each commit message against it as you write it, in any repository, even for a one-line change.
 ---
 
 # Commit Conventions

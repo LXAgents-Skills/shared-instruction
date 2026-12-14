@@ -30,3 +30,11 @@ The owner also asked that each repository's `.agents/skills/` become real skill 
 ### Task 1 — plan/skill-order-and-repo-skills
 
 Record written; open-work item added.
+
+### Task 2 — fix/skill-trigger-order
+
+- `plan-creator`: new section *The three skills, in a fixed order*; the trigger is now every task that changes anything (the one-step exemption covers read-only requests only); §C reads `branching-strategy` while writing the task list instead of restating branch and commit formats; §D reads `commit-conventions` before the first change.
+- `branching-strategy`: description fires while planning; `plan` added as an allowed type for task 1 (it was used by `plan-creator` but missing here).
+- `commit-conventions`: description fires once the plan is approved, before the first change.
+- `shared-instructions` §C and `branch-and-commit`: name the fixed order; `branch-and-commit` no longer restates the formats.
+- `hooks/session-start.md` and `wiki/information/overview.md` updated to match.
