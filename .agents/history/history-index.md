@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-05
+updated: 2026-12-14
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-14: [[2026-12-14-skill-order-and-repo-skills|Skill Order and Repository Skills]]
 - 2026-12-05: [[2026-12-05-always-on-hook|Always-On Hook]]
 - 2026-12-04: [[2026-12-04-skill-repo-conversion|Skill Repository Conversion]]
 - 2026-11-14: [[2026-11-14-rust-migration|Rust Migration]]
