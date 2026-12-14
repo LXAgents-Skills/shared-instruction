@@ -10,6 +10,7 @@ updated: 2026-12-14
 
 ## 2026
 
+- 2026-12-14: [[2026-12-14-repository-skills-no-copies|Repository Skills Never Copy Plugin Skills]]
 - 2026-12-14: [[2026-12-14-skill-order-and-repo-skills|Skill Order and Repository Skills]]
 - 2026-12-05: [[2026-12-05-always-on-hook|Always-On Hook]]
 - 2026-12-04: [[2026-12-04-skill-repo-conversion|Skill Repository Conversion]]
