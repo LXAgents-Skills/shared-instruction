@@ -15,7 +15,7 @@ updated: 2026-12-05
 
 - 46 skills under `skills/`: complete, see [[skill-publishing]]
 - Plugin and marketplace manifests: complete, see [[plugin-layout]]
-- Validation script: complete, see [[validate-plugin]]
+- Validation script: complete, see [Validate the Plugin](../skills/validate-plugin/SKILL.md)
 
 ## Build and Test Health
 

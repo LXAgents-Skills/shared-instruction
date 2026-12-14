@@ -40,17 +40,17 @@ A change under `skills/` changes the behaviour of every repository that installs
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own `skills/` are the only exception, because they are the product.
 - Never change `version` in `.claude-plugin/plugin.json` without the owner's approval.
 - Never write a link or identifier for an assistant or tool session into a file, commit, branch, tag, or pull request.
 
 ## Skills
 
-- [Change a Skill](.agents/skills/authoring/change-a-skill.md): add, rename, change, or remove a skill in `skills/`
-- [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, and agent docs before committing
-- [Cut a Release](.agents/skills/release/cut-a-release.md): ship a new plugin version as the last task of a chain
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
+- [Change a Skill](.agents/skills/change-a-skill/SKILL.md): add, rename, change, or remove a skill in `skills/`
+- [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, and agent docs before committing
+- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): ship a new plugin version as the last task of a chain
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
 
 ## State and History
 
