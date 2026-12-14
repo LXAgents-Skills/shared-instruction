@@ -1,6 +1,6 @@
 ---
 name: discovery-protocol
-description: How to handle a rule you think should exist — propose it, never self-apply it; what is gated, and where the canonical block is copied. Use this skill whenever you notice a rule that should exist, or are about to add one to an instruction file.
+description: How to handle a rule you think should exist — propose it, never self-apply it; what is gated, and where the canonical block is copied. Use this skill on every task the user gives, from the first message, and whenever you notice a rule that should exist or are about to add one to an instruction file or a repository skill.
 ---
 
 # Discovery Protocol
@@ -22,14 +22,16 @@ content for an existing instruction file — do NOT create or edit it yourself.
 Collect the findings, and when the task is done present them to the user:
 
 * one finding per message block, each in its own code block;
-* state the target — a skill (a convention true beyond this repository, changed
-  in that skill's own source repository) or this repository's agent docs;
+* state the target — a shared skill (a convention true beyond this repository,
+  changed in that skill's own source repository), a repository skill (a procedure
+  for this repository only, at `.agents/skills/{skill-name}/SKILL.md` in the shape
+  the `repository-skills` skill gives), or this repository's agent docs;
 * include the proposed file path, `name`, `description`, and the full proposed
   body;
 * explain in one line why it is worth adding.
 
-Then let the user select which findings to apply. Create only the selected ones.
-Never batch-apply, never apply silently.
+Ask the user and wait for their answer before writing anything a finding proposes.
+Then create only the findings they selected. Never batch-apply, never apply silently.
 
 **Scope of this gate:** it covers instruction files — skills, and the rules
 in a repository's agent docs. Human documentation under `wiki/` may be written
@@ -45,7 +47,11 @@ Ask one question: *is this true for more than this repository?*
 * **Yes → a skill.** Name the skill that should own it, or propose a new one. It is
   changed in that skill's own source repository, never copied into the repository you
   are working in.
-* **No → this repository's agent docs**, at the path the `agents-memory` skill gives.
+* **No, and it is a procedure → a repository skill**, at
+  `.agents/skills/{skill-name}/SKILL.md`, in the shape the `repository-skills` skill gives:
+  one procedure, usable in this repository only.
+* **No, and it is any other fact or rule → this repository's agent docs**, at the path
+  the `agents-memory` skill gives.
 
 ## C. What counts as a finding
 
@@ -64,7 +70,7 @@ on request.
 
 | Target | Gated? |
 |---|---|
-| Skills, and new or changed rules in a repository's agent docs | Yes — propose, wait for selection. |
+| Skills, repository skills, and new or changed rules in a repository's agent docs | Yes — propose, ask, wait for selection. |
 | Keeping `AGENTS.md` and `.agents/**` accurate — state, history, decisions, links | No — the `agents-memory` skill requires it in every task that changes the repository. |
 | `wiki/` | No — write when the facts are real and verified. |
 
