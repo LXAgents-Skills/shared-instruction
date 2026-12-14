@@ -9,7 +9,7 @@ updated: 2026-12-14
 # Project Status
 
 > [!abstract] Snapshot
-> The shared instruction set ships as 46 Agent Skills in the Claude Code plugin `lxagents-shared-instruction`, released as `6.0.9`. The Rust MCP server is gone.
+> The shared instruction set ships as 46 Agent Skills in the Claude Code plugin `lxagents-shared-instruction`, released as `6.0.10`. The Rust MCP server is gone.
 
 ## Implemented Capabilities
 
@@ -26,8 +26,8 @@ updated: 2026-12-14
 
 ## Versions and Environment
 
-- Plugin version `6.0.9`, pinned in `.claude-plugin/plugin.json`. Nothing is built.
+- Plugin version `6.0.10`, pinned in `.claude-plugin/plugin.json`. Nothing is built.
 
 ## Last Change
 
-- [[2026-12-14-skill-order-and-repo-skills|2026-12-14 Skill Order and Repository Skills]]
+- [[2026-12-14-repository-skills-no-copies|2026-12-14 Repository Skills Never Copy Plugin Skills]]

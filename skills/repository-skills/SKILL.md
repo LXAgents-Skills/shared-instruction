@@ -1,6 +1,6 @@
 ---
 name: repository-skills
-description: The shape of a repository's own skills - one real skill folder per procedure at .agents/skills/{skill-name}/SKILL.md, written only for that repository and unusable in any other, loaded only when it is named. Use this skill whenever you create, convert, rename, move, or review a file under a repository's .agents/skills/, or decide whether a procedure belongs there or in a shared skill plugin.
+description: The shape of a repository's own skills - one real skill folder per procedure at .agents/skills/{skill-name}/SKILL.md, written only for that repository and unusable in any other, loaded only when it is named. Use this skill before you write anything into a repository's .agents/skills/, and whenever you create, convert, rename, move, or review a file there, or decide whether a procedure belongs there or in a shared skill plugin; it forbids copying any plugin skill there.
 ---
 
 # Repository Skills
@@ -31,8 +31,25 @@ that covers two procedures, such as validating and releasing, is two skills in t
 Create as many skill folders as the procedures need; never group them under another
 folder.
 
-A repository skill may name a shared skill ("then read the `commit-conventions` skill") but
-never restates it.
+## Never a copy of a plugin skill (strict)
+
+Never copy, paraphrase, summarize, excerpt, or adapt the content of an installed or
+published skill, plugin, or MCP server into `.agents/skills/` — not renamed, not reworded,
+not "localized" for this repository. A copy drifts from the original, and the next agent
+obeys the stale copy instead of the live skill.
+
+A repository skill may name a shared skill at the step where it applies ("then read the
+`commit-conventions` skill"), and never restates it.
+
+**Before writing a repository skill, check for overlap:**
+
+1. List the installed skills by name and description: the client's skill list, or the
+   `name` and `description` lines of every installed `SKILL.md`.
+2. If an installed skill covers the procedure's subject, write nothing. Name that skill
+   where the repository needs it (`AGENTS.md`, or the step of another repository skill).
+3. If an installed skill covers part of it, write only the part that is specific to this
+   repository, and name the installed skill for the rest.
+4. Never give a repository skill the name of an installed skill.
 
 ## Shape
 
@@ -85,8 +102,10 @@ So:
 
 A repository that still has `.agents/skills/{group}/{file-name}.md`:
 
-1. Check each file against *What belongs here*. Propose moving anything reusable to a skill
-   plugin; delete nothing without the owner's approval.
+1. Check each file against *What belongs here* and *Never a copy of a plugin skill*. A file
+   that restates an installed skill is not converted: report it to the owner as a finding
+   to remove, and propose moving anything else reusable to a skill plugin. Delete nothing
+   without the owner's approval.
 2. Move each file to `.agents/skills/{file-name}/SKILL.md` with `git mv`, and split any
    file that covers more than one procedure into one folder each. Remove the empty group
    folders.
