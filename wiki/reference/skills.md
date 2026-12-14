@@ -41,6 +41,7 @@ Every skill in the plugin, by folder. Each skill's own `description` says when i
 | [`plan-creator`](../../skills/plan-creator/SKILL.md) |
 | [`pull-request-template`](../../skills/pull-request-template/SKILL.md) |
 | [`repository`](../../skills/repository/SKILL.md) |
+| [`repository-skills`](../../skills/repository-skills/SKILL.md) |
 | [`security-creator`](../../skills/security-creator/SKILL.md) |
 | [`shared-instructions`](../../skills/shared-instructions/SKILL.md) |
 | [`skill-creator`](../../skills/skill-creator/SKILL.md) |

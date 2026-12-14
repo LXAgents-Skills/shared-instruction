@@ -24,7 +24,7 @@ The repository is the Claude Code plugin `lxagents-shared-instruction` and its o
 |------|------|
 | `.claude-plugin/plugin.json` | Plugin manifest: `name` `lxagents-shared-instruction`, `version`, `description`, `author`, `repository`, `license`, `keywords`. The `version` is the release version. |
 | `.claude-plugin/marketplace.json` | Marketplace manifest named `lxagents-shared-instruction`, one plugin entry with `source` `./`. |
-| `skills/{name}/SKILL.md` | One skill per folder. 45 skills. |
+| `skills/{name}/SKILL.md` | One skill per folder. 46 skills. |
 | `scripts/validate.sh` | Checks the manifests are valid JSON, every `skills/*/SKILL.md` frontmatter, and the agent docs' frontmatter and unique file names. Prints `OK: {n} skill(s) valid` or one `FAIL:` line per problem. |
 | `.claude/CLAUDE.md` | Imports `AGENTS.md` for Claude Code. Holds no content of its own. |
 
