@@ -26,6 +26,11 @@ repository skill.
 | Is true in any repository (a convention, a git workflow, a document format) | A skill in a skill plugin. Propose it to the owner; never write it here. |
 | Is the content of an installed skill, plugin, or MCP server | Nowhere in the repository. Use it where it is installed. |
 
+**One responsibility per skill (SRP).** A skill is one procedure with one trigger. A file
+that covers two procedures, such as validating and releasing, is two skills in two folders.
+Create as many skill folders as the procedures need; never group them under another
+folder.
+
 A repository skill may name a shared skill ("then read the `commit-conventions` skill") but
 never restates it.
 
@@ -82,8 +87,9 @@ A repository that still has `.agents/skills/{group}/{file-name}.md`:
 
 1. Check each file against *What belongs here*. Propose moving anything reusable to a skill
    plugin; delete nothing without the owner's approval.
-2. Move each file to `.agents/skills/{file-name}/SKILL.md` with `git mv`. Remove the empty
-   group folders.
+2. Move each file to `.agents/skills/{file-name}/SKILL.md` with `git mv`, and split any
+   file that covers more than one procedure into one folder each. Remove the empty group
+   folders.
 3. Rewrite the frontmatter: `name` becomes the folder name, the old title becomes the first
    heading, `tags`, `related`, and `updated` move under `metadata`, and the description
    ends with when it is used.
