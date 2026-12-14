@@ -10,5 +10,5 @@ updated: 2026-12-14
 
 ## In Progress
 
-- Skill order and repository skills, release 6.0.9: [[2026-12-14-skill-order-and-repo-skills]]
+- None.
 

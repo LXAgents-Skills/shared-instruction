@@ -21,11 +21,12 @@ The owner also asked that each repository's `.agents/skills/` become real skill 
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | Task record | `plan/skill-order-and-repo-skills` | |
-| 2 | Fix the skill trigger order | `fix/skill-trigger-order` | |
-| 3 | Add the repository-skills skill | `feat/repository-skills` | |
-| 4 | Convert this repository's `.agents/skills/` | `refactor/agents-skills` | |
-| 5 | Release | `release/6.0.9` | |
+| 1 | Task record | `plan/skill-order-and-repo-skills` | #37 |
+| 2 | Fix the skill trigger order | `fix/skill-trigger-order` | #38 |
+| 3 | Add the repository-skills skill | `feat/repository-skills` | #39 |
+| 4 | Convert this repository's `.agents/skills/` | `refactor/agents-skills` | #40 |
+| 5 | Keep discovery-protocol active on every task | `feat/discovery-protocol` | #42 |
+| 6 | Release | `release/6.0.9` | #41 |
 
 ### Task 1 — plan/skill-order-and-repo-skills
 
@@ -56,3 +57,8 @@ Added at the owner's request during the work, with the owner's approval of the p
 
 - `discovery-protocol`: fires on every task from the first message; findings can target a repository skill (`repository-skills`) as well as a shared skill or agent docs; the user is asked before anything a finding proposes is written.
 - `shared-instructions` §C and `hooks/session-start.md`: `discovery-protocol` joins the always-run skills.
+
+### Task 6 — release/6.0.9
+
+- `version` 6.0.9 in `.claude-plugin/plugin.json`; `wiki/logs/6/0/9/CHANGELOG.md`.
+- Open-work item removed; [[project-status]] updated.
