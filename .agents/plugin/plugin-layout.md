@@ -47,4 +47,4 @@ claude plugin validate .
 
 ## Always-On Hook
 
-`hooks/hooks.json` registers a SessionStart command that prints `hooks/session-start.md`, the same mechanism `lxagents-memory` uses. That text tells every session to apply the skills without being invoked. Keep it short and keep it in step with the skill names.
+`hooks/hooks.json` registers a SessionStart command that prints `hooks/session-start.md`, the same mechanism `lxagents-memory` uses, and a UserPromptSubmit command that prints `hooks/every-prompt.md` before every user message. The per-prompt text names only the always-run order (`plan-creator`, `branching-strategy`, `commit-conventions`, `discovery-protocol`); keep it one line and in step with those skill names. Both are reminders the model reads, not a mechanism that loads a skill. The session-start text tells every session to apply the skills without being invoked. Keep it short and keep it in step with the skill names.

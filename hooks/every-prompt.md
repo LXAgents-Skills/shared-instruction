@@ -1,0 +1,1 @@
+lxagents-shared-instruction: before acting on this message, if it gives a task that changes anything, read plan-creator, then branching-strategy while writing the task list, then commit-conventions after the plan is approved. Keep discovery-protocol active: propose rules or skills, and ask before writing them.
