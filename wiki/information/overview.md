@@ -1,7 +1,7 @@
 # Overview
 
 `LXAgents-Skills/shared-instruction` holds the conventions that every LXAgents repository
-follows: how to plan a multi-step request, name a branch, write a commit, open a pull
+follows: how to plan a task, name a branch, write a commit, open a pull
 request, cut a release, lay out directories, review and optimize code, and work with the
 GitHub and GitLab APIs.
 

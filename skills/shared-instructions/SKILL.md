@@ -47,8 +47,8 @@ request, not how.
 On every request you must:
 
 * Read the repository's agent docs as the `agents-memory` skill directs.
-* **Write a plan, and make sure `.agents/plans/` exists** before any work that is more
-  than one step.
+* **Write a plan, and make sure `.agents/plans/` exists** before any task that changes
+  something, however small.
 * Refine the requirements and put the plan in front of the user **before** writing a file
   or changing state.
 * Wait for the user to **approve** that plan before writing a file, creating a branch, or
@@ -64,8 +64,8 @@ On every request you must:
   activation having run.
 
 **The gates are not trigger-gated; the procedures are.** Most conventions fire on a
-trigger — the plan procedure on a request of more than one step, the branch procedure when
-a branch is about to exist — and each skill's description carries its trigger. What is
+trigger — the code procedure when code is written, the pull request procedure when one is
+opened — and each skill's description carries its trigger. What is
 *not* trigger-gated is the part that has to stand before the work starts: the gates in §D
 apply from the first message of every request.
 
@@ -82,6 +82,13 @@ request that never mentions rules at all.
 **Four procedures are mandatory in every repository:** `plan-creator`,
 `branching-strategy`, `commit-conventions`, and `discovery-protocol`. Their triggers are
 not optional.
+
+The first three run on **every task the user gives**, in a fixed order, and are read from
+where they are installed each time, never recalled from memory or from a summary:
+
+1. `plan-creator` when the task arrives;
+2. `branching-strategy` while the task list is written, to name every branch in it;
+3. `commit-conventions` once the plan is approved, before the first change.
 
 ## D. The three permission gates
 

@@ -1,6 +1,6 @@
 ---
 name: branching-strategy
-description: One task, one branch — naming as {type}/{primary-noun}, release/{version} for the release task, no tool-preset prefixes or session identifiers, stacked in dependency order. Use this skill every time before you create, name, rename, or stack a branch, including release/{version}, in any repository.
+description: One task, one branch — naming as {type}/{primary-noun}, release/{version} for the release task, no tool-preset prefixes or session identifiers, stacked in dependency order. Use this skill every time you plan a task, while writing the task list and before it is presented, so every task's branch is named by it; and again before you create, rename, or stack a branch, including release/{version}, in any repository.
 ---
 
 # Branching Strategy
@@ -18,6 +18,9 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 
 `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`,
 `revert`.
+
+`plan` is also allowed, for task 1 of a plan alone: the branch that carries the task
+record, as the `plan-creator` skill sets out.
 
 `release` is also allowed, for the release branch alone. It is a branch type only: a
 release commit is `chore(release): …`.
