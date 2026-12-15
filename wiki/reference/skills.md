@@ -31,6 +31,7 @@ Every skill in the plugin, by folder. Each skill's own `description` says when i
 | [`gitlab-issues`](../../skills/gitlab-issues/SKILL.md) |
 | [`gitlab-merge-requests`](../../skills/gitlab-merge-requests/SKILL.md) |
 | [`gitlab-repositories`](../../skills/gitlab-repositories/SKILL.md) |
+| [`gitlab-self-runner-install`](../../skills/gitlab-self-runner-install/SKILL.md) |
 | [`information-creator`](../../skills/information-creator/SKILL.md) |
 | [`instruction-creator`](../../skills/instruction-creator/SKILL.md) |
 | [`mcp-builder`](../../skills/mcp-builder/SKILL.md) |
