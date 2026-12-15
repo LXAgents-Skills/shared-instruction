@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-16: [[2026-12-16-gitlab-self-runner|GitLab Self-Runner Install Skill]]
 - 2026-12-14: [[2026-12-14-every-prompt-hook|Every-Prompt Hook]]
 - 2026-12-14: [[2026-12-14-repository-skills-no-copies|Repository Skills Never Copy Plugin Skills]]
 - 2026-12-14: [[2026-12-14-skill-order-and-repo-skills|Skill Order and Repository Skills]]
