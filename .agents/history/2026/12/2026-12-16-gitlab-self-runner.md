@@ -28,3 +28,8 @@ The owner set up a self-managed GitLab runner in a Codespace after a group ran o
 ### Task 1 — plan/gitlab-self-runner
 
 - This record, the history index entry, and the open-work item.
+
+### Task 2 — feat/gitlab-self-runner-install
+
+- `skills/gitlab-self-runner-install/SKILL.md`: read the failure reason first, machine and Codespace limits, runner creation and `glrt-` token handling (never through a chat; reset if exposed), `config.toml` with `[runners.docker]`, turning off shared runners, the runner settings check, a failure table in the order failures appear, and why docker rather than shell.
+- `wiki/reference/skills.md` lists it; [[plugin-layout]] counts 47 skills.
