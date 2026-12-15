@@ -20,7 +20,7 @@ The owner set up a self-managed GitLab runner in a Codespace after a group ran o
 | # | Title | Branch | PR |
 |---|---|---|---|
 | 1 | Task record | `plan/gitlab-self-runner` | #45 |
-| 2 | Skill `gitlab-self-runner-install` | `feat/gitlab-self-runner-install` | #46 |
+| 2 | Skill `gitlab-self-runner-install` | `feat/gitlab-self-runner-install` | #48 (replaced #46) |
 | 3 | Release 6.0.12 | `release/6.0.12` | #47 |
 
 ## Tasks
