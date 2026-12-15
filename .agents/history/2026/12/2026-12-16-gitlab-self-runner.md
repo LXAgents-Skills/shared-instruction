@@ -19,9 +19,9 @@ The owner set up a self-managed GitLab runner in a Codespace after a group ran o
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Task record | `plan/gitlab-self-runner` | |
-| 2 | Skill `gitlab-self-runner-install` | `feat/gitlab-self-runner-install` | |
-| 3 | Release 6.0.12 | `release/6.0.12` | |
+| 1 | Task record | `plan/gitlab-self-runner` | #45 |
+| 2 | Skill `gitlab-self-runner-install` | `feat/gitlab-self-runner-install` | #48 (replaced #46) |
+| 3 | Release 6.0.12 | `release/6.0.12` | #47 |
 
 ## Tasks
 
@@ -33,3 +33,7 @@ The owner set up a self-managed GitLab runner in a Codespace after a group ran o
 
 - `skills/gitlab-self-runner-install/SKILL.md`: read the failure reason first, machine and Codespace limits, runner creation and `glrt-` token handling (never through a chat; reset if exposed), `config.toml` with `[runners.docker]`, turning off shared runners, the runner settings check, a failure table in the order failures appear, and why docker rather than shell.
 - `wiki/reference/skills.md` lists it; [[plugin-layout]] counts 47 skills.
+
+### Task 3 — release/6.0.12
+
+- `version` 6.0.12 in `.claude-plugin/plugin.json`, `wiki/logs/6/0/12/CHANGELOG.md`, [[project-status]] at 47 skills, open-work item removed, PR column filled.

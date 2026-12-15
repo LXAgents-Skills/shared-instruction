@@ -10,5 +10,5 @@ updated: 2026-12-16
 
 ## In Progress
 
-- Skill `gitlab-self-runner-install` and release 6.0.12, see [[2026-12-16-gitlab-self-runner]].
+- None.
 
