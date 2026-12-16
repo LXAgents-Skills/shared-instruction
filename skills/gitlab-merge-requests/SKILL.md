@@ -39,7 +39,7 @@ is a draft — so a draft MR under an approval rule waits for a person, and no a
 pushing unblocks it.
 
 Related flags: `--assignee`, `--reviewer`, `--label`, `--milestone`, `--remove-source-branch`
-(delete on merge), `--squash-before-merge`, `--merge-when-pipeline-succeeds`.
+(delete on merge), `--squash-before-merge`.
 
 ## Reading
 
@@ -64,9 +64,9 @@ into a yes/no and loses the reason. **Read this field, not `merge_status`.**
 An MR shows the pipeline status of its **head** commit. A pipeline that passed on the target
 branch says nothing about this MR.
 
-`--merge-when-pipeline-succeeds` (or `glab mr merge --when-pipeline-succeeds`) merges
+`glab mr merge --auto-merge` (the API's `merge_when_pipeline_succeeds`) merges
 automatically once the pipeline goes green and approvals are in. Unlike GitHub's `--auto`,
-this one genuinely waits — the merge does not happen immediately if checks already passed and
+this one genuinely waits: the merge does not happen immediately if checks already passed and
 approvals are outstanding. State the distinction when proposing it.
 
 ## Approvals
@@ -86,14 +86,23 @@ at 14:00 may need re-approval after a push at 14:05.
 
 ## Merging
 
-    glab mr merge {iid} --squash --remove-source-branch
-    glab mr merge {iid} --merge
+    glab mr merge {iid} --squash --remove-source-branch --squash-message "…"
+    glab mr merge {iid}
     glab mr merge {iid} --rebase
 
-Same three methods as GitHub with the same meanings: `--squash` collapses into one commit
-and **discards the individual commits' messages** unless you set
-`--squash-commit-message` / `--squash-commit-description`; `--remove-source-branch` deletes
-the branch locally and remotely.
+Same three methods as GitHub with the same meanings; without `--squash` or `--rebase` the
+project's merge method applies. `--squash` collapses the work into one commit and **discards
+the individual commits' messages**; `--squash-message` sets the message of that one commit
+(the API's `squash_commit_message`). `--remove-source-branch` deletes the source branch on
+the server; a local copy stays.
+
+Write the squash message in the `commit-conventions` format, with the MR number:
+
+    glab mr merge {iid} --squash --remove-source-branch --squash-message "feat(auth): add token refresh (!{iid})"
+    glab mr merge {iid} --squash --remove-source-branch --squash-message "release: 1.2.0 (!{iid})"
+
+An MR's title is never a commit subject (see the `pull-request-template` skill), so the
+default message is the wrong one.
 
 **Merge is not instant.** GitLab's merge is asynchronous — the request is accepted and the
 merge happens shortly after. A `200` means accepted, not merged. Poll
@@ -101,9 +110,9 @@ merge happens shortly after. A `200` means accepted, not merged. Poll
 
 ## Squash and commit-message defaults
 
-GitLab composes the squashed message from the MR title and description by default, or from
-the commit messages if configured to. **Check what the setting is before assuming** — the
-resulting history differs between projects with no explicit configuration.
+GitLab composes the squashed message from the project's squash commit template, by default
+the MR title, unless `--squash-message` is given. **Check the setting before relying on it**:
+the resulting history differs between projects with no explicit configuration.
 
 ## Agents
 

@@ -12,11 +12,16 @@ type(optional scope): description
 ```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
-`chore`, `revert`. `release` is a branch type only: a release commit is
-`chore(release): …`.
+`chore`, `revert`, and `release`.
+
+`release` is for the release commit alone: the squashed commit of a `release/{version}`
+branch, with the version as its description and no scope, such as `release: 1.2.0`. A
+squash merge adds the pull request number: `release: 1.2.0 (#42)`. It is not a Conventional
+Commits default type, so a repository whose commit linter checks types adds `release` to its
+list.
 
 Scope is a module or subsystem: `docs(wiki):`, `feat(auth):`, `chore(deps):`,
-`fix(registry):`.
+`fix(registry):`. A `release` commit has none.
 
 ## Subject
 
