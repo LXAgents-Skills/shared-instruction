@@ -103,6 +103,18 @@ gitlab-runner register --url https://gitlab.com --executor docker --docker-image
 It prompts for the token and writes `config.toml`: `~/.gitlab-runner/config.toml` when run
 as a normal user, `/etc/gitlab-runner/config.toml` under `sudo`.
 
+- **Leave `--token` out.** The page GitLab shows after creating a runner offers a ready
+  command, `gitlab-runner register --url https://gitlab.com --token glrt-...`. With the token
+  on the command line it lands in the shell history and in the process list of everyone on
+  the machine. Run the command above and type the token at the prompt instead.
+- **The UI shows the token for a short time only.** After registering, it exists only in
+  `config.toml`; the UI cannot show it again. A lost token means resetting it, not looking it
+  up.
+- A copy of that page (a saved file, a screenshot, a pasted transcript) holds the token too:
+  treat it as exposed, reset the token, and delete the copy.
+- After registering, `gitlab-runner run` in the foreground shows the runner pick up jobs; a
+  runner installed as a service does not need it.
+
 ## 4. config.toml
 
 The `[[runners]]` block needs a `[runners.docker]` section. An `executor = "docker"` line
