@@ -206,7 +206,7 @@ plan is approved (§D). This section is only what is specific to running a task 
 - **STRICT RULE: The final release task's branch is ALWAYS `release/{version}`** — the full `Major.Minor.Patch` it
   ships, with no `v`: `release/1.0.0`, `release/1.2.1`, `release/1.3.0`. It is the only
   branch name that carries dots, and `release` is an allowed branch type for this form
-  alone; a release *commit* is still `chore(release): …`. The `v` belongs to the git tag
+  alone; its squashed *commit* is `release: {version}`. The `v` belongs to the git tag
   (`v1.0.0`), so the branch and the tag never share a name. The name is the version, and a
   version needs the user's approval (§F), so the task list shows `release/{version}` until
   that approval and the real name is written only after it — never guessed. Like any other

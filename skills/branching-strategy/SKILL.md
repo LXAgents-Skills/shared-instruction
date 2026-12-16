@@ -22,8 +22,8 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 `plan` is also allowed, for task 1 of a plan alone: the branch that carries the task
 record, as the `plan-creator` skill sets out.
 
-`release` is also allowed, for the release branch alone. It is a branch type only: a
-release commit is `chore(release): …`.
+`release` is also allowed, for the release branch alone. Its squashed commit is
+`release: {version}`, as the `commit-conventions` skill sets out.
 
 ## Examples
 
