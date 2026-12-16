@@ -21,7 +21,7 @@ The owner gave GitLab's "Install GitLab Runner using the official GitLab reposit
 | # | Title | Branch | PR |
 |---|---|---|---|
 | 1 | Install steps and release 6.0.13 (one PR, owner request) | `release/6.0.13` | #49 |
-| 2 | Register without `--token`, release 6.0.14 (one branch, owner request) | `release/6.0.14` | |
+| 2 | Register without `--token`, release 6.0.14 (one branch, owner request) | `release/6.0.14` | #50 |
 
 ## Tasks
 
