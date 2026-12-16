@@ -10,6 +10,7 @@ updated: 2026-12-16
 
 ## 2026
 
+- 2026-12-16: [[2026-12-16-gitlab-runner-install|GitLab Runner Install Steps]]
 - 2026-12-16: [[2026-12-16-gitlab-self-runner|GitLab Self-Runner Install Skill]]
 - 2026-12-14: [[2026-12-14-every-prompt-hook|Every-Prompt Hook]]
 - 2026-12-14: [[2026-12-14-repository-skills-no-copies|Repository Skills Never Copy Plugin Skills]]

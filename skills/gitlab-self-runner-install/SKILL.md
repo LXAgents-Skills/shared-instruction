@@ -30,10 +30,53 @@ glab api "projects/{group}%2F{project}/pipelines/{pipeline_id}/jobs" \
 ## 2. The machine
 
 - Linux with Docker working for the user that runs the runner: `docker info >/dev/null && echo docker ok`.
-- `gitlab-runner` installed from GitLab's packages or its binary download.
+- `gitlab-runner` installed (next section). GitLab publishes packages for current Debian,
+  Ubuntu, Mint, Raspbian, RHEL, Fedora, Oracle Linux, Amazon Linux, openSUSE and SLES
+  releases; on other distributions use the binary download or a deb or rpm from GitLab's
+  download bucket.
 - A Codespace works, with two limits: it stops after its idle timeout (30 minutes by default),
   and the runner stops with it; and it is only as available as the browser tab or the
   timeout keeps it. Keep it open while pipelines run, or raise the idle timeout.
+
+## 2a. Install gitlab-runner
+
+Installing a package is a change on the user's machine: ask first. Add GitLab's package
+repository, reading its setup script before it runs as root:
+
+```bash
+# Debian, Ubuntu, Mint
+curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" -o script.deb.sh
+less script.deb.sh
+sudo bash script.deb.sh
+sudo apt install gitlab-runner
+
+# RHEL, Fedora, Amazon Linux
+curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.rpm.sh" -o script.rpm.sh
+less script.rpm.sh
+sudo bash script.rpm.sh
+sudo dnf install gitlab-runner      # or: sudo yum install gitlab-runner
+```
+
+- **Keep the runner on the same major and minor version as the GitLab instance**, with the
+  latest patch. GitLab.com always runs the newest release, so the latest package fits it.
+- **A pinned version on deb needs its helper images at the same version**, or apt stops with
+  `gitlab-runner : Depends: gitlab-runner-helper-images (= X) but Y is to be installed`:
+
+  ```bash
+  apt-cache madison gitlab-runner
+  sudo apt install gitlab-runner=17.7.1-1 gitlab-runner-helper-images=17.7.1-1
+  ```
+
+  On rpm: `yum list gitlab-runner --showduplicates | sort -r`, then
+  `sudo yum install gitlab-runner-{version}`.
+- **Installing or upgrading prunes unused Docker images and containers** on the machine. On a
+  machine that also runs other containers, prefix the install with `NO_DOCKER_PRUNE=1`.
+- Upgrade with the same package manager (`sudo apt update && sudo apt install gitlab-runner`).
+- The package creates a `gitlab-runner` user whose home has no shell dotfiles. Keep it that
+  way: a `.bashrc` or `.profile` there can break jobs (section 6).
+- For a signature check of a downloaded package, take the current signing key from GitLab's
+  runner installation page, not from a copy: GitLab rotates it, and an expired or revoked key
+  proves nothing.
 
 ## 3. Create the runner and handle its token
 
@@ -131,6 +174,8 @@ glab api --method POST "projects/{group}%2F{project}/merge_requests/{iid}/pipeli
 | `Checking for jobs... failed ... connection reset by peer` | Network blip to gitlab.com | Harmless once. If every poll fails, check the machine reaches `https://gitlab.com`. |
 | Job ends `job timeout` | `maximum_timeout` or the project's timeout too short | Raise the runner's `maximum_timeout` or the project's CI timeout. |
 | Runner gone after a while | The Codespace stopped on idle | Section 2. |
+| apt: `Depends: gitlab-runner-helper-images (= X) but Y is to be installed` | A pinned runner version without the same helper-images version | Install both at one version (section 2a). |
+| Shell-executor jobs fail `No such file or directory` before the script | Dotfiles in the `gitlab-runner` user's home (`.bashrc`, `.profile`, `.bash_logout`) | Remove them: `sudo rm /home/gitlab-runner/.profile /home/gitlab-runner/.bashrc /home/gitlab-runner/.bash_logout`. |
 
 ## Why docker and not shell
 
