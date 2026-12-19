@@ -276,7 +276,7 @@ and its untrigger is false, and never copy its content anywhere.
 ### Pull Request Template
 
 - **Id:** `lxagents-shared-instruction:pull-request-template`
-- **Description:** Pull request title rules (human-readable, never a commit prefix) and the required Overview, Added, Modified, Deleted and Summary body. Use this skill every time before you open a pull request or edit a pull request title or body.
+- **Description:** Pull request title rules (human-readable, never a commit prefix) and the Overview and Summary body with Added, Modified and Deleted only when they have changes. Use this skill every time before you open a pull request or edit a pull request title or body.
 - **Trigger:** Before you open a pull request or edit a pull request title or body.
 - **Untrigger:** No pull request is opened or edited.
 
