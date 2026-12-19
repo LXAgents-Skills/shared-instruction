@@ -17,7 +17,8 @@ wiki/logs/{Major}/{Minor}/{Patch}/{file-name}.md
 Examples: `wiki/logs/1/0/0/CHANGELOG.md`, `wiki/logs/1/0/1/CHANGELOG.md`,
 `wiki/logs/1/1/0/CHANGELOG.md`, `wiki/logs/2/0/0/CHANGELOG.md`.
 
-* **Numeric directory segments only** — no `v` prefix, no zero padding.
+* **Numeric directory segments only** — no `v` prefix, no zero padding. The git tag for the
+  same version does carry the `v`: `v1.0.0`.
 * The directory shape exists so a version can hold more than one document. `CHANGELOG.md`
   is the default; `MIGRATION.md`, `BREAKING.md`, `UPGRADE.md`, and `NOTES.md` may live
   beside it in the same version directory.

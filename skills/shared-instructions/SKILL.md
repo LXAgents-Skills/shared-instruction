@@ -53,7 +53,8 @@ On every request you must:
 * Wait for the user to **approve** that plan before writing a file, creating a branch, or
   changing state.
 * Break the work into tasks and present the list before starting — the record rides in task 1's first
-  commit. A release is a separate task, only when the user asks for it.
+  commit. The last task is always the release task on
+  `release/{version}`, with a release pull request and a `v{version}` tag.
 * Write the task record **before** the work, and append each task's entry as that task
   lands.
 * Isolate each task on its own branch — one task, one branch, never two on one.
