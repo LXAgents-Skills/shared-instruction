@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-19: [[2026-12-19-chain-pr-rules|Chain PR and Release Branch Rules]]
 - 2026-12-16: [[2026-12-16-release-commit|Release Commit Type]]
 - 2026-12-16: [[2026-12-16-gitlab-runner-install|GitLab Runner Install Steps]]
 - 2026-12-16: [[2026-12-16-gitlab-self-runner|GitLab Self-Runner Install Skill]]
