@@ -41,6 +41,25 @@ pushing unblocks it.
 Related flags: `--assignee`, `--reviewer`, `--label`, `--milestone`, `--remove-source-branch`
 (delete on merge), `--squash-before-merge`.
 
+### Chain or independent
+
+`--target-branch` decides which. **Independent** merge requests target the default branch. A
+**chain** (continuous work, each task building on the last) targets the previous task's
+branch, so each merge request shows only its own change. If the user did not say which and
+cannot be asked, continuous work is a chain and anything else is independent; say which you
+chose in the description.
+
+    glab mr create --source-branch feat/pr-mr-skills --target-branch feat/chain-rules --title "…" --description-file mr.md
+
+Merge bottom-up with `--remove-source-branch`: GitLab re-targets the merge request that
+targeted the deleted branch. Read `target_branch` before each merge, and re-target by hand
+if it did not move:
+
+    glab mr update {iid} --target-branch main
+
+Rebase the next branch onto the new default branch after a squash merge, and check that the
+default branch holds the final tree afterwards.
+
 ## Reading
 
     glab mr view {iid}
@@ -108,6 +127,23 @@ default message is the wrong one.
 merge happens shortly after. A `200` means accepted, not merged. Poll
 `state == "merged"` before reporting success.
 
+## Release merge request
+
+To ship a user-selected list of merge requests together, cut `release/{version}` from the
+default branch, re-target each selected merge request onto it, and squash-merge each one,
+**without** `--remove-source-branch` (the source branches stay for traceability):
+
+    glab mr update {iid} --target-branch release/1.2.0
+    glab mr merge {iid} --squash --squash-message "feat(auth): add token refresh (!{iid})"
+
+Merge in dependency order, not number order, and only the merge requests the user listed.
+Then open or update one merge request, never two for the same version:
+
+    glab mr create --source-branch release/1.2.0 --target-branch main --title "Release 1.2.0" --description-file release.md
+
+Do not merge it without the user's yes. An `iid` belongs to one project, so pass
+`--repo {group}/{project}` on every call when working in more than one.
+
 ## Squash and commit-message defaults
 
 GitLab composes the squashed message from the project's squash commit template, by default
@@ -129,5 +165,9 @@ removed the only review.
 
 **"Pipeline passed" ≠ "mergeable"** — same as GitHub, plus `not_approved` and
 `discussions_not_resolved` are normal waiting states, not failures.
+
+**Windows (cmd.exe):** there is no single-quote quoting, so quote with double quotes and
+write a long description to a file. Continue a line with `^`, and use `%TEMP%\mr.md` for the
+file. PowerShell continues with a backtick. In a `.bat` file a literal `%` is `%%`.
 
 **Sandbox:** needs the network; 403 in-session.

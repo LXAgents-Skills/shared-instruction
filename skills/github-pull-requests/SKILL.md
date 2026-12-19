@@ -21,6 +21,25 @@ interactively, which also fails without a TTY. Push explicitly, then create.
 `master` fails, or worse succeeds against the wrong thing. `gh repo view --json
 defaultBranchRef` gives the answer.
 
+### Chain or independent
+
+`--base` decides which. **Independent** pull requests use `--base` = the default branch.
+A **chain** (continuous work, each task building on the last) uses `--base` = the previous
+task's branch, so each pull request shows only its own change. If the user did not say which
+and cannot be asked, continuous work is a chain and anything else is independent; say which
+you chose in the body.
+
+    gh pr create --base feat/chain-rules --head feat/pr-mr-skills --title "…" --body-file pr.md
+
+Before merging a chain, read each pull request's `baseRefName`. Merge bottom-up with
+`--delete-branch`: GitHub re-targets the next pull request to the default branch only when
+the branch it targeted is deleted. If it did not, re-target by hand **before** merging:
+
+    gh pr edit {n} --base main
+
+Squash merging rewrites commits, so rebase the next branch onto the new default branch
+before it merges, and check that the default branch holds the final tree afterwards.
+
 ### Draft
 
 `--draft` marks it not ready for review. Draft PRs still run CI and still accept commits;
@@ -104,6 +123,24 @@ already have, so it is not a "queue for later" flag. Say which you mean.
 `--delete-branch` deletes the local **and** remote branch. On a shared branch or one you
 still need locally, that is the destructive bit.
 
+## Release pull request
+
+To ship a user-selected list of pull requests together, cut `release/{version}` from the
+default branch, re-target each selected pull request onto it, and squash-merge each one,
+**without** `--delete-branch` (the source branches stay for traceability):
+
+    gh pr edit {n} --base release/1.2.0
+    gh pr merge {n} --squash --subject "feat(auth): add token refresh (#{n})"
+
+Merge in dependency order, not number order, and only the pull requests the user listed.
+Then open or update one pull request, never two for the same version:
+
+    gh pr create --base main --head release/1.2.0 --title "Release 1.2.0" --body-file release.md
+
+Do not merge it without the user's yes. The numbers belong to one repository: the same number
+in another repository is a different pull request, so pass `--repo {owner}/{repo}` on every
+call when working in more than one.
+
 ## What gates a merge
 
 Four independent things, and all four can block:
@@ -130,5 +167,10 @@ the normal blocked state, and it is not a failure to fix — it is waiting on a 
 
 **Never merge your own PR without being asked.** An agent that opens a PR and merges it in
 the same turn has bypassed the only review the change was going to get.
+
+**Windows (cmd.exe):** there is no single-quote quoting, so quote with double quotes and
+write a long body to a file instead of the command line. Continue a line with `^`, and use
+`%TEMP%\pr.md` for the body file. PowerShell continues with a backtick and takes a body
+from a here-string written to a file. In a `.bat` file a literal `%` is `%%`.
 
 **Sandbox:** every command here needs the network and will 403 in-session.
