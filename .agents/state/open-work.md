@@ -10,5 +10,5 @@ updated: 2026-12-19
 
 ## In Progress
 
-- None.
+- [[2026-12-19-release-always|Always Release and Tag]]: tasks 2 (tag rules) and 3 (release 6.0.16) remain after task 1.
 

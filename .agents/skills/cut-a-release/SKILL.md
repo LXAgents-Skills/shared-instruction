@@ -1,6 +1,6 @@
 ---
 name: cut-a-release
-description: Ships a new plugin version from the PRs the owner names. Use it only when the owner asks for a release.
+description: Ships a new plugin version as the last task of a plan, from the PRs the owner names, and tags it. Use it for the release task of every plan.
 metadata:
   tags: agents/skill area/release
   updated: "2026-12-05"
@@ -12,11 +12,11 @@ Publishes a new version of the `lxagents-shared-instruction` plugin on a `releas
 
 ## When to Use
 
-- The owner asks for a release and names the pull requests to include. Never start one unasked.
+- Every plan ends with this task, even for one pull request. The owner names the PRs to merge.
 
 ## Prerequisites
 
-- The owner approved the version. A release is a patch bump unless the owner asks for more.
+- The plan named the version and the owner approved the plan. A release is a patch bump unless the owner asks for more.
 - Each named pull request is open and verified.
 
 ## Steps
@@ -30,4 +30,4 @@ Publishes a new version of the `lxagents-shared-instruction` plugin on a `releas
 ## Verification
 
 - `./scripts/validate.sh` and `claude plugin validate .` pass.
-- After the merges, the release branch's content is on `master`. Do not create a git tag without the owner's approval.
+- After the merges, the release branch's content is on `master`. After the release PR merges, with the owner's yes, tag `v{version}`: check CI first, else `git tag -a v{version} -m "v{version}"` and `git push origin v{version}`.
