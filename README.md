@@ -63,4 +63,4 @@ MIT. See [`LICENSE`](LICENSE).
 
 ## Always On
 
-The plugin ships two hooks (`hooks/`): a SessionStart hook, so its skills apply in every session without being invoked, like `lxagents-memory`, and a UserPromptSubmit hook that repeats the plan, branch, commit, and discovery order before every message.
+The plugin ships two hooks (`hooks/`): a SessionStart hook that prints `skills/auto/SKILL.md`, the index of every skill with its trigger and untrigger, so every session reads it without invoking a skill, and a UserPromptSubmit hook that repeats the plan, branch, commit, and discovery order before every message.

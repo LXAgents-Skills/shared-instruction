@@ -15,7 +15,7 @@ updated: 2026-12-04
 
 # Skill Text Copies
 
-`skills/` is the source, but three files outside it repeat parts of it. A skill change that misses one ships a contradiction.
+`skills/` is the source, but three files outside it repeat parts of it, and `skills/auto/SKILL.md` repeats every skill's description inside it. A skill change that misses one ships a contradiction.
 
 ## The copies
 
@@ -34,4 +34,5 @@ updated: 2026-12-04
   grep -rn '{skill-name}' --exclude-dir=skills --exclude-dir=.git .
   ```
   History entries under `.agents/history/` are records of the past and are not copies.
+- `skills/auto/SKILL.md` carries each skill's description word for word, plus its title, trigger, and untrigger. `scripts/validate.sh` fails when it misses a skill or a description differs.
 - Do not add a new copy. Code or docs that need skill text name the skill instead.

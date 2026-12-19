@@ -4,6 +4,7 @@ Every skill in the plugin, by folder. Each skill's own `description` says when i
 
 | Skill |
 |-------|
+| [`auto`](../../skills/auto/SKILL.md) |
 | [`anthropic-agent-skills`](../../skills/anthropic-agent-skills/SKILL.md) |
 | [`branch-and-commit`](../../skills/branch-and-commit/SKILL.md) |
 | [`branching-strategy`](../../skills/branching-strategy/SKILL.md) |
