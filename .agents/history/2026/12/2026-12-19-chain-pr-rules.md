@@ -29,3 +29,8 @@ The owner asked for chain PR/MR rules and release-branch rules in the existing s
 ### Task 1 — plan/chain-pr-rules
 
 - Wrote this record and the open-work item.
+
+### Task 2 — feat/chain-rules
+
+- `plan-creator`: section C decides chain or independent (follow the user, else ask, else decide by whether task `k` needs task `k-1`'s result, and say so); the stacking, pull request target, chain index and merge-order bullets apply to chains only; new *Releasing selected pull requests* procedure (parse per repository, verify, version per repository, `release/{version}` from the default branch, squash-merge the selected pull requests in dependency order, one `Release {version}` pull request, no merge without a yes).
+- `branching-strategy`, `branch-and-commit`: same chain or independent split; the final check is a tree diff, not ancestry, because squash merges leave no ancestry.

@@ -19,8 +19,10 @@ it is always active; the user does not need to repeat it.**
    `.agents/state/open-work.md` for prior state on this work.
 4. Split the request into ordered tasks and get the list confirmed. **Task 1 is always
    the task record. Task `n` is always the release. The work goes between them.**
-5. Create **one branch per task**, stacked in order: task 1 from the default branch, task
-   `k` from task `k-1`. Task 1's branch is `plan/{slug}`. The release task's branch is
+5. Create **one branch per task**. Ask the user whether the work is a chain or independent;
+   if they cannot answer, continuous work is a chain and anything else is independent. In a
+   chain, stack in order: task 1 from the default branch, task `k` from task `k-1`.
+   Independent tasks each branch from the default branch. Task 1's branch is `plan/{slug}`. The release task's branch is
    `release/{version}` (for example `release/1.0.0`), written once the owner has approved the
    version.
 6. **Task 1: write the confirmed list to a history entry,
@@ -36,13 +38,15 @@ it is always active; the user does not need to repeat it.**
     before the post.
 12. Push every branch with `git push -u origin {branch}`.
 13. Open one pull request per branch, with a plain human-readable title and an
-    Overview / Added / Modified / Deleted / Summary body. Then **edit task
+    Overview / Added / Modified / Deleted / Summary body. In a chain, each targets the branch
+    before it; independent ones target the default branch. Then, in a chain, **edit task
     1's pull request body to carry the whole chain** — it is the record, so its pull
     request is the index of the work. A body edit, never a commit: pushing to branch 1
     here invalidates every branch above it.
 14. **Ask the user before merging.** Wait for an explicit yes.
-15. Merge in order `1…n`, deleting each branch as it merges, then confirm the final
-    branch is an ancestor of the default branch (`git merge-base --is-ancestor`).
+15. Merge a chain in order `1…n` (independent pull requests in any order), deleting each branch as it merges, then confirm the default
+    branch holds the final branch's tree (`git diff --quiet {final-branch} origin/{default}`), because a
+    squash merge leaves no ancestry to check.
 16. In the release task, fill the record's `PR` column, remove its open-work item, and
     update `.agents/state/project-status.md`.
 17. Present any rule you noticed but must not self-apply at the end, one block per
