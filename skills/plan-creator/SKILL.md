@@ -194,7 +194,27 @@ a plan.
 branch is pushed, and back-filling them on branch 1 afterwards leaves every later branch
 behind and forces a rebase of the whole stack. §F fills the column without that cost.
 
-## C. One branch per task, stacked in order
+## C. One branch per task: a chain or independent
+
+**Decide chain or independent while writing the task list, and put the choice in the plan.**
+
+- **If the user said which, follow it.**
+- **If the user did not say, ask**, in the same message as the plan, with your recommendation.
+- **If the user cannot answer** (away, unattended, told to decide for yourself), decide by the
+  test below, say which you chose and why in the plan and in each pull or merge request body,
+  and carry on. Do not wait.
+
+**The test: is the work continuous?** Work is continuous when task `k` needs the result of
+task `k-1` — it builds on the same files, the same interface, or one goal reached in steps.
+Continuous work is a **chain**: stacked branches, one pull request (merge request on GitLab)
+per branch, each targeting the one before. Anything else is **independent**: every branch
+starts from the default branch, every pull request targets the default branch, none states a
+merge order, and they merge in any order. Two tasks that touch the same file are never
+independent. A plan may mix both: chain the tasks that depend on each other, and leave the
+rest independent.
+
+The record (task 1) and the release (task `n`) exist either way. The rules below that say
+"stacked" apply to a chain; an independent task skips stacking and keeps everything else.
 
 **Read the `branching-strategy` skill now, while writing the task list**, and name every
 task's branch by it before the list is presented. Branch names are its subject, not this
@@ -209,12 +229,14 @@ plan is approved (§D). This section is only what is specific to running a task 
   alone; its squashed *commit* is `release: {version}`. The `v` belongs to the git tag
   (`v1.0.0`), so the branch and the tag never share a name. The name is the version, and a
   version needs the user's approval (§F), so the task list shows `release/{version}` until
-  that approval and the real name is written only after it — never guessed. Like any other
-  branch it stacks from task `n-1`. Across repositories, each repository's release branch
+  that approval and the real name is written only after it — never guessed. In a chain it stacks
+  from task `n-1`; in a plan of independent tasks it is cut from the default branch and
+  assembled as *Releasing selected pull requests* below describes. Across repositories, each repository's release branch
   carries that repository's own version.
-- **Task 1 branches from the default branch. Task `k` branches from task `k-1`'s
-  branch**, not from the default branch. Stacking this way is what keeps the merges
-  conflict-free — each branch already contains everything before it.
+- **In a chain, task 1 branches from the default branch and task `k` branches from task
+  `k-1`'s branch**, not from the default branch. Stacking this way is what keeps the merges
+  conflict-free — each branch already contains everything before it. An independent task
+  branches from the default branch.
 - Tasks in different repositories cannot stack; they are ordered instead, and each pull
   request states which pull request in which repository must merge first.
 - Never put two tasks on one branch, and never reuse a branch across tasks.
@@ -266,11 +288,12 @@ above.
   do not ask twice.
 - Once permitted: when all tasks are done, push every branch, then open **one pull
   request per branch** — never one pull request covering several tasks.
-- Pull request `1` targets the default branch; pull request `k` targets task `k-1`'s
-  branch. State the chain in each body:
+- In a chain, pull request `1` targets the default branch and pull request `k` targets task
+  `k-1`'s branch. State the chain in each body:
   `Merge order: 2 of 4 — merges after #<previous PR>`. Across repositories, name the
-  repository too.
-- **Once every pull request is open, edit task 1's pull request body to carry the whole
+  repository too. An independent pull request targets the default branch and carries no
+  merge-order line.
+- **In a chain, once every pull request is open, edit task 1's pull request body to carry the whole
   chain** — one row per task with its number, title, and branch. Task 1 is the record, so
   its pull request is the index of the chain: a reviewer opens one page and sees every
   part of the work and where each one went. This is a body edit, not a commit, which is
@@ -285,7 +308,7 @@ above.
 - **Ask the user before merging anything, and wait for an explicit yes**, on the same
   terms as the pull request gate above. Never merge on your own initiative, and never
   enable auto-merge without being asked.
-- Once approved, merge in order `1…n`, each with a **squash merge**: rebase pull request `k`
+- Once approved, merge a chain in order `1…n` (independent pull requests in any order), each with a **squash merge**: rebase pull request `k`
   onto the default branch, squash-merge it, then rebase branch `k+1` onto the new default
   branch and re-target its pull request there before merging it. Wait for each merge to
   finish before starting the next.
@@ -314,6 +337,36 @@ above.
   task's own entry, remove its item from `{repo}/.agents/state/open-work.md`, and update
   `{repo}/.agents/state/project-status.md`. A record left open after the work merged is a
   record the next session has to re-verify.
+
+### Releasing selected pull requests
+
+When the user hands over a list of pull requests (merge requests on GitLab) to ship together,
+the release branch is assembled from exactly that list, per repository:
+
+1. **Parse the list.** Each entry is one repository, with its URL and its numbers. Numbers
+   belong to that repository only; the same number in another repository is a different
+   change. Never guess a URL or a number, and ask when an entry is incomplete.
+2. **Verify before anything merges.** For each repository: the default branch, the latest
+   version, existing `release/*` branches, tags and releases. For each pull request: state,
+   base, approvals, checks, conflicts, dependencies, and whether it already shipped. Report
+   ready, blocked, and incomplete items per repository. Never merge a blocked one, never
+   bypass protection, and never add a pull request that was not listed.
+3. **Version each repository on its own**, from its own latest version, unless the user asks
+   for coordinated versions. The version still needs the user's approval, as below.
+4. **Cut `release/{version}` from the default branch**, never from a feature branch. Never
+   overwrite an existing release branch or reuse a released version; ask when one exists.
+5. **Squash-merge the selected pull requests into the release branch** with the platform's own
+   squash, base set to the release branch, in dependency order (foundations before the code
+   that uses them) and not in number order. Keep the source branches, test after each merge,
+   and stop dependent merges when one fails.
+6. **Open or update one release pull request per repository**: title `Release {version}`,
+   source `release/{version}`, target the default branch. Its body lists the version, the
+   repository, the included pull requests, the changes, breaking changes, test and check
+   results, and open concerns.
+7. **Never merge the release pull request without the user's yes.**
+
+Nothing crosses repositories: each repository keeps its own release branch, release pull
+request, and results.
 
 **Versions and the release task.** Any pull request follows the template above; merging
 requires user approval per §F. A version change requires the user's explicit approval — including a new

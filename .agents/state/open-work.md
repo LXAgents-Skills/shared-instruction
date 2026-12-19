@@ -3,12 +3,12 @@ name: Open Work
 description: Work that is in progress or planned for this repository, with the evidence for each item.
 tags:
   - agents/state
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 # Open Work
 
 ## In Progress
 
-- None.
+- Chain PR and release branch rules: tasks 1 to 4 in [[2026-12-19-chain-pr-rules]]. Waiting on the owner's version answer for task 4.
 

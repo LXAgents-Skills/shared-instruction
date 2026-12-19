@@ -7,7 +7,8 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 
 ## The rules
 
-* **Branch off the default branch for every task.** Never commit directly to it.
+* **Branch off the default branch for every task**, or off the previous task's branch in a
+  chain (see *Stacking*). Never commit directly to the default branch.
 * **One task per branch, one pull request per branch.**
 * **Naming: `{type}/{primary-noun}`** — lowercase, kebab-case, singular where it reads
   naturally.
@@ -72,8 +73,9 @@ The release task's branch is `release/{version}`.
 * It is the only branch name that carries dots.
 * The name is the version, and a version needs the user's approval. Until it is approved,
   a plan writes the branch as `release/{version}`; the real name is never guessed.
-* It stacks like any other branch: from the previous task's branch, not from the default
-  branch.
+* In a chain it stacks like any other branch: from the previous task's branch. When the
+  tasks are independent, or the release is assembled from selected pull requests, it is cut
+  from the default branch, never from a feature branch.
 * Nothing here creates the tag. A tag carries a version too, and needs its own approval.
 
 ## Lifetime
@@ -83,9 +85,17 @@ long enough to conflict with itself was two tasks.
 
 ## Stacking
 
-For multi-task work, branches stack in dependency order: task 1 branches from the default
-branch, task `k` branches from task `k-1`'s branch. Each branch therefore already contains
+Whether tasks stack is decided in the plan, by the `plan-creator` skill: **continuous work
+is a chain, anything else is independent.** If the user did not say and cannot answer, the
+planner decides and says so.
+
+In a chain, branches stack in dependency order: task 1 branches from the default branch,
+task `k` branches from task `k-1`'s branch. Each branch therefore already contains
 everything before it, which is what keeps the merges conflict-free.
+
+Independent tasks each branch from the default branch and target it. Never stack two tasks
+that do not depend on each other: a stack ties their merges together, and the first one
+rejected blocks the rest.
 
 When one change spans repositories, each repository gets its own branch **with the same
 name**, and the merge order is stated in each pull request body. The release branch is the
