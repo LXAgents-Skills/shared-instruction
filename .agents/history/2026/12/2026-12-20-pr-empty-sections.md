@@ -25,3 +25,8 @@ The owner saw pull requests with a `Deleted` heading that said "None". `pull-req
 
 - `pull-request-template`: Overview and Summary are always written; Added, Modified and Deleted are omitted, heading included, when they have nothing. The description changes to match, and `auto` carries it verbatim.
 - `branch-and-commit`: the body line says the same.
+
+### Task 2 — release/6.0.17
+
+- Version `6.0.17` (patch, wording only) with `wiki/logs/6/0/17/CHANGELOG.md`. The owner named the task 1 pull request and approved the version; it was squash-merged into this branch. The tag `v6.0.17` follows after the release pull request merges with the owner's yes.
+- Closing: last task, so the open-work item is removed and [[project-status]] updated here.
