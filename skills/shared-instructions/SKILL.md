@@ -53,8 +53,8 @@ On every request you must:
   or changing state.
 * Wait for the user to **approve** that plan before writing a file, creating a branch, or
   changing state.
-* Break the work into tasks and present the list before starting — task 1 is the record,
-  task `n` is the release.
+* Break the work into tasks and present the list before starting — task `n` is the release.
+  The record rides in task 1's first commit.
 * Write the task record **before** the work, and append each task's entry as that task
   lands.
 * Isolate each task on its own branch — one task, one branch, never two on one.

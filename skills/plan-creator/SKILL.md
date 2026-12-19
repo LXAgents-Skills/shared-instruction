@@ -107,27 +107,26 @@ them** — the gate below.
 
 ## B. Split the request into tasks
 
-Every request has the same shape. Two slots are reserved and always present; the work
-goes between them.
+Every request has the same shape. The release slot is reserved and always last; the work
+comes before it, and the first work task also carries the record.
 
 | # | Slot | What it is |
 |---|---|---|
-| `1` | **The task record** | Creates the history entry `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` — the confirmed task list, written *before* any of it is built — lists it in the history index, and adds the in-flight item to `{repo}/.agents/state/open-work.md`. **Its branch is strictly `plan/{slug}`.** |
-| `2…n-1` | **The work** | One task per unit of work. |
+| `1…n-1` | **The work** | One task per unit of work. **Task 1's first commit creates the task record**: the history entry `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` — the confirmed task list, written *before* any of it is built — listed in the history index, with the in-flight item added to `{repo}/.agents/state/open-work.md`. There is no separate record branch. |
 | `n` | **The release** | Version, changelog, and the closing entry on the record; removes the open-work item and updates `{repo}/.agents/state/project-status.md`. **Its branch is strictly `release/{version}`.** |
 
-Splitting applies to the middle only.
+Splitting applies to the work only.
 
 **Every task list starts here, every time.** A single self-contained edit still gets a
-plan — a one-task list of three tasks. **STRICT RULE: Task 1 MUST be on branch `plan/{slug}` and the final task MUST be on branch `release/{version}`.** What does not get one is a request that changes nothing: read a file, answer a question, explain code. Any task that
+plan — a list of one work task and the release. **STRICT RULE: The final task MUST be on branch `release/{version}`.** What does not get one is a request that changes nothing: read a file, answer a question, explain code. Any task that
 writes a file, creates a branch, or changes state is planned, a one-line fix included; the
 test is *does it change anything*, not *how much work*, and it is judged before starting.
 
 - Split the work when the parts touch different areas, can be reviewed independently, or
   must land in a particular order.
 - A single, self-contained piece of work stays a single work task. **Do not manufacture
-  work tasks.** The reserved slots are not manufactured — a one-item request still yields
-  three tasks, because a record nobody can read and a release nobody logged are how the
+  work tasks.** The release slot is not manufactured — a one-item request still yields
+  two tasks, because a record nobody can read and a release nobody logged are how the
   work stops being reviewable.
 - **A change that spans repositories is always more than one work task** — one per
   repository, ordered by which one the others depend on, and the dependency named in the
@@ -179,16 +178,16 @@ worth less than the one it was protecting.
 **The gate re-arms when the plan changes.** §D says to stop when a task invalidates a
 later one; this is why. The only plan the user approved is the one they saw.
 
-### Why the record is task 1, not a note at the end
+### Why the record comes with task 1, not at the end
 
 Written first, the record states intent before a diff exists, so a reviewer can check the
 plan against the work rather than inferring the plan from it. Written last, it is a
 summary of whatever happened — which is the thing nobody needs, because the diff already
 says that.
 
-It is a task rather than a side-effect for the same reason every other task is one: it
-gets a branch, a pull request, and a review. A plan that merges without being read is not
-a plan.
+It rides in task 1's first commit rather than on a branch of its own: the pull request for
+task 1 is where a reviewer reads the plan and the first change together, and a record that
+merges alone, with no work beside it, is a plan nobody checked against anything.
 
 **The `PR` column stays empty until §F.** Pull request numbers do not exist until every
 branch is pushed, and back-filling them on branch 1 afterwards leaves every later branch
@@ -213,7 +212,7 @@ merge order, and they merge in any order. Two tasks that touch the same file are
 independent. A plan may mix both: chain the tasks that depend on each other, and leave the
 rest independent.
 
-The record (task 1) and the release (task `n`) exist either way. The rules below that say
+The record (in task 1) and the release (task `n`) exist either way. The rules below that say
 "stacked" apply to a chain; an independent task skips stacking and keeps everything else.
 
 **Read the `branching-strategy` skill now, while writing the task list**, and name every
@@ -221,8 +220,8 @@ task's branch by it before the list is presented. Branch names are its subject, 
 file's. Commit messages are the `commit-conventions` skill's subject; it is read after the
 plan is approved (§D). This section is only what is specific to running a task list:
 
-- **STRICT RULE: Task 1's branch is ALWAYS `plan/{slug}`.** No exceptions. A record is not documentation — it is
-  the history entry that states the plan — so `plan` is its type. Work tasks are named for their own primary noun as usual.
+- **No task has a branch of its own for the record.** Every work task is named for its own primary noun
+  as the `branching-strategy` skill sets out; task 1's first commit carries the record.
 - **STRICT RULE: The final release task's branch is ALWAYS `release/{version}`** — the full `Major.Minor.Patch` it
   ships, with no `v`: `release/1.0.0`, `release/1.2.1`, `release/1.3.0`. It is the only
   branch name that carries dots, and `release` is an allowed branch type for this form
@@ -271,8 +270,8 @@ above.
   sees the claim and the change in the same commit. A record written in one pass at the
   end cannot be checked against anything.
 
-  Nothing is written to the per-task section in advance. Task 1 creates the file with the
-  plan and its own entry, and stops there.
+  Nothing is written to the per-task section in advance. Task 1's first commit creates the file
+  with the plan, and its own entry lands in task 1's work commit; nothing else is written ahead.
 - Record any decision a future session would otherwise re-litigate as a decision record,
   `{repo}/.agents/decisions/{NNNN}-{slug}.md`, in the shape the `agents-memory` skill
   gives.
@@ -294,7 +293,7 @@ above.
   repository too. An independent pull request targets the default branch and carries no
   merge-order line.
 - **In a chain, once every pull request is open, edit task 1's pull request body to carry the whole
-  chain** — one row per task with its number, title, and branch. Task 1 is the record, so
+  chain** — one row per task with its number, title, and branch. Task 1 carries the record, so
   its pull request is the index of the chain: a reviewer opens one page and sees every
   part of the work and where each one went. This is a body edit, not a commit, which is
   precisely why it costs nothing — pushing to branch 1 at this point would invalidate
@@ -498,5 +497,5 @@ that gate authorises.
   are written, and the `agents-memory` skill and the documentation creators own them.
 - Starting the work. The plan is not the work.
 - Adding a second center file, or a routing table outside `tasks.md`.
-- Skipping the record, or writing it at the end instead of as task 1.
-- Creating a task list where the first task's branch is not `plan/{slug}` or the last task's branch is not `release/{version}`.
+- Skipping the record, or writing it at the end instead of in task 1's first commit.
+- Creating a task list where the last task's branch is not `release/{version}`, or where the record has a branch of its own.
