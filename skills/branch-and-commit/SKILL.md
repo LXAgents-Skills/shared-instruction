@@ -38,7 +38,7 @@ it is always active; the user does not need to repeat it.**
     before the post.
 12. Push every branch with `git push -u origin {branch}`.
 13. Open one pull request per branch, with a plain human-readable title and an
-    Overview / Added / Modified / Deleted / Summary body. In a chain, each targets the branch
+    Overview / Summary body, with Added / Modified / Deleted only when they have changes. In a chain, each targets the branch
     before it; independent ones target the default branch. Then, in a chain, **edit task
     1's pull request body to carry the whole chain** — it is the record, so its pull
     request is the index of the work. A body edit, never a commit: pushing to branch 1

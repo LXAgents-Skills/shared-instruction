@@ -1,6 +1,6 @@
 ---
 name: pull-request-template
-description: Pull request title rules (human-readable, never a commit prefix) and the required Overview, Added, Modified, Deleted and Summary body. Use this skill every time before you open a pull request or edit a pull request title or body.
+description: Pull request title rules (human-readable, never a commit prefix) and the Overview and Summary body with Added, Modified and Deleted only when they have changes. Use this skill every time before you open a pull request or edit a pull request title or body.
 ---
 
 # Pull Request Template
@@ -28,7 +28,7 @@ Examples of the expected shape:
 
 ## Body
 
-Use exactly these sections, in this order:
+Use these sections, in this order. **Overview and Summary are always written. Added, Modified and Deleted are written only when they have a real change: leave the whole section out, heading included, when it has nothing.**
 
 ```
 # Overview
@@ -62,8 +62,8 @@ Use exactly these sections, in this order:
 * **Added / Modified / Deleted** — one bullet per real change, each naming the file,
   module, endpoint, or surface it touches, then what changed about it. No vague bullets
   ("various fixes"), no bullet that restates the heading.
-* Keep the heading order. Drop a section only when it is genuinely empty — do not keep a
-  heading with "None" or "N/A" under it.
+* Keep the heading order. Never write a heading with "None", "N/A" or "-" under it: if
+  Added, Modified or Deleted has nothing, omit that section completely.
 * **Summary** — the reviewer's takeaway: blast radius, risk, what to test, and what
   follows this pull request. For a shared-set change, name which repositories are
   affected.

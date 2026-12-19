@@ -10,5 +10,5 @@ updated: 2026-12-19
 
 ## In Progress
 
-- None.
+- [[2026-12-20-pr-empty-sections|Omit Empty Pull Request Sections]]: task 2, release 6.0.17, remains after task 1.
 
