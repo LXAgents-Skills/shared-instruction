@@ -17,14 +17,13 @@ it is always active; the user does not need to repeat it.**
    means done, and the constraints.
 3. Read the repository's agent docs as the `agents-memory` skill directs, and check
    `.agents/state/open-work.md` for prior state on this work.
-4. Split the request into ordered tasks and get the list confirmed. **Task `n` is always
-   the release; the work comes before it, and task 1's first commit carries the task record.**
+4. Split the request into ordered tasks and get the list confirmed. Task 1's
+   first commit carries the task record. **There is no release task**: a release branch is
+   made only when the user asks for one, from the pull requests they name.
 5. Create **one branch per task**. Ask the user whether the work is a chain or independent;
    if they cannot answer, continuous work is a chain and anything else is independent. In a
    chain, stack in order: task 1 from the default branch, task `k` from task `k-1`.
-   Independent tasks each branch from the default branch. The release task's branch is
-   `release/{version}` (for example `release/1.0.0`), written once the owner has approved the
-   version.
+   Independent tasks each branch from the default branch.
 6. **Task 1, first commit: write the confirmed list to a history entry,
    `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`, and its in-flight item to
    `.agents/state/open-work.md`, before any of it is built.** Leave its `PR` column empty;
@@ -47,7 +46,7 @@ it is always active; the user does not need to repeat it.**
 15. Merge a chain in order `1…n` (independent pull requests in any order), deleting each branch as it merges, then confirm the default
     branch holds the final branch's tree (`git diff --quiet {final-branch} origin/{default}`), because a
     squash merge leaves no ancestry to check.
-16. In the release task, fill the record's `PR` column, remove its open-work item, and
+16. In the last work task, fill the record's `PR` column, remove its open-work item, and
     update `.agents/state/project-status.md`.
 17. Present any rule you noticed but must not self-apply at the end, one block per
     finding.

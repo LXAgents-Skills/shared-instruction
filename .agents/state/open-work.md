@@ -10,5 +10,5 @@ updated: 2026-12-19
 
 ## In Progress
 
-- Chain PR and release branch rules: tasks 1 to 5 (task 5 is the release) in [[2026-12-19-chain-pr-rules]]. Waiting on the owner's version answer for task 4.
+- None.
 
