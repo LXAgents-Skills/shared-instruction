@@ -12,8 +12,8 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 * **One task per branch, one pull request per branch.**
 * **Naming: `{type}/{primary-noun}`** — lowercase, kebab-case, singular where it reads
   naturally.
-* **The release task is the one exception: `release/{version}`** — see *The release
-  branch* below.
+* **A release branch is the one exception: `release/{version}`**, created only when the
+  user asks for a release — see *The release branch* below.
 
 ## Allowed types
 
@@ -62,17 +62,18 @@ one, or present the options to the user.
 
 ## The release branch
 
-The release task's branch is `release/{version}`.
+The release branch is `release/{version}`. **Create it only when the user asks for a
+release, and never ahead of that request.** The user names the pull requests that go
+into it.
 
 * `{version}` is the full `Major.Minor.Patch` the release ships, with no `v`:
   `release/1.0.0`, `release/1.2.1`, `release/1.3.0`. The `v` belongs to the git tag
   (`v1.0.0`), so the branch and the tag never share a name.
 * It is the only branch name that carries dots.
-* The name is the version, and a version needs the user's approval. Until it is approved,
-  a plan writes the branch as `release/{version}`; the real name is never guessed.
-* In a chain it stacks like any other branch: from the previous task's branch. When the
-  tasks are independent, or the release is assembled from selected pull requests, it is cut
-  from the default branch, never from a feature branch.
+* The name is the version, and a version needs the user's approval; the real name is never
+  guessed, and a plan does not list a release branch.
+* It is cut from the default branch, never from a feature branch, and the pull requests the
+  user selected are squash-merged into it.
 * Nothing here creates the tag. A tag carries a version too, and needs its own approval.
 
 ## Lifetime
