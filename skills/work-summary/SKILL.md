@@ -72,6 +72,6 @@ To the user, in the reply that ends the task. It is not a file, and it does not 
 committed.
 
 The durable record of the same work belongs in the repository's history entry under
-`{repo}/.agents/history/`, as the `agents-memory` skill directs, and, for a release, in
+`{repo}/.agents/history/`, and, for a release, in
 `wiki/logs/`. The summary and the history entry are written from the same facts; neither
 replaces the other.

@@ -6,8 +6,7 @@ description: Creates and maintains documentation — routes every page by audien
 # Information Creator
 
 Creates and maintains a repository's **human** documentation, and decides on every page
-which audience it is for. Agent documentation — `AGENTS.md` and `.agents/**` — is the
-`agents-memory` skill's, and this creator does not write it.
+which audience it is for. Agent documentation — `AGENTS.md` and `.agents/**` — is written by the repository's agent-docs rules, not by this creator.
 
 ## Route by audience
 
@@ -16,7 +15,7 @@ Apply the audience test:
 | The page is… | It goes to |
 |---|---|
 | Documentation a human contributor reads to understand or use the project | `wiki/{folder}/{file-name}.md`, plain Markdown, no frontmatter |
-| A procedure, constraint, or framing that exists so an agent behaves correctly | The repository's agent docs, placed by the `agents-memory` skill |
+| A procedure, constraint, or framing that exists so an agent behaves correctly | The repository's agent docs, under `AGENTS.md` and `.agents/` |
 | Wanted by both audiences | `wiki/`, with the agent docs pointing at it by path |
 
 Both are **local to the repository that holds them**.
@@ -43,8 +42,7 @@ will go stale on one side.
 
 * Letting `README.md` grow past an overview. Detail that creeps in is moved down into
   `wiki/`.
-* Writing instruction files or agent docs — those belong to other creators and to the
-  `agents-memory` skill.
+* Writing instruction files or agent docs — those belong to other creators and to the repository's agent-docs rules.
 * Creating a second human documentation tree beside `wiki/`, such as `docs/` or
   `documentation/`.
 

@@ -11,14 +11,13 @@ Rules that are true of **this** workspace only.
 
 This workspace is **standalone, permanently**.
 
-Its own `AGENTS.md` and `.agents/` are its agent docs, in the layout the `agents-memory`
-skill gives. The organization's conventions come from installed skills and plugins, which
+Its own `AGENTS.md` and `.agents/` are its agent docs, in the layout its own agent-docs rules give. The organization's conventions come from installed skills and plugins, which
 are used where they live and never copied into the workspace. There is no shared set to
 resolve, no `agents://` scheme, and no local copy of a convention to keep in step.
 
 Consequences to keep in mind:
 
-* **The agent docs are yours to edit**, and the `agents-memory` skill says how. A
+* **The agent docs are yours to edit**, and its agent-docs rules say how. A
   *missing* rule is still proposed to the owner, never self-applied.
 * **The root is not a git repository, so these files have no version history.** Read
   before overwriting, and prefer a targeted edit to a rewrite when unsure.
@@ -28,8 +27,7 @@ Consequences to keep in mind:
 **The root is the repository. It is the workspace itself: the thing that owns the
 instruction set, holds the projects, and is the unit everything else is measured against.**
 It has no `.git` folder, and never will — so it is **not a git repository**, and that is a
-deliberate property of the architecture rather than something missing. For the
-`agents-memory` skill it is one repository without version control, and each project
+deliberate property of the architecture rather than something missing. For agent-docs purposes it is one repository without version control, and each project
 under `orgs/` or `Personal/` that has its own `.git` is a separate, nested repository with
 its own agent docs.
 
@@ -48,8 +46,7 @@ error that produced health checks that reported a clean tree as broken.
 **What follows for git, and what does not.** Never run `git init`, `git commit -a`, or
 `git clean` here: git would resolve to a **parent** directory rather than failing cleanly,
 so the command lands somewhere nobody intended. Every git command runs from inside a project
-folder. The git conventions (the `branching-strategy` and `commit-conventions` skills) apply
-there, not here.
+folder. The git conventions (branches, commits, pull requests) apply there, not here.
 
 Three practical effects at this level:
 
@@ -95,7 +92,7 @@ What replaced it:
   CLAUDE.md      imports AGENTS.md, for Claude Code
   README.md      human overview
   server.py      the shared proxy
-  .agents/       agent docs (agents-memory layout); plans/ untracked
+  .agents/       agent docs; plans/ untracked
   wiki/          human documentation
   orgs/{org}/{repo}/  hosted project, one git repo each
   Personal/{project}/  un-hosted, local-only
@@ -160,7 +157,7 @@ rule is not "avoid absolute paths in commands."
   Stated with its reasoning in the root
   `AGENTS.md` §Conventions.
 * **No second human documentation tree.** `wiki/` is the one; the agent docs under
-  `.agents/` follow the `agents-memory` skill.
+  `.agents/` follow the repository's agent-docs rules.
 * **No new root file.** The four root files are the whole set; anything else is a page in
   `wiki/`.
 * **No loose page at the root of `wiki/`.** Every page lives inside a folder.
@@ -178,8 +175,7 @@ upstream moves.
 
 **If you are handed the contents of an MCP server, a skill, a plugin, or a marketplace —
 or a clone of one — you do not add it to this workspace, and you do not write it down
-here either.** Use it where it lives; the `agents-memory` skill forbids recording its
-content in a repository.
+here either.** Use it where it lives; recording its content in a repository is forbidden.
 
 | What you were given | What you do instead |
 |---|---|

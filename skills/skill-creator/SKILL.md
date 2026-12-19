@@ -27,7 +27,7 @@ first.
 
 **Do not write its content into a repository** — not its instructions, prompts, tool
 lists, configuration, or a summary of them, in `AGENTS.md`, `.agents/**`, a wiki page, or
-anywhere else. The `agents-memory` skill states this rule; it applies here in full,
+anywhere else. The rule applies here in full,
 including to a "record of how the tool works".
 
 **Do not add registration files or settings** (an `.mcp.json`, a plugin or marketplace
@@ -53,16 +53,14 @@ authoritative and is neither current nor reviewed.
 
 That is different from a tool you use. If the repository's code calls a service, its
 agent docs may describe the integration at the contract level — names, endpoints,
-environment variable names, where the client code lives — as the `agents-memory` skill
-directs. That describes the repository, not the external tool.
+environment variable names, where the client code lives. That describes the repository, not the external tool.
 
 ## B. Creating a skill
 
 Create a skill only where skills are the product: a skill or plugin source repository
 (for example one with `.claude-plugin/plugin.json` and a `skills/` folder), or a location
 the user names. That is the one case where writing skill content into a repository is the
-task itself. A repository's own procedures under `.agents/skills/` are agent docs, owned
-by the `agents-memory` skill, and are never a copy of an external skill.
+task itself. A repository's own procedures under `.agents/skills/` are agent docs, owned by the repository's agent-docs rules, and are never a copy of an external skill.
 
 1. **One subject per skill.** A skill that wants two unrelated triggers is two skills.
 2. **Name it** in lowercase kebab-case, at most 64 characters, and make the folder name
@@ -70,8 +68,7 @@ by the `agents-memory` skill, and are never a copy of an external skill.
 3. **Write the frontmatter.** `name` and `description`. The description says what the
    skill is **and when to use it** — the trigger condition, stated plainly enough that a
    client picks the skill up without being told to. It is the only text a client reads
-   before deciding to load the skill, so it is routing information, not a summary. The
-   `anthropic-agent-skills` skill gives the allowed keys and the length limits.
+   before deciding to load the skill, so it is routing information, not a summary. The allowed keys and the length limits are `name` and `description`, with the limits Agent Skills set.
 4. **Write the body** in this order:
    * **Lead with the answer.** The first paragraph settles the question the reader came
      with.

@@ -115,12 +115,12 @@ the individual commits' messages**; `--squash-message` sets the message of that 
 (the API's `squash_commit_message`). `--remove-source-branch` deletes the source branch on
 the server; a local copy stays.
 
-Write the squash message in the `commit-conventions` format, with the MR number:
+Write the squash message as a Conventional Commit with the MR number:
 
     glab mr merge {iid} --squash --remove-source-branch --squash-message "feat(auth): add token refresh (!{iid})"
     glab mr merge {iid} --squash --remove-source-branch --squash-message "release: 1.2.0 (!{iid})"
 
-An MR's title is never a commit subject (see the `pull-request-template` skill), so the
+An MR's title is never a commit subject (an MR title is plain and human-readable), so the
 default message is the wrong one.
 
 **Merge is not instant.** GitLab's merge is asynchronous — the request is accepted and the

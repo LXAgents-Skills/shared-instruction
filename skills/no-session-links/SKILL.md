@@ -67,8 +67,7 @@ identifier.
 Put the substance in the artifact itself:
 
 * **In a commit:** say what changed and why, in the body. If the reasoning
-  is long, it belongs in a decision record in the repository's agent docs, as the
-  `agents-memory` skill directs.
+  is long, it belongs in a decision record in the repository's agent docs.
 * **In a pull request:** the Overview and Summary sections carry the context a
   reviewer needs.
 * **When provenance genuinely matters:** name the tool, not the session — a

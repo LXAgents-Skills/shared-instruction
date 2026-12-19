@@ -1,6 +1,6 @@
 ---
 name: plan-creator
-description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, a release only when the user asks, stacked branches, the fixed order with the branching-strategy and commit-conventions skills, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
+description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, a release only when the user asks, stacked branches, the fixed order of plan, branch names and commit format, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
 ---
 
 # Plan Creator
@@ -17,25 +17,21 @@ procedure, and the two overlapped at `3.0.0` without either saying so. They are 
 again, because a request's shape and the procedure for producing it are the same subject.
 
 **The creator writes the plan and nothing else.** The record, the agent docs, `wiki/`,
-and the work itself belong to others: the `agents-memory` skill owns `AGENTS.md` and
-`.agents/**`. The workflow says when those happen and
+and the work itself belong to others: the repository's agent-docs rules own `AGENTS.md` and `.agents/**`. The workflow says when those happen and
 in what order; it does not perform them. The record's shape is given in §B and §E.
 
-## The three skills, in a fixed order
+## The three steps, in a fixed order
 
-Every task the user gives runs three skills, always, in this order. None of them is
-optional, and none of them is replaced by a summary of it — this file names their rules,
-it does not restate them.
+Every task the user gives runs three steps, always, in this order. None of them is
+optional.
 
-| When | Skill | Why then |
+| When | Step | Why then |
 |---|---|---|
-| The user gives a task | `plan-creator` (this skill) | The plan is the first thing the task produces. |
-| While writing the task list, before it is presented | `branching-strategy` | Every task row carries its branch name, so the names are decided inside the plan, not when the branch is created. |
-| After the plan is approved, before the first change | `commit-conventions` | The work produces commits from its first task; the format is read before the first one, not recalled at the moment of committing. |
+| The user gives a task | Plan (this skill) | The plan is the first thing the task produces. |
+| While writing the task list, before it is presented | Name every task's branch: `{type}/{primary-noun}`, lowercase kebab-case, never a tool-preset prefix or a session identifier | Every task row carries its branch name, so the names are decided inside the plan, not when the branch is created. |
+| After the plan is approved, before the first change | Check commit messages: `type(scope): description`, imperative, no session trailer | The work produces commits from its first task; the format is applied from the first one, not recalled at the moment of committing. |
 
-Read each skill from where it is installed, at that point, every time. Having read it in an
-earlier task, or knowing its rules from memory, is not reading it: the installed skill is
-the current one.
+Apply each step at that point, every time, from the current rules rather than from memory.
 
 The workflow is not opt-in and needs no trigger phrase: it runs on every request. What
 follows is the procedure.
@@ -68,7 +64,7 @@ reasoning. This table says only what each artifact is and where it goes.
 
 Three of the four need a repository to exist in, and the plan does too: it lives in the
 repository doing the work. **A workspace folder that only holds repositories holds none of
-them** — whether it gets an `.agents/` at all is the `agents-memory` skill's decision, and
+them** — whether it gets an `.agents/` at all is the repository's decision, and
 it is not where the work lands — so work started there is planned in each repository it
 changes, one plan and one record per repository.
 
@@ -78,7 +74,7 @@ changes, one plan and one record per repository.
 
 Before starting work:
 
-1. Read the repository's agent docs as the `agents-memory` skill directs, and check
+1. Read the repository's agent docs, and check
    `{repo}/.agents/state/open-work.md` for an in-flight record that matches the request,
    so you **continue** rather than restart.
 
@@ -212,13 +208,9 @@ rest independent.
 The record (in task 1) exists either way. The rules below that say
 "stacked" apply to a chain; an independent task skips stacking and keeps everything else.
 
-**Read the `branching-strategy` skill now, while writing the task list**, and name every
-task's branch by it before the list is presented. Branch names are its subject, not this
-file's. Commit messages are the `commit-conventions` skill's subject; it is read after the
-plan is approved (§D). This section is only what is specific to running a task list:
+**Name every task's branch while writing the task list**, before it is presented: `{type}/{primary-noun}` in lowercase kebab-case, with `release/{version}` only for a release the user asked for. This section is only what is specific to running a task list:
 
-- **No task has a branch of its own for the record.** Every work task is named for its own primary noun
-  as the `branching-strategy` skill sets out; task 1's first commit carries the record.
+- **No task has a branch of its own for the record.** Every work task is named for its own primary noun; task 1's first commit carries the record.
 - **STRICT RULE: A release branch exists only when the user asks for a release**, and it is
   `release/{version}` — the full `Major.Minor.Patch` it ships, with no `v`: `release/1.0.0`,
   `release/1.2.1`. It is the only branch name that carries dots, and `release` is an allowed
@@ -240,9 +232,7 @@ plan is approved (§D). This section is only what is specific to running a task 
 
 ## D. Execute strictly in order 1…n
 
-- **Before the first change, read the `commit-conventions` skill.** The plan is approved
-  and the work is about to produce commits; read it now, then check each commit message
-  against it as the commit is written.
+- **Before the first change, settle the commit format**: `type(scope): description`, imperative, no session trailer. The plan is approved and the work is about to produce commits; check each commit message as it is written.
 - Work in numeric order. Finish, verify, and commit task `k` before starting task `k+1`.
 - **Never work two tasks in parallel** — that is exactly what produces the merge conflicts
   this ordering exists to prevent.
@@ -269,10 +259,9 @@ above.
   Nothing is written to the per-task section in advance. Task 1's first commit creates the file
   with the plan, and its own entry lands in task 1's work commit; nothing else is written ahead.
 - Record any decision a future session would otherwise re-litigate as a decision record,
-  `{repo}/.agents/decisions/{NNNN}-{slug}.md`, in the shape the `agents-memory` skill
-  gives.
+  `{repo}/.agents/decisions/{NNNN}-{slug}.md`, in the shape the repository's agent docs use.
 - Update `AGENTS.md` and every `.agents/` file the task made inaccurate in the same commit
-  as the task's work, as the `agents-memory` skill directs.
+  as the task's work.
 - Collect anything that should become a rule as a finding, and present it to the user
   when the work is done. Do not write it into an instruction file yourself.
 
@@ -472,7 +461,7 @@ that gate authorises.
 
 - Writing the plan inside a repository, or committing any file from it.
 - Writing the task record, the agent docs, or `wiki/` — the workflow says when they
-  are written, and the `agents-memory` skill and the documentation creators own them.
+  are written, and the repository's agent-docs rules and its documentation own them.
 - Starting the work. The plan is not the work.
 - Adding a second center file, or a routing table outside `tasks.md`.
 - Skipping the record, or writing it at the end instead of in task 1's first commit.

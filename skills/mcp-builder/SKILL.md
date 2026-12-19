@@ -12,7 +12,7 @@ state model. Everything below is either how to use the contract well, or a speci
 real server breaks.
 
 **This page is about building a server.** What to do when one is *handed to you* — use it
-in place, never install or vendor it — is the `mcp-server` skill's subject.
+in place, never install or vendor it — is a different subject: the server is not yours to change.
 
 ---
 

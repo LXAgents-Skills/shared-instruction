@@ -8,8 +8,7 @@ description: The shape of a repository's own skills - one real skill folder per 
 A repository's own procedures are skills: **one folder per procedure, at
 `{repo}/.agents/skills/{skill-name}/SKILL.md`**, in the same shape as a published Agent
 Skill. Each one is specific to its repository, cannot be used in another repository, and is
-read only when something names it. Where `.agents/` lives and how the rest of it is kept is
-the `agents-memory` skill's subject; this skill owns what goes inside `.agents/skills/`.
+read only when something names it. Where `.agents/` lives and how the rest of it is kept is the repository's agent-docs rules; this page covers only what goes inside `.agents/skills/`.
 
 ## What belongs here (strict)
 
@@ -38,8 +37,7 @@ published skill, plugin, or MCP server into `.agents/skills/` — not renamed, n
 not "localized" for this repository. A copy drifts from the original, and the next agent
 obeys the stale copy instead of the live skill.
 
-A repository skill may name a shared skill at the step where it applies ("then read the
-`commit-conventions` skill"), and never restates it.
+A repository skill may name an installed skill at the step where it applies, and never restates it.
 
 **Before writing a repository skill, check for overlap:**
 

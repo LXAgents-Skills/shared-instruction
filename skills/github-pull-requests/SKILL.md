@@ -109,12 +109,12 @@ changes — a comment on a stale position 404s or attaches to the wrong line.
 `--squash` **discards the PR's individual commits** in the base's history. The title and
 body become the squashed commit message unless you pass
 `--subject`/`--body`. For a PR of several commits, that single message is usually worse than
-any of them — set it deliberately, in the `commit-conventions` format, with the PR number:
+any of them — set it deliberately, as a Conventional Commit with the PR number:
 
     gh pr merge {n} --squash --delete-branch --subject "feat(auth): add token refresh (#{n})"
     gh pr merge {n} --squash --delete-branch --subject "release: 1.2.0 (#{n})"
 
-A PR's title is never a commit subject (see the `pull-request-template` skill), so the
+A PR's title is never a commit subject (a PR title is plain and human-readable), so the
 default subject is the wrong one.
 
 `--auto` merges when checks and required reviews pass. It also **merges immediately** if they

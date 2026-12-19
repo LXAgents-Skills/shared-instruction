@@ -199,7 +199,7 @@ skills folder — and it is the only kind of file this format describes. It belo
 repository only when skills are that repository's product.
 
 A repository's `.agents/skills/` is something else: that repository's own procedures,
-owned by the `agents-memory` skill. They are not `SKILL.md` files, they are not
+owned by that repository's agent docs. They are not `SKILL.md` files, they are not
 auto-loaded, `quick_validate.py` does not apply to them, and they never hold a copy or a
 record of an external skill.
 

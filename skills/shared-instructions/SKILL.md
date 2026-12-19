@@ -16,8 +16,7 @@ they live. A repository does not hold a copy of them, a list of them, or a summa
 them — not in `AGENTS.md`, not under `.agents/`, not in a wiki page. A copy drifts from
 the original, and the next agent obeys the stale copy.
 
-A repository's own `AGENTS.md` and `.agents/**` describe that repository only, and the
-`agents-memory` skill owns them.
+A repository's own `AGENTS.md` and `.agents/**` describe that repository only, and its own agent-docs rules own them.
 
 *"Is this true beyond this repository?"* is still worth asking of a rule. If yes, it is a
 convention and belongs in a skill; if no, it is a fact about the repository and belongs in
@@ -46,7 +45,7 @@ request, not how.
 
 On every request you must:
 
-* Read the repository's agent docs as the `agents-memory` skill directs.
+* Read the repository's agent docs.
 * **Write a plan, and make sure `{HOME}/.agents/plans/` exists** before any task that changes
   something, however small.
 * Refine the requirements and put the plan in front of the user **before** writing a file
@@ -79,17 +78,18 @@ already recognised a finding for what it is — the point at which writing the r
 is one edit away. Its gate therefore stands from the start of every request, including the
 request that never mentions rules at all.
 
-**Four procedures are mandatory in every repository:** `plan-creator`,
-`branching-strategy`, `commit-conventions`, and `discovery-protocol`. Their triggers are
-not optional.
+**Four things are mandatory on every task the user gives**, whatever the task, and none is
+optional:
 
-All four run on **every task the user gives**, read from where they are installed each
-time, never recalled from memory or from a summary. `discovery-protocol` is active from the
-first message to the last; the other three run in a fixed order:
+1. **A plan** when the task arrives, written before any file or branch.
+2. **Branch names** decided while the task list is written: one task, one branch, named
+   `{type}/{primary-noun}`.
+3. **Conventional Commit messages**, checked once the plan is approved and before the first
+   change.
+4. **Proposing, never writing, any rule or skill you think should exist**, from the first
+   message to the last.
 
-1. `plan-creator` when the task arrives;
-2. `branching-strategy` while the task list is written, to name every branch in it;
-3. `commit-conventions` once the plan is approved, before the first change.
+Apply the current rules each time, never from memory or from a summary.
 
 ## D. The three permission gates
 

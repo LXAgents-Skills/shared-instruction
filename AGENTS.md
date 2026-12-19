@@ -24,9 +24,11 @@ A change under `skills/` changes the behaviour of every repository that installs
 
 | Path | Purpose |
 |------|---------|
-| `skills/{skill-name}/SKILL.md` | The product: one Agent Skill per folder |
+| `skills/{skill-name}/SKILL.md` | The product: one Agent Skill per folder, each standing alone |
+| `skills/auto/SKILL.md` | Index of every skill: title, id, description, trigger, untrigger; printed at session start |
+| `hooks/` | SessionStart hook printing `skills/auto/SKILL.md`; UserPromptSubmit hook |
 | `.claude-plugin/` | `plugin.json` and `marketplace.json` |
-| `scripts/validate.sh` | Validates manifests, skills, and agent docs |
+| `scripts/validate.sh` | Validates manifests, skills, `skills/auto`, and agent docs |
 | `README.md`, `wiki/` | Human documentation; release notes in `wiki/logs/{Major}/{Minor}/{Patch}/` |
 | `.claude/CLAUDE.md` | Imports this file for Claude Code |
 

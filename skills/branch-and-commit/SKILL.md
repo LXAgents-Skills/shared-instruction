@@ -15,7 +15,7 @@ it is always active; the user does not need to repeat it.**
    only.
 2. Confirm **Goal / Objective / Detail**: the outcome wanted, the checkable result that
    means done, and the constraints.
-3. Read the repository's agent docs as the `agents-memory` skill directs, and check
+3. Read the repository's agent docs, and check
    `.agents/state/open-work.md` for prior state on this work.
 4. Split the request into ordered tasks and get the list confirmed. Task 1's
    first commit carries the task record. **There is no release task**: a release branch is
@@ -32,7 +32,7 @@ it is always active; the user does not need to repeat it.**
 8. Update `AGENTS.md` and every `.agents/` file the task made inaccurate.
 9. **Append this task's own entry to the task record, in the same commit as its work** —
    one `### Task k — {branch}` heading each, never batched at the end.
-10. Commit each logical change in the `commit-conventions` format.
+10. Commit each logical change as a Conventional Commit.
 11. **Strip any session trailer or footer your tooling appended** — before the commit, and
     before the post.
 12. Push every branch with `git push -u origin {branch}`.
@@ -53,10 +53,7 @@ it is always active; the user does not need to repeat it.**
 
 ## Branch names and commit messages
 
-This loop does not restate them. Read the `branching-strategy` skill at step 4, while the
-task list is written, and name every branch by it. Read the `commit-conventions` skill
-after the list is confirmed and before step 5, and check every commit at step 10 against
-it. **Never commit to the default branch.**
+Branch names are `{type}/{primary-noun}`, and `release/{version}` only for a release the user asked for. Commit messages are `type(scope): description`, imperative, with no session trailer. Name every branch while the task list is written, and check every commit at step 10. **Never commit to the default branch.**
 
 ## Standing constraints
 
