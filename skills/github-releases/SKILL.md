@@ -15,6 +15,11 @@ pushed, the release points at nothing. Push first.
 
     git tag -a v1.2.0 -m "v1.2.0"
     git push origin v1.2.0
+    git ls-remote --tags origin v1.2.0
+
+The tag always starts with `v`: `v0.0.0`, `v1.0.32`, `v1.258.0`, `v2.0.0`. Check first that
+CI does not already create it (`git fetch --tags origin && git tag --list "v1.2.0"`); a tag
+that exists is never moved or reused.
 
 **`--generate-notes`** builds the notes from merged PRs and commits since the last release.
 It needs the tag to be on the remote and the previous release to be findable — without one,

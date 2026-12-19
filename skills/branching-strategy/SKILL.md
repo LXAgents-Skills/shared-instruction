@@ -62,19 +62,19 @@ one, or present the options to the user.
 
 ## The release branch
 
-The release branch is `release/{version}`. **Create it only when the user asks for a
-release, and never ahead of that request.** The user names the pull requests that go
-into it.
+The release branch is `release/{version}`. **Every plan ends with it**, even when the
+plan has one pull request and even when the user never asked for a release. It is
+the plan's last task, and it gathers the plan's pull requests.
 
 * `{version}` is the full `Major.Minor.Patch` the release ships, with no `v`:
   `release/1.0.0`, `release/1.2.1`, `release/1.3.0`. The `v` belongs to the git tag
   (`v1.0.0`), so the branch and the tag never share a name.
 * It is the only branch name that carries dots.
-* The name is the version, and a version needs the user's approval; the real name is never
-  guessed, and a plan does not list a release branch.
+* The name is the version. The plan names the proposed version, and the user's approval of
+  the plan approves it; a name is never guessed.
 * It is cut from the default branch, never from a feature branch, and the pull requests the
-  user selected are squash-merged into it.
-* Nothing here creates the tag. A tag carries a version too, and needs its own approval.
+  plan produced are squash-merged into it, after the user says yes and names them.
+* The tag made after the release merges is `v{version}`, with the `v`.
 
 ## Lifetime
 

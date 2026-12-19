@@ -10,6 +10,7 @@ updated: 2026-12-19
 
 ## 2026
 
+- 2026-12-19: [[2026-12-19-release-always|Always Release and Tag]]
 - 2026-12-19: [[2026-12-19-auto-skill|Add the auto Skill and Make Skills Independent]]
 - 2026-12-19: [[2026-12-19-chain-pr-rules|Chain PR and Release Branch Rules]]
 - 2026-12-16: [[2026-12-16-release-commit|Release Commit Type]]

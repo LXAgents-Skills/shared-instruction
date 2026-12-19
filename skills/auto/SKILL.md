@@ -269,7 +269,7 @@ and its untrigger is false, and never copy its content anywhere.
 ### Plan Creator
 
 - **Id:** `lxagents-shared-instruction:plan-creator`
-- **Description:** What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, a release only when the user asks, stacked branches, the fixed order of plan, branch names and commit format, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
+- **Description:** What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, the release task and tag, stacked branches, the fixed order of plan, branch names and commit format, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
 - **Trigger:** The user gives a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change.
 - **Untrigger:** The request changes nothing: reading a file, answering a question, explaining code.
 

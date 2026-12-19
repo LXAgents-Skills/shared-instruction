@@ -69,7 +69,11 @@ latest version, branches and tags separately, and propose each bump on its own u
 user asks for one coordinated version. Never assume a repository starts at `0.0.0`, and never
 reuse or overwrite a released version.
 
-Then wait. Do not stage the change "ready to go" — a staged bump is a bump.
+The release task of a plan carries this proposal in the plan itself, and the user's approval of
+the plan approves the version. A git tag for it is `v{version}`, with the `v`: `v0.0.0`,
+`v1.0.0`, `v1.258.0`.
+
+Otherwise, wait. Do not stage the change "ready to go" — a staged bump is a bump.
 
 **Patch** changes no behaviour. **Minor** adds a rule or a file. **Major** breaks an
 existing convention — renames a file, changes a `name`, removes a rule something relies on.

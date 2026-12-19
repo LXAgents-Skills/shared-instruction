@@ -80,6 +80,12 @@ are squash-merged into it, and one `Release {version}` request carries it to the
 branch. Numbers, versions, branches and results belong to one repository and are never
 carried to another, even when the same release spans GitHub and GitLab.
 
+Every release is tagged `v{version}` (`v0.0.0`, `v1.0.0`, `v1.258.0`, `v2.0.0`). The branch
+has no `v`: `release/1.2.0`. Look for a CI job that makes the tag before making it by hand
+(`git grep -n -i -E "git tag|gh release|release-please|semantic-release" -- .github/workflows .gitlab-ci.yml`;
+on Windows cmd.exe, `findstr /s /i /r "git.tag gh.release release-please semantic-release" .github\workflows\*.yml .gitlab-ci.yml`).
+Tag only after the release request has merged, and never move or reuse a tag.
+
 ## CI status
 
 Both attach status to a commit, and both distinguish the head commit from the merge

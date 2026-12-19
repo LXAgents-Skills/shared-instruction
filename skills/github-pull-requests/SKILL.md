@@ -137,7 +137,24 @@ Then open or update one pull request, never two for the same version:
 
     gh pr create --base main --head release/1.2.0 --title "Release 1.2.0" --body-file release.md
 
-Do not merge it without the user's yes. The numbers belong to one repository: the same number
+Do not merge it without the user's yes. After it merges, tag the merge commit `v{version}`
+(the branch has no `v`). First check whether CI already makes the tag:
+
+    git grep -n -i -E "git tag|--tags|gh release|release-please|semantic-release" -- .github/workflows
+    git fetch --tags origin && git tag --list "v1.2.0"
+
+Windows cmd.exe: `findstr /s /i /r "git.tag gh.release release-please semantic-release" .github\workflows\*.yml`.
+If a tag is listed, CI made it: report it. If not, make it by hand on the updated default branch:
+
+    git fetch origin
+    git checkout main
+    git pull --ff-only origin main
+    git tag -a v1.2.0 -m "v1.2.0"
+    git push origin v1.2.0
+    git ls-remote --tags origin v1.2.0
+
+Never tag before the merge, never move or reuse a tag, and report its name, commit, and
+whether CI or git made it. The numbers belong to one repository: the same number
 in another repository is a different pull request, so pass `--repo {owner}/{repo}` on every
 call when working in more than one.
 

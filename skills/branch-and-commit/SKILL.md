@@ -18,8 +18,9 @@ it is always active; the user does not need to repeat it.**
 3. Read the repository's agent docs, and check
    `.agents/state/open-work.md` for prior state on this work.
 4. Split the request into ordered tasks and get the list confirmed. Task 1's
-   first commit carries the task record. **There is no release task**: a release branch is
-   made only when the user asks for one, from the pull requests they name.
+   first commit carries the task record. The last task is always the release task on
+   `release/{version}`, even for one pull request. It ends with the release pull request and
+   the tag `v{version}`.
 5. Create **one branch per task**. Ask the user whether the work is a chain or independent;
    if they cannot answer, continuous work is a chain and anything else is independent. In a
    chain, stack in order: task 1 from the default branch, task `k` from task `k-1`.
@@ -53,7 +54,7 @@ it is always active; the user does not need to repeat it.**
 
 ## Branch names and commit messages
 
-Branch names are `{type}/{primary-noun}`, and `release/{version}` only for a release the user asked for. Commit messages are `type(scope): description`, imperative, with no session trailer. Name every branch while the task list is written, and check every commit at step 10. **Never commit to the default branch.**
+Branch names are `{type}/{primary-noun}`, and `release/{version}` for the last task of every plan; the tag adds a `v`. Commit messages are `type(scope): description`, imperative, with no session trailer. Name every branch while the task list is written, and check every commit at step 10. **Never commit to the default branch.**
 
 ## Standing constraints
 
