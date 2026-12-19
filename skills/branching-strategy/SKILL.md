@@ -21,7 +21,7 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 `revert`.
 
 `release` is also allowed, for the release branch alone. Its squashed commit is
-`release: {version}`, as the `commit-conventions` skill sets out.
+`release: {version}`, with the version and no scope.
 
 ## Examples
 
@@ -83,7 +83,7 @@ long enough to conflict with itself was two tasks.
 
 ## Stacking
 
-Whether tasks stack is decided in the plan, by the `plan-creator` skill: **continuous work
+Whether tasks stack is decided in the plan: **continuous work
 is a chain, anything else is independent.** If the user did not say and cannot answer, the
 planner decides and says so.
 

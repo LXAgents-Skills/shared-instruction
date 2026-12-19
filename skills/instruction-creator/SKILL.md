@@ -15,7 +15,7 @@ else.
      source repository through its normal plan and release. Never in a copy inside the
      repository you are working in.
    * **No** — it is a fact about one repository. It belongs in that repository's agent
-     docs, placed as the `agents-memory` skill directs (a domain doc for a rule, a
+     docs, placed (a domain doc for a rule, a
      repository procedure for a step-by-step task).
 2. **Confirm it does not already exist.** Search the installed skills and the
    repository's agent docs. If something already covers the subject, extend that file —
@@ -26,7 +26,7 @@ else.
    complied. Replace "should generally" with the actual condition. Frontmatter is below.
 4. **Wire its trigger.** A skill's trigger is its `description` — say when to use it, in
    words a client can match. A repository rule is linked from that repository's
-   `AGENTS.md` and related agent docs, as the `agents-memory` skill directs.
+   `AGENTS.md` and related agent docs.
 5. **Commit** the rule together with the `AGENTS.md` and `.agents/` updates it needs.
 
 ## Frontmatter: `name` and `description`, and never a version or an author
@@ -40,7 +40,7 @@ description: What it covers, and when it applies — one or two lines.
 ---
 ```
 
-For a repository's agent doc, the `agents-memory` skill gives the frontmatter. In
+A repository's agent doc carries the frontmatter its agent-docs rules require. In
 neither case does a file carry `version` or `author`.
 
 **No `version`. No `author`.** Those keys were carried from the served-set model, where a
@@ -113,7 +113,7 @@ need, in a sentence, and stop.**
 * **Copying another file's body** so this one reads on its own. State the one fact you
   need, not the procedure around it.
 * **Copying a skill's, plugin's, or MCP server's content into a repository as a rule.**
-  Name the skill instead; the `agents-memory` skill forbids the copy.
+  Name the skill instead; copying it is forbidden.
 
 ## Where this applies
 

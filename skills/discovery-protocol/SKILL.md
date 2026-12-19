@@ -24,8 +24,7 @@ Collect the findings, and when the task is done present them to the user:
 * one finding per message block, each in its own code block;
 * state the target — a shared skill (a convention true beyond this repository,
   changed in that skill's own source repository), a repository skill (a procedure
-  for this repository only, at `.agents/skills/{skill-name}/SKILL.md` in the shape
-  the `repository-skills` skill gives), or this repository's agent docs;
+  for this repository only, at `.agents/skills/{skill-name}/SKILL.md` in the shape of a published Agent Skill), or this repository's agent docs;
 * include the proposed file path, `name`, `description`, and the full proposed
   body;
 * explain in one line why it is worth adding.
@@ -36,8 +35,7 @@ Then create only the findings they selected. Never batch-apply, never apply sile
 **Scope of this gate:** it covers instruction files — skills, and the rules
 in a repository's agent docs. Human documentation under `wiki/` may be written
 when the facts are real and verified. Keeping `AGENTS.md` and `.agents/**`
-accurate after a change is part of every task, as the `agents-memory` skill
-directs, and is not gated.
+accurate after a change is part of every task and is not gated.
 ```
 
 ## B. Choosing the target
@@ -48,10 +46,9 @@ Ask one question: *is this true for more than this repository?*
   changed in that skill's own source repository, never copied into the repository you
   are working in.
 * **No, and it is a procedure → a repository skill**, at
-  `.agents/skills/{skill-name}/SKILL.md`, in the shape the `repository-skills` skill gives:
+  `.agents/skills/{skill-name}/SKILL.md`, in the shape of a published Agent Skill:
   one procedure, usable in this repository only.
-* **No, and it is any other fact or rule → this repository's agent docs**, at the path
-  the `agents-memory` skill gives.
+* **No, and it is any other fact or rule → this repository's agent docs**, at the path its agent-docs layout gives.
 
 ## C. What counts as a finding
 
@@ -71,7 +68,7 @@ on request.
 | Target | Gated? |
 |---|---|
 | Skills, repository skills, and new or changed rules in a repository's agent docs | Yes — propose, ask, wait for selection. |
-| Keeping `AGENTS.md` and `.agents/**` accurate — state, history, decisions, links | No — the `agents-memory` skill requires it in every task that changes the repository. |
+| Keeping `AGENTS.md` and `.agents/**` accurate — state, history, decisions, links | No — it is required in every task that changes the repository. |
 | `wiki/` | No — write when the facts are real and verified. |
 
 ## E. How to present findings

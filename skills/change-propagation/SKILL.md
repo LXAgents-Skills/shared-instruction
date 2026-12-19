@@ -28,9 +28,7 @@ That resolves against whatever trees the repository actually has. In practice it
 the human `wiki/` page covering the module, command, public surface, or usage you
 changed; and `README.md`, when the change makes its summary wrong.
 
-`AGENTS.md` and `.agents/**` — the agent docs, their state, history, and links — are
-governed by the `agents-memory` skill, which requires them updated in every task that
-changes the repository. This rule covers the human pages that describe **behaviour**.
+`AGENTS.md` and `.agents/**` — the agent docs, their state, history, and links — must be updated in every task that changes the repository. This rule covers the human pages that describe **behaviour**.
 
 ## Which commit
 

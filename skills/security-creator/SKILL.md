@@ -16,7 +16,7 @@ or broadcast to repositories it does not describe.
 |---|---|---|
 | A security **policy** true of every repository — secret handling, dependency policy, what never goes in a commit | A skill, in a skill source repository | Shared, **published** |
 | **This repository's** threat model — its surfaces, its guards, its deployment posture | `{repo}/wiki/security/{file-name}.md` | Local, human |
-| A **procedure or constraint** that exists so an agent behaves correctly here | The repository's agent docs, placed by the `agents-memory` skill | Local, agent |
+| A **procedure or constraint** that exists so an agent behaves correctly here | The repository's agent docs, under `AGENTS.md` and `.agents/` | Local, agent |
 
 The routing question is: *is this true for more than
 this repository?* Applied to security it has a sharper edge than usual, because both
@@ -61,7 +61,7 @@ which is the one message a security file must never send by accident.
 
 ````
 ---
-name: {kebab-case for a skill; a title for an agent doc, as the agents-memory skill gives}
+name: {kebab-case for a skill; a title for an agent doc, as the repository's agent docs use}
 description: {what it protects and where — one line, 140 characters maximum}
 ---
 
@@ -147,7 +147,7 @@ pages go wrong, and all three read exactly like knowledge.
 2. Confirm it is a new concern by §B, not a row in a file that already exists.
 3. Write the file to §C, from the code, per §D.
 4. Link it so it is reachable: a `wiki/` page from `README.md` or its wiki section; an
-   agent doc as the `agents-memory` skill directs, in the same commit.
+   agent doc, in the same commit.
 5. **Shared only:** a skill's trigger is its `description`. A change to a published skill
    is a release, and a version change needs the user's approval.
 6. Commit.

@@ -7,7 +7,7 @@ description: Never bump a version on your own initiative — what counts as a ve
 
 **Instruction files and agent docs are not versioned.** No `version`, no `author`, no
 stamp of any kind in a skill's or an agent doc's frontmatter. A skill carries `name` and
-`description`; an agent doc carries what the `agents-memory` skill gives it.
+`description`; an agent doc carries its own frontmatter, not a version.
 
 That is the whole rule for those files. Everything below governs **a real project that
 carries a version** — a `package.json`, a released library, a plugin, a deployed service.

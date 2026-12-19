@@ -51,7 +51,7 @@ required.
 ## The release's history entry
 
 The agent-facing record of the same release is a history entry in the repository's agent
-docs, written as the `agents-memory` skill directs. The changelog is for people; the
+docs, written. The changelog is for people; the
 history entry is for agents. Write both from the same facts, and never copy one into the
 other. Strip any session link rather than carrying it into either.
 

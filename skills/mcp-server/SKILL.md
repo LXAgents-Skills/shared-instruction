@@ -6,8 +6,7 @@ description: What to do when handed an MCP server, plugin or skill — use it in
 # MCP Server
 
 **This page is about an MCP server arriving in your work, not about building one.** The
-build side — transports, the handshake, tool declarations, testing — is the
-`mcp-builder` skill's subject.
+build side — transports, the handshake, tool declarations, testing — is a different subject.
 
 ## The rule: use it, never vendor it
 
@@ -23,7 +22,7 @@ use it where it lives and add nothing of it to the repository you are working in
   the repository you are working in.
 
 **Never write its content into a repository** — its instructions, prompts, tool list,
-configuration, or a page describing them. The `agents-memory` skill states this rule.
+configuration, or a page describing them. The rule has no exception for a "record of how the tool works".
 
 **Why:** the content of an MCP server is operating instruction for the agent using it, not
 repository content. Some of it is private, and all of it can change or disappear upstream.
