@@ -27,7 +27,7 @@ Keeps `AGENTS.md` and `.agents/**` accurate after every change to this repositor
 | `.agents/state/` | `project-status.md`, `open-work.md`, `known-issues.md` |
 | `.agents/history/` | `history-index.md` and `{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` entries |
 | `.agents/decisions/` | `decisions-index.md` and `{NNNN}-{slug}.md` records |
-| `.agents/plans/` | Untracked working plans, ignored by `.gitignore` |
+| `.agents/plans/` | Not used: working plans live in `{HOME}/.agents/plans/{plan-id}/`; the `.gitignore` line stays as a guard |
 
 ## Naming, Links, and Frontmatter
 
