@@ -15,7 +15,7 @@ reading here.
 | Path | Owner |
 |---|---|
 | `AGENTS.md` and everything under `.agents/` that git tracks | The `agents-memory` skill (plugin `lxagents-memory`). Its layout, naming, frontmatter, links, state, history, and decisions apply as written. This skill adds nothing to them. |
-| `.agents/plans/` | The untracked working plan. The `plan-creator` skill owns its shape; `.gitignore` keeps it out of history. |
+| `{HOME}/.agents/plans/{plan-id}/` | The working plan, outside every repository. The `plan-creator` skill owns its shape. |
 | `wiki/{folder}/{file-name}.md` | Human documentation. §B. |
 | `wiki/logs/{Major}/{Minor}/{Patch}/` | Release notes. §C. |
 | `README.md`, `LICENSE` | The repository root. `README.md` is the human entry point and links into `wiki/`. |
@@ -63,7 +63,7 @@ change. The `changelog-creator` skill owns what goes inside it.
 ## D. Placement algorithm
 
 1. **Is the path `AGENTS.md` or under `.agents/`?** Use the `agents-memory` skill. The
-   only exception is `.agents/plans/`, which is the `plan-creator` skill's.
+   only exception is the working plan under `{HOME}/.agents/plans/`, which is not in a repository and is the `plan-creator` skill's.
 2. **Is it release notes?** `wiki/logs/{Major}/{Minor}/{Patch}/` (§C).
 3. **Is it documentation?** Apply the audience test (§B). Human documentation goes in
    the `wiki/` folder whose topic actually contains the subject.

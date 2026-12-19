@@ -47,7 +47,7 @@ request, not how.
 On every request you must:
 
 * Read the repository's agent docs as the `agents-memory` skill directs.
-* **Write a plan, and make sure `.agents/plans/` exists** before any task that changes
+* **Write a plan, and make sure `{HOME}/.agents/plans/` exists** before any task that changes
   something, however small.
 * Refine the requirements and put the plan in front of the user **before** writing a file
   or changing state.
