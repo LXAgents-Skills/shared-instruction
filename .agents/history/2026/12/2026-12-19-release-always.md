@@ -32,3 +32,8 @@ The owner reversed the earlier ruling that a release is made only when asked. Ev
 ### Task 2 — feat/release-tags
 
 - `git-hosting-common`, `github-pull-requests`, `gitlab-merge-requests`, `github-releases`: tag `v{version}` after the release request merges; check CI for an existing tag first, else make it with `git tag -a`, `git push origin`, and `git ls-remote --tags`; Windows `findstr` variants; never move or reuse a tag.
+
+### Task 3 — release/6.0.16
+
+- Version `6.0.16` (patch, as the rules change instructions without removing or renaming a skill) with `wiki/logs/6/0/16/CHANGELOG.md`. The owner's request to merge all branches counted as the release set: the two PRs above were squash-merged into this branch, which also carries the tag `v6.0.16` once the release PR merges.
+- Closing: last task, so the open-work item is removed and [[project-status]] updated here.
