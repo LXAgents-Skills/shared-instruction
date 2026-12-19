@@ -1,6 +1,6 @@
 ---
 name: plan-creator
-description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, a release only when the user asks, stacked branches, the fixed order of plan, branch names and commit format, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
+description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record, the release task and tag, stacked branches, the fixed order of plan, branch names and commit format, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
 ---
 
 # Plan Creator
@@ -53,13 +53,13 @@ easier to follow once you know which one it is naming.
 | **The plan** | No — it lives outside every repository | `{HOME}/.agents/plans/{plan-id}/` | No. Deleted or abandoned when the work lands. |
 | **The record** | Yes | A history entry, `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`, plus one item in `{repo}/.agents/state/open-work.md` while the work is in flight | Yes. It is the only account of what was agreed. |
 | **The branch** | Yes | The repository's own git history | Yes. The diff is the work. |
-| **The release** | Yes | `wiki/logs/{Major}/{Minor}/{Patch}/` | Yes. It is the notice a consumer gets. |
+| **The release** | Yes | The `release/{version}` branch and its `Release {version}` pull request, `wiki/logs/{Major}/{Minor}/{Patch}/`, and the tag `v{version}` | Yes. It is the notice a consumer gets. |
 
 **Three of the four are tracked, and each of the three outlives the work.** That is the
 whole reason for the shape: the plan is scratch, and the other three are what a reader of
 the finished chain relies on. §B and §E enforce the invariants that keep them reviewable —
 the record written before the diff exists, every task appending to it in its own commit,
-and the release made only when the user asks for it — and those sections give the
+and the release treated as a task rather than an afterthought — and those sections give the
 reasoning. This table says only what each artifact is and where it goes.
 
 Three of the four need a repository to exist in, and the plan does too: it lives in the
@@ -102,18 +102,16 @@ them** — the gate below.
 
 ## B. Split the request into tasks
 
-Every request has the same shape: work tasks, and the first one also carries the record.
-**There is no release task.** A release is made only when the user asks for one, and then
-from the pull requests the user names (*Releasing selected pull requests*).
+Every request has the same shape. One slot is reserved and always last; the work goes
+before it, and the first work task also carries the record.
 
 | # | Slot | What it is |
 |---|---|---|
-| `1…n` | **The work** | One task per unit of work. **Task 1's first commit creates the task record**: the history entry `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` — the confirmed task list, written *before* any of it is built — listed in the history index, with the in-flight item added to `{repo}/.agents/state/open-work.md`. There is no separate record branch. |
-
-**The last work task closes the record**: it adds its own entry, removes the open-work item, and updates `{repo}/.agents/state/project-status.md`.
+| `1…n-1` | **The work** | One task per unit of work. **Task 1's first commit creates the task record**: the history entry `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` — the confirmed task list, written *before* any of it is built — listed in the history index, with the in-flight item added to `{repo}/.agents/state/open-work.md`. There is no separate record branch. |
+| `n` | **The release** | **Always present, even for one pull request, and even when the user did not ask for a release.** Cuts `release/{version}`, gathers the plan's pull requests into it, adds the version, the changelog, and the closing entry on the record, opens the `Release {version}` pull request, and, after it merges, tags `v{version}`. See *Releasing* below. **Its branch is strictly `release/{version}`.** |
 
 **Every task list starts here, every time.** A single self-contained edit still gets a
-plan — a list of one work task. **STRICT RULE: Never create a `release/{version}` branch, choose a version, or add a release task on your own initiative.** What does not get one is a request that changes nothing: read a file, answer a question, explain code. Any task that
+plan — a list of one work task and the release. **STRICT RULE: The final task MUST be on branch `release/{version}`, and the plan MUST name the proposed version with its reason.** What does not get one is a request that changes nothing: read a file, answer a question, explain code. Any task that
 writes a file, creates a branch, or changes state is planned, a one-line fix included; the
 test is *does it change anything*, not *how much work*, and it is judged before starting.
 
@@ -205,21 +203,22 @@ merge order, and they merge in any order. Two tasks that touch the same file are
 independent. A plan may mix both: chain the tasks that depend on each other, and leave the
 rest independent.
 
-The record (in task 1) exists either way. The rules below that say
+The record (in task 1) and the release (task `n`) exist either way. The rules below that say
 "stacked" apply to a chain; an independent task skips stacking and keeps everything else.
 
-**Name every task's branch while writing the task list**, before it is presented: `{type}/{primary-noun}` in lowercase kebab-case, with `release/{version}` only for a release the user asked for. This section is only what is specific to running a task list:
+**Name every task's branch while writing the task list**, before it is presented: `{type}/{primary-noun}` in lowercase kebab-case, with `release/{version}` for the release task. This section is only what is specific to running a task list:
 
 - **No task has a branch of its own for the record.** Every work task is named for its own primary noun; task 1's first commit carries the record.
-- **STRICT RULE: A release branch exists only when the user asks for a release**, and it is
-  `release/{version}` — the full `Major.Minor.Patch` it ships, with no `v`: `release/1.0.0`,
-  `release/1.2.1`. It is the only branch name that carries dots, and `release` is an allowed
-  branch type for this form alone; its squashed *commit* is `release: {version}`. The `v`
-  belongs to the git tag (`v1.0.0`), so the branch and the tag never share a name. A plan
-  never lists one ahead of the request, and the version is the user's to approve (§F). The
-  user names the pull requests that go into it, and it is cut from the default branch, as
-  *Releasing selected pull requests* describes. Across repositories, each repository's release
-  branch carries that repository's own version.
+- **STRICT RULE: The final task's branch is ALWAYS `release/{version}`** — the full
+  `Major.Minor.Patch` it ships, with no `v`: `release/1.0.0`, `release/1.2.1`. It is the only
+  branch name that carries dots, and `release` is an allowed branch type for this form
+  alone; its squashed *commit* is `release: {version}`. The `v` belongs to the git tag
+  (`v1.0.0`), so the branch and the tag never share a name. The plan names the proposed
+  version and why (major, minor, or patch), and the user's approval of the plan is the
+  approval of the version (§F). The release branch is cut from the default branch, not
+  stacked on the work branches, and the plan's pull requests are squash-merged into it, as
+  *Releasing* describes. Across repositories, each repository's release branch carries that
+  repository's own version.
 - **In a chain, task 1 branches from the default branch and task `k` branches from task
   `k-1`'s branch**, not from the default branch. Stacking this way is what keeps the merges
   conflict-free — each branch already contains everything before it. An independent task
@@ -283,9 +282,8 @@ above.
   part of the work and where each one went. This is a body edit, not a commit, which is
   precisely why it costs nothing — pushing to branch 1 at this point would invalidate
   every branch above it.
-- The `PR` column of the record is filled by the **last work task**, not by task 1. It is
-  the top of the chain and already contains every branch below it, so writing the numbers
-  there rebases nothing; its own number is left for its pull request to carry.
+- The `PR` column of the record is filled by the **release task**, not by task 1. It is cut
+  after every other pull request exists, so writing the numbers there rebases nothing.
 - The title is plain and human-readable, never a commit prefix such as `feat:`. The body
   has Overview, Added, Modified, Deleted, and Summary sections. Neither carries a session
   link.
@@ -317,47 +315,100 @@ above.
 - Report the final state: which pull requests merged, in which repositories, in what
   order, the result of the tree check above, and anything left open. Present any
   discovery findings.
-- Close out the record in the last work task's commit: fill the `PR` column, add that
+- Close out the record in the release task's commit: fill the `PR` column, add the release
   task's own entry, remove its item from `{repo}/.agents/state/open-work.md`, and update
   `{repo}/.agents/state/project-status.md`. A record left open after the work merged is a
   record the next session has to re-verify.
 
-### Releasing selected pull requests
+### Releasing
 
-**Only when the user asks for a release, and only from the list they hand over** — pull
-requests (merge requests on GitLab) to ship together. Never cut the branch ahead of that
-request. The release branch is assembled from exactly that list, per repository:
+Every plan ends with this, even when it holds one pull request (merge request on GitLab),
+and even when the user did not ask for a release. It also runs when the user hands over a
+list of pull requests to ship together. Per repository:
 
-1. **Parse the list.** Each entry is one repository, with its URL and its numbers. Numbers
-   belong to that repository only; the same number in another repository is a different
-   change. Never guess a URL or a number, and ask when an entry is incomplete.
+1. **Know the set.** It is the plan's pull requests, or the user's list: each entry is one
+   repository with its URL and its numbers. Numbers belong to that repository only; the same
+   number in another repository is a different change. Never guess a URL or a number, and
+   ask when an entry is incomplete.
 2. **Verify before anything merges.** For each repository: the default branch, the latest
    version, existing `release/*` branches, tags and releases. For each pull request: state,
    base, approvals, checks, conflicts, dependencies, and whether it already shipped. Report
    ready, blocked, and incomplete items per repository. Never merge a blocked one, never
-   bypass protection, and never add a pull request that was not listed.
-3. **Version each repository on its own**, from its own latest version, unless the user asks
-   for coordinated versions. The version still needs the user's approval, as below.
+   bypass protection, and never add a pull request that is not in the set.
+3. **Choose the version per repository**, from its own latest version, unless the user asks
+   for coordinated versions. Major for a breaking change, minor for a backward-compatible
+   addition, patch for fixes and maintenance. Never assume `0.0.0`, never reuse or overwrite a
+   released version. The plan states the version and the reason, and the user's approval of
+   the plan approves it.
 4. **Cut `release/{version}` from the default branch**, never from a feature branch. Never
-   overwrite an existing release branch or reuse a released version; ask when one exists.
-5. **Squash-merge the selected pull requests into the release branch** with the platform's own
-   squash, base set to the release branch, in dependency order (foundations before the code
-   that uses them) and not in number order. Keep the source branches, test after each merge,
-   and stop dependent merges when one fails.
-6. **Open or update one release pull request per repository**: title `Release {version}`,
+   overwrite an existing release branch; ask when one exists.
+5. **Squash-merge the set into the release branch**, after the user's yes naming those pull
+   requests: the platform's own squash, base set to the release branch, in dependency order
+   (foundations before the code that uses them), not in number order. Keep the source
+   branches, test after each merge, and stop dependent merges when one fails. In a chain,
+   before the next pull request is re-targeted, merge the release branch into its branch
+   keeping the branch's own content, so the squash does not replay earlier commits:
+
+       git checkout feat/second
+       git merge -s ours origin/release/1.2.0 -m "chore: sync with the release branch"
+       git push origin feat/second
+
+6. **Add the release commit** on the release branch: the version in its version carrier, the
+   changelog, and the closing entry on the record, as `release: {version}`.
+7. **Open or update one release pull request per repository**: title `Release {version}`,
    source `release/{version}`, target the default branch. Its body lists the version, the
    repository, the included pull requests, the changes, breaking changes, test and check
-   results, and open concerns.
-7. **Never merge the release pull request without the user's yes.**
+   results, and open concerns. **Never merge it without the user's yes.**
+8. **Tag after it merges**, as the next section says.
 
 Nothing crosses repositories: each repository keeps its own release branch, release pull
-request, and results.
+request, tag, and results.
+
+### Tagging
+
+The tag is `v{version}` — always the letter `v` plus the full `Major.Minor.Patch`: `v0.0.0`,
+`v0.1.0`, `v1.0.0`, `v1.0.32`, `v1.258.0`, `v1.1354.123`, `v2.0.0`. The branch has no `v`.
+
+1. **Check first whether CI makes the tag.** Look in the repository's pipeline files for a
+   step that creates tags or releases: `git tag`, `git push --tags`, `gh release create`, a
+   release action, `release-please`, `semantic-release`, or GitLab's `release:` keyword.
+
+       git grep -n -i -E "git tag|--tags|gh release|action-gh-release|release-please|semantic-release" -- .github/workflows
+       git grep -n -i -E "git tag|release:|semantic-release" -- .gitlab-ci.yml
+
+   In Windows cmd:
+
+       findstr /s /i /n /r /c:"git tag" /c:"gh release" /c:"release-please" /c:"semantic-release" .github\workflows\*.yml
+       findstr /i /n /c:"git tag" /c:"release:" /c:"semantic-release" .gitlab-ci.yml
+
+   A workflow that only *starts on* a pushed tag (`on: push: tags:`) consumes tags and does
+   not make them. In that case, make the tag yourself: pushing it is what starts the workflow.
+2. **If CI makes the tag**, wait for it, then check it exists and carries the right version:
+
+       git fetch --tags origin
+       git tag --list "v1.2.0"
+
+3. **If it does not, make the tag with git**, on the default branch at the release commit,
+   after the release pull request has merged. Never tag before the merge, and never reuse or
+   move an existing tag:
+
+       git fetch origin
+       git checkout master
+       git pull --ff-only origin master
+       git tag --list "v1.2.0"                  # prints nothing when the tag is free
+       git tag -a v1.2.0 -m "v1.2.0"
+       git push origin v1.2.0
+       git ls-remote --tags origin v1.2.0       # shows the tag on the remote
+
+   Use the repository's own default branch name in place of `master`. The same commands run
+   unchanged in Windows cmd and PowerShell.
+4. Report the tag in the final state: its name, the commit it points at, and whether CI or
+   git made it.
 
 **Versions.** Any pull request follows the template above; merging requires user approval
-per §F. A version change requires the user's explicit approval — including a new
-`wiki/logs/{Major}/{Minor}/{Patch}/` directory, which is a version claim — and a version is
-chosen only when the user asks for a release. The release branch is named for the approved
-version, so it is not created before that approval.
+per §F. A version change is a claim to every consumer, so the plan names it and the user
+approves it with the plan — including the new `wiki/logs/{Major}/{Minor}/{Patch}/`
+directory. The release branch and the tag are named for that approved version.
 
 ---
 
@@ -465,4 +516,4 @@ that gate authorises.
 - Starting the work. The plan is not the work.
 - Adding a second center file, or a routing table outside `tasks.md`.
 - Skipping the record, or writing it at the end instead of in task 1's first commit.
-- Creating a `release/{version}` branch, picking a version, or adding a release task before the user asks for a release, or giving the record a branch of its own.
+- Leaving out the release task or the tag, creating a `release/{version}` branch without naming its version in the plan, or giving the record a branch of its own.

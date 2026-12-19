@@ -30,4 +30,5 @@ updated: 2026-12-19
 
 ## Last Change
 
-- [[2026-12-19-chain-pr-rules|2026-12-19 Chain PR and Release Branch Rules]]: unreleased; the owner asks for a release and names its PRs
+- [[2026-12-19-release-always|2026-12-19 Always Release and Tag]]: in progress; every plan ends with a release task and a `v{version}` tag
+- [[2026-12-19-chain-pr-rules|2026-12-19 Chain PR and Release Branch Rules]]: released with the next version
