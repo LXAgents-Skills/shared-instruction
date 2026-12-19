@@ -28,3 +28,7 @@ The owner reversed the earlier ruling that a release is made only when asked. Ev
 - `branching-strategy`, `branch-and-commit`, `shared-instructions`: the release task is always present; the tag carries a `v`, the branch does not.
 - `versioning`, `changelog-creator`: the plan carries the version proposal; tag format `v{version}`.
 - `AGENTS.md`, [[skill-publishing]], `cut-a-release`: a release ends every plan. `skills/auto/SKILL.md` follows the new `plan-creator` description.
+
+### Task 2 — feat/release-tags
+
+- `git-hosting-common`, `github-pull-requests`, `gitlab-merge-requests`, `github-releases`: tag `v{version}` after the release request merges; check CI for an existing tag first, else make it with `git tag -a`, `git push origin`, and `git ls-remote --tags`; Windows `findstr` variants; never move or reuse a tag.
