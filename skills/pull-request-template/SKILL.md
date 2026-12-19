@@ -73,7 +73,12 @@ Use exactly these sections, in this order:
   Provenance names the tool, never the conversation.
 * Add a merge-order line when the PR is
   part of an ordered chain — including a chain that spans repositories. For example:
-  `Merge order: 2 of 4 — merges after #17`.
+  `Merge order: 2 of 4 — merges after #17`. An independent PR has no such line, and its base
+  is the default branch.
+* A release PR is titled `Release {version}`. Its Overview names the version, the repository
+  and its URL, the source and target branches, and every included PR or MR by number.
+  Added, Modified and Deleted summarise the included changes, and Summary carries breaking
+  changes, test and check results, known issues, and open concerns.
 * If a repository also has a `.github/pull_request_template.md`, **this file stays the
   source of truth for wording**; mirror these headings there rather than maintaining two
   different shapes.
