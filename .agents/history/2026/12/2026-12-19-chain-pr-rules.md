@@ -13,7 +13,7 @@ related:
 
 ## Summary
 
-The owner asked for chain PR/MR rules and release-branch rules in the existing skills, with no new skill. When the owner has not said, ask; when the owner is away, continuous work becomes a chain of stacked PRs/MRs and other work becomes independent ones. A release branch is assembled from user-selected PRs/MRs by squash merge, then opened as one Release PR/MR. The owner approved the plan and the merges. The version still needs an answer.
+The owner asked for chain PR/MR rules and release-branch rules in the existing skills, with no new skill. When the owner has not said, ask; when the owner is away, continuous work becomes a chain of stacked PRs/MRs and other work becomes independent ones. A release branch is assembled from user-selected PRs/MRs by squash merge, then opened as one Release PR/MR. The owner approved the plan and the merges. The owner later said a release branch is made only when asked, so this work ships no version.
 
 ## Plan
 
@@ -25,7 +25,7 @@ The owner dropped the `plan/{slug}` record branch mid-run (see Task 3), so the r
 | 2 | PR/MR skills, PR template, shared forge page, Windows cmd notes | `feat/pr-mr-skills` | |
 | 3 | Drop the plan branch from the rules | `feat/drop-plan-branch` | |
 | 4 | Move the working plan to the home folder | `feat/global-plan` | |
-| 5 | Release | `release/{version}` | |
+| 5 | Release only when asked | `feat/release-on-request` carries the rule; no release branch is made | |
 
 ## Tasks
 
@@ -53,3 +53,8 @@ The owner dropped the `plan/{slug}` record branch mid-run (see Task 3), so the r
 
 - The owner kept the plan but not its branch, and moved the working plan to `{HOME}/.agents/plans/{plan-id}/` (`%HOME%` on Windows): `tasks.md` is the center with checkboxes, each other file one subject. `plan-id` is `{YYYY-MM-DD}-{slug}`; plans from different organizations, repositories and providers sit side by side, and one plan may cover several repositories through a repositories table in `tasks.md`.
 - `plan-creator`: rewrote the folder rules, dropped the `git check-ignore` precondition (nothing to ignore outside a repository), changed existence check, gate, deletion, and refusals. `directories`, `repository`, `shared-instructions`: new path. The task record still lives in the repository history entry, written in task 1's first commit.
+
+### Task 5 — feat/release-on-request
+
+- The owner ruled that a release branch is created only when asked, from the PRs the owner names. `plan-creator`: no release task; the last work task closes the record and fills the `PR` column; the release procedure begins only on request and `release/{version}` is never listed in a plan. `branching-strategy`, `branch-and-commit`, `shared-instructions`: same. `AGENTS.md`, [[skill-publishing]], `cut-a-release`: a release needs the owner's request; this change set bumps no version and adds no changelog.
+- Closing: this is the last work task, so the open-work item is removed and [[project-status]] updated here.

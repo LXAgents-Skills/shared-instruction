@@ -13,7 +13,7 @@ updated: 2026-12-05
 
 This repository is `LXAgents-Skills/shared-instruction`. Its product is the organization's shared agent conventions, shipped as Agent Skills under `skills/` in the Claude Code plugin `lxagents-shared-instruction`, which is also its own one-plugin marketplace. Each skill is installed as `lxagents-shared-instruction:{skill-name}`. There is no server and no build step.
 
-A change under `skills/` changes the behaviour of every repository that installs the plugin, so it is versioned and logged like a release.
+A change under `skills/` changes the behaviour of every repository that installs the plugin, so it reaches consumers only in a release, which the owner asks for and fills with the PRs the owner names.
 
 ## Tech Stack
 
@@ -49,7 +49,7 @@ A change under `skills/` changes the behaviour of every repository that installs
 
 - [Change a Skill](.agents/skills/change-a-skill/SKILL.md): add, rename, change, or remove a skill in `skills/`
 - [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, and agent docs before committing
-- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): ship a new plugin version as the last task of a chain
+- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): ship a new plugin version, only when the owner asks, from the PRs the owner names
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
 
 ## State and History

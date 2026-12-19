@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the repository, including implemented capabilities, build and test health, and maturity, as last verified.
 tags:
   - agents/state
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 # Project Status
@@ -30,4 +30,4 @@ updated: 2026-12-16
 
 ## Last Change
 
-- [[2026-12-16-gitlab-self-runner|2026-12-16 GitLab Self-Runner Install Skill]]
+- [[2026-12-19-chain-pr-rules|2026-12-19 Chain PR and Release Branch Rules]]: unreleased; the owner asks for a release and names its PRs
