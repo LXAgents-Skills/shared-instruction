@@ -64,6 +64,11 @@ For a real version carrier, stop and present:
 4. Every file that would change.
 5. What consumers must do: nothing, re-read a file, or drop something.
 
+When a release spans several repositories, each has its own version: read each repository's
+latest version, branches and tags separately, and propose each bump on its own unless the
+user asks for one coordinated version. Never assume a repository starts at `0.0.0`, and never
+reuse or overwrite a released version.
+
 Then wait. Do not stage the change "ready to go" — a staged bump is a bump.
 
 **Patch** changes no behaviour. **Minor** adds a rule or a file. **Major** breaks an

@@ -34,3 +34,10 @@ The owner asked for chain PR/MR rules and release-branch rules in the existing s
 
 - `plan-creator`: section C decides chain or independent (follow the user, else ask, else decide by whether task `k` needs task `k-1`'s result, and say so); the stacking, pull request target, chain index and merge-order bullets apply to chains only; new *Releasing selected pull requests* procedure (parse per repository, verify, version per repository, `release/{version}` from the default branch, squash-merge the selected pull requests in dependency order, one `Release {version}` pull request, no merge without a yes).
 - `branching-strategy`, `branch-and-commit`: same chain or independent split; the final check is a tree diff, not ancestry, because squash merges leave no ancestry.
+
+### Task 3 — feat/pr-mr-skills
+
+- `github-pull-requests`, `gitlab-merge-requests`: chain or independent by base/target branch, bottom-up merging with re-target checks, a release pull/merge request section (re-target selected requests onto `release/{version}`, squash without deleting sources, one `Release {version}` request), and Windows cmd.exe notes.
+- `pull-request-template`: merge-order line for chains only; release pull request title and body.
+- `git-hosting-common`: shared fact for chains, release branches, and per-repository isolation.
+- `versioning`: each repository has its own version when a release spans several.

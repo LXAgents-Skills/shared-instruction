@@ -66,6 +66,20 @@ the *iid* is the per-project number shown in the UI, in URLs, and in cross-refer
 An agent that fetches by `id` when a document named `iid` gets a plausible-looking wrong
 answer. This is the single most common GitLab mistake.
 
+## Chains and release branches
+
+Both forges treat a stack the same way. A review request's base is a branch, and when the
+merged branch is deleted the forge re-targets the request that sat on it. Where the branch
+is kept, re-target by hand before the merge. A squash merge rewrites commits, so compare
+trees, not ancestry, to know the default branch holds the work.
+
+Whether requests stack is a planning choice, not a forge setting: continuous work is a
+chain, anything else is independent and targets the default branch. A release branch,
+`release/{version}`, is cut from the default branch. The review requests the user selected
+are squash-merged into it, and one `Release {version}` request carries it to the default
+branch. Numbers, versions, branches and results belong to one repository and are never
+carried to another, even when the same release spans GitHub and GitLab.
+
 ## CI status
 
 Both attach status to a commit, and both distinguish the head commit from the merge
