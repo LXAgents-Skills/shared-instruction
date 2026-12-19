@@ -1,6 +1,6 @@
 ---
 name: plan-creator
-description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record and release slots, stacked branches, the fixed order with the branching-strategy and commit-conventions skills, and the untracked working plan under a repository's .agents/plans/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
+description: What a task becomes — plan, record, branch, release — plus intake, the plan gate, the record and release slots, stacked branches, the fixed order with the branching-strategy and commit-conventions skills, and the working plan kept outside every repository at {HOME}/.agents/plans/{plan-id}/. Use this skill every time the user gives you a task that will change a file, a branch, or any state, before any file is written or any branch is created, even for a one-line change and even when the user never asks for a plan.
 ---
 
 # Plan Creator
@@ -40,10 +40,9 @@ the current one.
 The workflow is not opt-in and needs no trigger phrase: it runs on every request. What
 follows is the procedure.
 
-The plan this describes is **untracked and local to whichever repository is running
-it** — never published, never shared, never committed. That is still why the working
-plan lives outside the repository's history; only the reasoning about *why it is safe
-to serve remotely* no longer applies, because there is no remote.
+The plan this describes lives **in the user's home folder, outside every repository**, at
+`{HOME}/.agents/plans/{plan-id}/` (`%HOME%` on Windows, `$HOME` elsewhere) — never
+published, never shared, never committed, because no repository contains it.
 
 ---
 
@@ -55,7 +54,7 @@ easier to follow once you know which one it is naming.
 
 | Artifact | Tracked? | Lives in | Outlives the work? |
 |---|---|---|---|
-| **The plan** | No — `.gitignore` excludes `.agents/plans/` | `{repo}/.agents/plans/` | No. Deleted or abandoned when the work lands. |
+| **The plan** | No — it lives outside every repository | `{HOME}/.agents/plans/{plan-id}/` | No. Deleted or abandoned when the work lands. |
 | **The record** | Yes | A history entry, `{repo}/.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`, plus one item in `{repo}/.agents/state/open-work.md` while the work is in flight | Yes. It is the only account of what was agreed. |
 | **The branch** | Yes | The repository's own git history | Yes. The diff is the work. |
 | **The release** | Yes | `wiki/logs/{Major}/{Minor}/{Patch}/` | Yes. It is the notice a consumer gets. |
@@ -83,7 +82,7 @@ Before starting work:
    `{repo}/.agents/state/open-work.md` for an in-flight record that matches the request,
    so you **continue** rather than restart.
 
-1b. **Make sure `{repo}/.agents/plans/` exists.** Create it if it does not. The folder is
+1b. **Make sure `{HOME}/.agents/plans/` exists.** Create it if it does not. The folder is
    authorized to be empty, and its absence is never a reason to hold the plan in context
    instead. This is step zero of every plan, and it comes before the questions in step 2 —
    the plan needs a home, and the home has to exist before the plan is written.
@@ -382,34 +381,26 @@ work while it runs.
 
 ## The folder and the center
 
-- A plan lives at `{repo}/.agents/plans/`, which the repository's `.gitignore`
-  excludes. Nothing in it is staged, committed, or pushed, ever.
-- **The plan goes in the repository doing the work.** A project at `orgs/{org}/{repo}`
-  plans in `orgs/{org}/{repo}/.agents/plans/`. Never write a project's plan in a workspace
-  folder above it — a plan there splits one repository's reasoning across two places, and
-  the folder's next session inherits a plan for work it has no context for. Work that spans repositories gets one plan
-  in each repository, covering that repository's tasks.
-- **Verify the exclusion with `git check-ignore`, never by matching the line.**
-  Both `.agents/plans/` and `/.agents/plans/` cover the same path — the first
-  matches at any depth, the second is anchored to the repository root — so
-  which one a repository writes is its own choice, and a string check for
-  either form reports a correctly configured repository as unprotected. Ask
-  git what it actually ignores; it answers for the pattern rather than for
-  your guess about it.
-- **That exclusion is a precondition, not a wish.** The only thing keeping a
-  plan out of history is that one `.gitignore` line, and a repository without it
-  is one `git add -A` away from publishing its own working notes. Check for it
-  before writing anything — see the step in *Before writing*. If the rule is
-  missing, **ask the owner to add it, and wait.** Do not edit `.gitignore`
-  yourself: it is not this creator's file, it is the repository's, and a rule
-  added unasked is a change nobody approved. Carry on writing the plan without
-  it, and say plainly that the folder is not yet excluded.
-- **`tasks.md` is the center file.** Every other file in the plan appears in its
-  routing table, and every route out of a plan file goes through it.
-- A file in `.agents/plans/` that `tasks.md` does not list is not part of the
-  plan. Link it or delete it.
-- `README.md` is a stub, not a second router. It states that the folder is
-  untracked and points at `tasks.md`. It carries no routing table of its own.
+- A plan lives at `{HOME}/.agents/plans/{plan-id}/`: `%HOME%\.agents\plans\{plan-id}\`
+  on Windows (`%USERPROFILE%` when `HOME` is not set), `$HOME/.agents/plans/{plan-id}/`
+  elsewhere. It is outside every repository, so nothing in it can be staged, committed, or
+  pushed, and no `.gitignore` rule is needed.
+- **`{plan-id}` is `{YYYY-MM-DD}-{slug}`**, the same date and slug as the record's history
+  entry, so a plan and its record find each other. Plans from different organizations,
+  repositories, and providers sit side by side in `plans/`, one folder each. Never nest a
+  plan in a repository or in a folder above one.
+- **One plan per piece of work, however many repositories it touches.** `tasks.md` opens with
+  a repositories table — provider, organization or group, repository, URL — and every task
+  row names its repository, so work across GitHub and GitLab stays in one plan. Each
+  repository still gets its own record, branches, and pull requests.
+- **`tasks.md` is the center file**, with a checkbox per task. Every other file in the plan
+  appears in its routing table, and every route out of a plan file goes through it.
+- **Each other file holds one subject and is written for it alone** (see *Writing the
+  files*): the center says what and in what order, the detail files say how.
+- A file in the plan folder that `tasks.md` does not list is not part of the plan. Link it
+  or delete it.
+- `README.md` is a stub, not a second router. It states that the folder is outside every
+  repository and points at `tasks.md`. It carries no routing table of its own.
 
 ## Before writing
 
@@ -418,24 +409,13 @@ work while it runs.
 2. **Read the repository's agent docs first.** Its `AGENTS.md`, the state files it
    links, and whatever skill the request triggers. A plan built on half-read docs is a
    plan to redo.
-3. **Check whether a plan already exists** for the task in flight. Continue it;
+3. **Check whether a plan already exists** for the task in flight: read the `tasks.md` of
+   each folder under `{HOME}/.agents/plans/` and match its repositories table. Continue it;
    do not start a second one.
 4. **Refine before planning.** State what changes, what does not change, and
    what is being assumed where the request is silent. This is §A's refinement,
    restated at plan granularity — do it once, in the refinement, rather than
    asking for it twice.
-5. **Confirm git ignores the folder.** Run
-   `git check-ignore -v .agents/plans/tasks.md`. It must print the matching
-   rule, or the plan is one commit away from being published. Do **not**
-   substitute a string search for the pattern: `.agents/plans/` and
-   `/.agents/plans/` both ignore this path and neither contains the other, so
-   reading `.gitignore` for a specific form reports a correctly configured
-   repository as unprotected, and the next paragraph then has you ask the owner
-   to add a rule that is already there.
-
-   If `check-ignore` prints nothing, ask the owner to add it — name the line
-   and the reason — and do not add it yourself. Carry on either way; a missing
-   rule is a finding to report, not a reason to withhold the plan.
 
 ## The gate comes before the plan
 
@@ -445,7 +425,7 @@ that gate authorises.
 - [ ] Present the plan and **wait for approval**.
 - Writing these files is not approval of the plan they describe, and creating
   the folder is not approval of any task in it.
-- Before that yes: no branch, no commit, no file outside `.agents/plans/`, and
+- Before that yes: no branch, no commit, no file outside `{HOME}/.agents/plans/{plan-id}/`, and
   no state-changing command. Reading, searching, and establishing a baseline
   are not gated.
 
@@ -473,14 +453,14 @@ that gate authorises.
   in **its own commit**, per §E. The plan is not that record and does not replace it.
 - When the two disagree, the task record wins — it is the one that was reviewed.
 - **The plan's last act is to delete its own folder.** When every box is ticked and the
-  work has landed, `.agents/plans/` is removed — not moved, not kept, not archived. A
+  work has landed, `{HOME}/.agents/plans/{plan-id}/` is removed — not moved, not kept, not archived. A
   plan is scratch; the record it produced is what a later session reads.
 
   **Deleted** and **abandoned** are different endings, and the difference is whether
   anything was built. A finished plan is deleted, because its record says what landed. An
   abandoned one — the work dropped, mid-flight — is also removed, but nothing replaces it,
   so say plainly in the record what was attempted and why it stopped. Leaving a plan in
-  the folder is not one of the two: the folder is flat and holds only what is in flight,
+  the folder is not one of the two: `plans/` holds only what is in flight,
   so a leftover plan reads as work under way.
 
   This is the last step, and it is not done until it has happened — a plan that describes
@@ -491,8 +471,7 @@ that gate authorises.
 
 # What this creator refuses
 
-- Committing anything under `.agents/plans/`, or deleting the `.gitignore`
-  entry that keeps it out.
+- Writing the plan inside a repository, or committing any file from it.
 - Writing the task record, the agent docs, or `wiki/` — the workflow says when they
   are written, and the `agents-memory` skill and the documentation creators own them.
 - Starting the work. The plan is not the work.

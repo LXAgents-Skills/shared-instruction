@@ -215,7 +215,7 @@ or two PCs hold two sets of agent docs that disagree about the same workspace.
 | Travels | Stays |
 |---|---|
 | `.agents/` — the agent docs | `wiki/` — human documentation, written per machine |
-| `AGENTS.md`, `CLAUDE.md`, `README.md` | `.agents/plans/` — in flight, and about one machine's work |
+| `AGENTS.md`, `CLAUDE.md`, `README.md` | `{HOME}/.agents/plans/` — in flight, and about one machine's work |
 | `server.py` | any project under `Personal/` or `orgs/{org}/{repo}/` |
 
 **An agent doc that names a `wiki/` page is fine; a rule that lives in `wiki/` is not.**

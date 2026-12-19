@@ -17,14 +17,15 @@ The owner asked for chain PR/MR rules and release-branch rules in the existing s
 
 ## Plan
 
-The owner dropped the `plan/{slug}` record branch mid-run (see Task 4), so the record rides in task 1's first commit. Tasks 1 and 2 below were first pushed as 2 to 4 of a list that began with `plan/chain-pr-rules`; that branch holds only the record commit, which `feat/chain-rules` already contains, and is not opened as a pull request.
+The owner dropped the `plan/{slug}` record branch mid-run (see Task 3), so the record rides in task 1's first commit. Tasks 1 and 2 below were first pushed as 2 to 4 of a list that began with `plan/chain-pr-rules`; that branch holds only the record commit, which `feat/chain-rules` already contains, and is not opened as a pull request.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
 | 1 | Chain rules in planning and branching skills, with this record | `feat/chain-rules` | |
 | 2 | PR/MR skills, PR template, shared forge page, Windows cmd notes | `feat/pr-mr-skills` | |
 | 3 | Drop the plan branch from the rules | `feat/drop-plan-branch` | |
-| 4 | Release | `release/{version}` | |
+| 4 | Move the working plan to the home folder | `feat/global-plan` | |
+| 5 | Release | `release/{version}` | |
 
 ## Tasks
 
@@ -47,3 +48,8 @@ The owner dropped the `plan/{slug}` record branch mid-run (see Task 4), so the r
 ### Task 3 — feat/drop-plan-branch
 
 - The owner chose to drop the `plan/{slug}` branch everywhere. `plan-creator`: the release is the only reserved slot, task 1's first commit creates the record, and the chain index sits in task 1's pull request. `branching-strategy`: `plan` is no longer a branch type. `branch-and-commit`, `shared-instructions`: same.
+
+### Task 4 — feat/global-plan
+
+- The owner kept the plan but not its branch, and moved the working plan to `{HOME}/.agents/plans/{plan-id}/` (`%HOME%` on Windows): `tasks.md` is the center with checkboxes, each other file one subject. `plan-id` is `{YYYY-MM-DD}-{slug}`; plans from different organizations, repositories and providers sit side by side, and one plan may cover several repositories through a repositories table in `tasks.md`.
+- `plan-creator`: rewrote the folder rules, dropped the `git check-ignore` precondition (nothing to ignore outside a repository), changed existence check, gate, deletion, and refusals. `directories`, `repository`, `shared-instructions`: new path. The task record still lives in the repository history entry, written in task 1's first commit.
