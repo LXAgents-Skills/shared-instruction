@@ -12,16 +12,16 @@ type(optional scope): description
 ```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
-`chore`, `revert`, and `release`.
+`chore`, and `revert`.
 
-`release` is for the release commit alone: the squashed commit of a `release/{version}`
-branch, with the version as its description and no scope, such as `release: 1.2.0`. A
-squash merge adds the pull request number: `release: 1.2.0 (#42)`. It is not a Conventional
-Commits default type, so a repository whose commit linter checks types adds `release` to its
-list.
+The one exception is the release commit: the squashed commit of a `release/{version}`
+branch. Its subject is `Release {version}`, with a capital R, no type and no scope, such as
+`Release 1.2.0`. A squash merge adds the pull request number: `Release 1.2.0 (#42)`. It is
+not a Conventional Commit, so a repository whose commit linter checks the format allows
+subjects that start with `Release `.
 
 Scope is a module or subsystem: `docs(wiki):`, `feat(auth):`, `chore(deps):`,
-`fix(registry):`. A `release` commit has none.
+`fix(registry):`. The release commit has none.
 
 ## Subject
 

@@ -112,7 +112,7 @@ body become the squashed commit message unless you pass
 any of them — set it deliberately, as a Conventional Commit with the PR number:
 
     gh pr merge {n} --squash --delete-branch --subject "feat(auth): add token refresh (#{n})"
-    gh pr merge {n} --squash --delete-branch --subject "release: 1.2.0 (#{n})"
+    gh pr merge {n} --squash --delete-branch --subject "Release 1.2.0 (#{n})"
 
 A PR's title is never a commit subject (a PR title is plain and human-readable), so the
 default subject is the wrong one.
