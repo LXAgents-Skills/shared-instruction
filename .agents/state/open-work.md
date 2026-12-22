@@ -10,5 +10,5 @@ updated: 2026-12-19
 
 ## In Progress
 
-- None.
+- [[2026-12-22-release-commit-subject|Release Commit Subject]]: task 2, release 6.0.18, remains after task 1.
 
