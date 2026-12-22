@@ -212,7 +212,7 @@ The record (in task 1) and the release (task `n`) exist either way. The rules be
 - **STRICT RULE: The final task's branch is ALWAYS `release/{version}`** — the full
   `Major.Minor.Patch` it ships, with no `v`: `release/1.0.0`, `release/1.2.1`. It is the only
   branch name that carries dots, and `release` is an allowed branch type for this form
-  alone; its squashed *commit* is `Release {version}`. The `v` belongs to the git tag
+  alone; its squashed *commit* is `release: {version}`. The `v` belongs to the git tag
   (`v1.0.0`), so the branch and the tag never share a name. The plan names the proposed
   version and why (major, minor, or patch), and the user's approval of the plan is the
   approval of the version (§F). The release branch is cut from the default branch, not
@@ -354,7 +354,7 @@ list of pull requests to ship together. Per repository:
        git push origin feat/second
 
 6. **Add the release commit** on the release branch: the version in its version carrier, the
-   changelog, and the closing entry on the record, as `Release {version}`.
+   changelog, and the closing entry on the record, as `release: {version}`.
 7. **Open or update one release pull request per repository**: title `Release {version}`,
    source `release/{version}`, target the default branch. Its body lists the version, the
    repository, the included pull requests, the changes, breaking changes, test and check
