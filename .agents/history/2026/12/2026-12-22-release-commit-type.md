@@ -25,3 +25,8 @@ The owner clarified that the commit is `release: {version}` and only the pull or
 
 - `commit-conventions`: `release` is a commit type again, `release: {version}`, and the text says the request title is `Release {version}` so the squash subject is set by hand.
 - `branching-strategy`, `plan-creator`, `github-pull-requests`, `gitlab-merge-requests`: the squash subject and the release commit read `release: {version}` again.
+
+### Task 2 — release/6.0.19
+
+- Version `6.0.19` (patch, wording only) with `wiki/logs/6/0/19/CHANGELOG.md`. The task 1 pull request was squash-merged into this branch, and the owner told the agent to merge the release pull request into master. The release is squashed as `release: 6.0.19`, and the tag `v6.0.19` follows.
+- Closing: last task, so the open-work item is removed and [[project-status]] updated here.

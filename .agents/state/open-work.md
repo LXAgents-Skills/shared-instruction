@@ -10,5 +10,5 @@ updated: 2026-12-19
 
 ## In Progress
 
-- [[2026-12-22-release-commit-type|Release Commit Type Kept]]: task 2, release 6.0.19, remains after task 1.
+- None.
 
