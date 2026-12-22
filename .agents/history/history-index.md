@@ -10,6 +10,7 @@ updated: 2026-12-19
 
 ## 2026
 
+- 2026-12-22: [[2026-12-22-release-commit-type|Release Commit Type Kept]]
 - 2026-12-22: [[2026-12-22-release-commit-subject|Release Commit Subject]]
 - 2026-12-20: [[2026-12-20-pr-empty-sections|Omit Empty Pull Request Sections]]
 - 2026-12-19: [[2026-12-19-release-always|Always Release and Tag]]
