@@ -21,7 +21,7 @@ description: One task, one branch — naming as {type}/{primary-noun}, release/{
 `revert`.
 
 `release` is also allowed, for the release branch alone. Its squashed commit is
-`release: {version}`, with the version and no scope.
+`Release {version}`, with the version and no type or scope.
 
 ## Examples
 

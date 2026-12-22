@@ -118,7 +118,7 @@ the server; a local copy stays.
 Write the squash message as a Conventional Commit with the MR number:
 
     glab mr merge {iid} --squash --remove-source-branch --squash-message "feat(auth): add token refresh (!{iid})"
-    glab mr merge {iid} --squash --remove-source-branch --squash-message "release: 1.2.0 (!{iid})"
+    glab mr merge {iid} --squash --remove-source-branch --squash-message "Release 1.2.0 (!{iid})"
 
 An MR's title is never a commit subject (an MR title is plain and human-readable), so the
 default message is the wrong one.
